@@ -386,7 +386,7 @@ Las direcciones separadas siguen funcionando igual. Los sermones tienen la suya 
     <comment>Title of that one-time notice.</comment>
   </data>
   <data name="Aviso.PocoEspacio" xml:space="preserve">
-    <value>Quedan sólo {0} libres en el disco {1} Con tan poco espacio el programa puede fallar al guardar o al bajar fondos. Liberá espacio (vaciar la papelera y las descargas suele alcanzar).</value>
+    <value>Quedan sólo {0} libres en el disco {1}. Con tan poco espacio el programa puede fallar al guardar o al bajar fondos. Liberá espacio (vaciar la papelera y las descargas suele alcanzar).</value>
     <comment>Notice when a disk is almost full. {0}: the free space («1,2 GB»); {1}: the disk's name as the system gives it (C:\ on Windows, / on a Mac).</comment>
   </data>
   <data name="Aviso.PocoEspacio.Titulo" xml:space="preserve">

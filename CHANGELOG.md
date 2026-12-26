@@ -7,6 +7,8 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Versión para Mac (en preparación)
 
+- La interfaz nueva está traducida entera en lo que ya sale del archivo de textos: portugués de Brasil,
+  inglés e italiano tienen los 1455 textos (antes 227). Falta que la revise una persona de cada idioma.
 - En la interfaz nueva, la placa de nombre vuelve a entrar y salir con su movimiento. Y si mostrás otra mientras
   la anterior se está yendo, la nueva entra y queda, en vez de no verse.
 - En la interfaz nueva, la salida cubre toda la pantalla desde la primera vez que se prende. Con Windows en una

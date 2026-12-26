@@ -28,6 +28,3814 @@
   <data name="Ajustes.General.IdiomaReiniciar" xml:space="preserve">
     <value>Done. The program will be in this language the next time you open it; there is no need to close it now.</value>
   </data>
+  <data name="Medios.YouTube.Repetido.Titulo" xml:space="preserve">
+    <value>Add from YouTube</value>
+  </data>
+  <data name="Medios.YouTube.Repetido.Pregunta" xml:space="preserve">
+    <value>«{0}» is already in «{1}», to play over the internet. What do you want to do?</value>
+  </data>
+  <data name="Medios.YouTube.Repetido.Descargar" xml:space="preserve">
+    <value>💾  Download it to use without internet</value>
+  </data>
+  <data name="Medios.YouTube.Repetido.Dejar" xml:space="preserve">
+    <value>🌐  Leave it as it is</value>
+  </data>
+  <data name="Medios.YouTube.Repetido.YaEstaba" xml:space="preserve">
+    <value>«{0}» was already in «{1}».</value>
+  </data>
+  <data name="Medios.YouTube.SinBajarSinReproducir" xml:space="preserve">
+    <value>{0} of {1} were downloaded. The others stayed in «{2}»: download them later with right-click → «Descargar para uso local».</value>
+  </data>
+  <data name="Musica.YouTube.Titulo" xml:space="preserve">
+    <value>SEARCH YOUTUBE (AUDIO ONLY)</value>
+  </data>
+  <data name="Musica.YouTube.Buscar" xml:space="preserve">
+    <value>Search YouTube</value>
+  </data>
+  <data name="Musica.YouTube.Caja" xml:space="preserve">
+    <value>Search for music on YouTube</value>
+  </data>
+  <data name="Musica.YouTube.CajaAyuda" xml:space="preserve">
+    <value>An artist, a song, «pad in D»… or paste a YouTube link. Enter searches.</value>
+  </data>
+  <data name="Musica.YouTube.Pads" xml:space="preserve">
+    <value>Pads:</value>
+  </data>
+  <data name="Musica.YouTube.PadAyuda" xml:space="preserve">
+    <value>Search for pads in this key on YouTube</value>
+  </data>
+  <data name="Musica.YouTube.Buscando" xml:space="preserve">
+    <value>Searching YouTube…</value>
+  </data>
+  <data name="Musica.YouTube.Cerrar" xml:space="preserve">
+    <value>Close the results</value>
+  </data>
+  <data name="Musica.YouTube.SumarTodos" xml:space="preserve">
+    <value>Add all</value>
+  </data>
+  <data name="Musica.YouTube.SumarTodosAyuda" xml:space="preserve">
+    <value>Add all the results to the list (for continuous background music)</value>
+  </data>
+  <data name="Musica.YouTube.Resultados" xml:space="preserve">
+    <value>RESULTS</value>
+  </data>
+  <data name="Musica.YouTube.Escuchar" xml:space="preserve">
+    <value>Listen</value>
+  </data>
+  <data name="Musica.YouTube.EscucharAyuda" xml:space="preserve">
+    <value>Listen now (audio only, over the internet)</value>
+  </data>
+  <data name="Musica.YouTube.Sumar" xml:space="preserve">
+    <value>Add to the list</value>
+  </data>
+  <data name="Musica.YouTube.SumarAyuda" xml:space="preserve">
+    <value>Add to the list of audios</value>
+  </data>
+  <data name="Musica.YouTube.Guardar" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Musica.YouTube.GuardarAyuda" xml:space="preserve">
+    <value>Save the audio on the computer and add it to the list: it works without internet</value>
+  </data>
+  <data name="Musica.YouTube.Explicacion" xml:space="preserve">
+    <value>Only the audio plays, through the same player above: what is on the screen does not change. What plays over the internet has 🌐; with 💾 it is saved and works without internet.</value>
+  </data>
+  <data name="Actualizar.Boton" xml:space="preserve">
+    <value>⬆ New version</value>
+  </data>
+  <data name="Actualizar.Ventana" xml:space="preserve">
+    <value>Update EcclesiaCast</value>
+  </data>
+  <data name="Actualizar.Titulo" xml:space="preserve">
+    <value>There is a new version of EcclesiaCast</value>
+  </data>
+  <data name="Actualizar.Versiones" xml:space="preserve">
+    <value>You have {0} · The new one is {1}</value>
+  </data>
+  <data name="Actualizar.SinLista" xml:space="preserve">
+    <value>This version has no list of changes.</value>
+  </data>
+  <data name="Actualizar.VerDetalles" xml:space="preserve">
+    <value>See the details</value>
+  </data>
+  <data name="Actualizar.VerListaCorta" xml:space="preserve">
+    <value>See the short list</value>
+  </data>
+  <data name="Actualizar.Ahora" xml:space="preserve">
+    <value>Update now</value>
+  </data>
+  <data name="Actualizar.MasTarde" xml:space="preserve">
+    <value>Later</value>
+  </data>
+  <data name="Actualizar.LoQueTrae" xml:space="preserve">
+    <value>What's in it</value>
+  </data>
+  <data name="Actualizar.DetallesAyuda" xml:space="preserve">
+    <value>Every change explained in full</value>
+  </data>
+  <data name="Actualizar.SaltearAyuda" xml:space="preserve">
+    <value>Do not tell me about this version again. When a newer one comes out, it will tell you again.</value>
+  </data>
+  <data name="Actualizar.Saltear" xml:space="preserve">
+    <value>Skip this version</value>
+  </data>
+  <data name="Actualizar.Cancelar" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Actualizar.Cerrar" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Actualizar.Reintentar" xml:space="preserve">
+    <value>Try again</value>
+  </data>
+  <data name="Actualizar.Preparando" xml:space="preserve">
+    <value>Preparing the download…</value>
+  </data>
+  <data name="Actualizar.Descargando" xml:space="preserve">
+    <value>Downloading the update…</value>
+  </data>
+  <data name="Actualizar.DescargandoPorcentaje" xml:space="preserve">
+    <value>Downloading the update… {0}%</value>
+  </data>
+  <data name="Actualizar.Comprobando" xml:space="preserve">
+    <value>Checking that the downloaded file is right…</value>
+  </data>
+  <data name="Actualizar.Abriendo" xml:space="preserve">
+    <value>Opening the update…</value>
+  </data>
+  <data name="Actualizar.Lista.Titulo" xml:space="preserve">
+    <value>The new version is ready</value>
+  </data>
+  <data name="Actualizar.Lista.Texto" xml:space="preserve">
+    <value>To put it in, EcclesiaCast closes and opens again by itself in a few seconds. If this is not a good moment, keep working: it goes in by itself the next time you close the program.</value>
+  </data>
+  <data name="Actualizar.CerrarYActualizar" xml:space="preserve">
+    <value>Close and update</value>
+  </data>
+  <data name="Actualizar.AlCerrar" xml:space="preserve">
+    <value>When I close the program</value>
+  </data>
+  <data name="Actualizar.Cambiando" xml:space="preserve">
+    <value>Saving a copy of your library and closing to update…</value>
+  </data>
+  <data name="Actualizar.CerrarProyeccion" xml:space="preserve">
+    <value>The projection will close in order to update.</value>
+  </data>
+  <data name="Actualizar.Si" xml:space="preserve">
+    <value>Update</value>
+  </data>
+  <data name="Actualizar.AhoraNo" xml:space="preserve">
+    <value>Not now</value>
+  </data>
+  <data name="Actualizar.Lugar.SoloLectura" xml:space="preserve">
+    <value>EcclesiaCast is open from the installation disk or from the Downloads folder, and the Mac does not let it be changed there. Close it, drag it to the Applications folder, open it from there and look for the update again. The guide explains it step by step.</value>
+  </data>
+  <data name="Actualizar.Lugar.SinPermiso" xml:space="preserve">
+    <value>Your user does not have permission to change EcclesiaCast in «{0}». Whoever installed it can update it, or you can download the new version from the page and copy it into Applications yourself.</value>
+  </data>
+  <data name="Actualizar.Lugar.SinPaquete" xml:space="preserve">
+    <value>This copy of EcclesiaCast is not put together as a Mac app, so it cannot update itself. Download the new version from the page.</value>
+  </data>
+  <data name="Actualizar.VerGuia" xml:space="preserve">
+    <value>See the guide</value>
+  </data>
+  <data name="Actualizar.AbrirPagina" xml:space="preserve">
+    <value>Open the download page</value>
+  </data>
+  <data name="Actualizar.Error.Descarga" xml:space="preserve">
+    <value>The update could not be downloaded. Check the internet connection and try again.</value>
+  </data>
+  <data name="Actualizar.Error.Invalida" xml:space="preserve">
+    <value>The downloaded update is not valid; nothing was changed.</value>
+  </data>
+  <data name="Actualizar.Error.Abrir" xml:space="preserve">
+    <value>The downloaded update could not be opened; nothing was changed.</value>
+  </data>
+  <data name="Actualizar.Error.Copia" xml:space="preserve">
+    <value>The library backup could not be made; nothing was changed.</value>
+  </data>
+  <data name="Actualizar.Error.Inesperado" xml:space="preserve">
+    <value>An unexpected error happened while updating and nothing was changed. Try again.</value>
+  </data>
+  <data name="Actualizar.Aviso.Titulo" xml:space="preserve">
+    <value>Updates</value>
+  </data>
+  <data name="Actualizar.Aviso.AlDia" xml:space="preserve">
+    <value>You have the latest version ({0}).</value>
+  </data>
+  <data name="Actualizar.Aviso.SinVersion" xml:space="preserve">
+    <value>It could not be told which version of EcclesiaCast you have, so a new one cannot be looked for.</value>
+  </data>
+  <data name="Actualizar.Aviso.SinConexion" xml:space="preserve">
+    <value>Could not search: check the internet connection.</value>
+  </data>
+  <data name="Actualizar.Aviso.GitHub" xml:space="preserve">
+    <value>Could not search: GitHub did not answer as expected. Try again later.</value>
+  </data>
+  <data name="Actualizar.GuardandoCopia" xml:space="preserve">
+    <value>Saving a copy of your library, just in case…</value>
+  </data>
+  <data name="Actualizar.Instalando" xml:space="preserve">
+    <value>Installing. EcclesiaCast closes and opens again by itself…</value>
+  </data>
+  <data name="Actualizar.Error.Permiso" xml:space="preserve">
+    <value>Windows did not give permission to install the update, so nothing was installed. You can try again and accept the permission.</value>
+  </data>
+  <data name="Actualizar.Error.Instalador" xml:space="preserve">
+    <value>The update installer could not be opened, so nothing was installed.</value>
+  </data>
+  <data name="Prueba.Marca" xml:space="preserve">
+    <value>test edition</value>
+  </data>
+  <data name="Prueba.Titulo" xml:space="preserve">
+    <value>EcclesiaCast (test edition)</value>
+  </data>
+  <data name="Prueba.NoAbre" xml:space="preserve">
+    <value>The test edition does not open because it cannot use its own folder, and yours is not touched. {0}</value>
+  </data>
+  <data name="Prueba.NombreNoSirve" xml:space="preserve">
+    <value>«{0}» cannot be used as the name of the test folder.</value>
+  </data>
+  <data name="Prueba.CarpetaEsAcceso" xml:space="preserve">
+    <value>The test folder {0} is a link to another folder.</value>
+  </data>
+  <data name="Prueba.NoSePuedeUsar" xml:space="preserve">
+    <value>Windows says: {0}</value>
+  </data>
+  <data name="Canciones.PowerPoint.SinPowerPoint" xml:space="preserve">
+    <value>It is in the old format and there is no PowerPoint on this computer: save it as .pptx</value>
+  </data>
+  <data name="Canciones.PowerPoint.NoLaAbrio" xml:space="preserve">
+    <value>PowerPoint could not open it</value>
+  </data>
+  <data name="Canciones.PowerPoint.Danada" xml:space="preserve">
+    <value>Could not be read: it is damaged or has a password</value>
+  </data>
+  <data name="Canciones.PowerPoint.NoSeAbrio" xml:space="preserve">
+    <value>The file could not be opened</value>
+  </data>
+  <data name="Papelera.Sermon" xml:space="preserve">
+    <value>Sermon: </value>
+  </data>
+  <data name="Transmision.Salida.NovedadGeneral" xml:space="preserve">
+    <value>Now you can choose what goes out at the general address (/salida): the Bible, the songs, the sermons, the announcements and the name plates. You tick it right here, under «What goes out at this address», and there is no need to paste an address for each thing. By default everything goes out, as before.
+
+The separate addresses keep working the same. Sermons have their own (/salida/sermones) and their own style in «Edit the styles…».</value>
+  </data>
+  <data name="Transmision.Salida.NovedadGeneralTitulo" xml:space="preserve">
+    <value>News in the output for OBS or vMix</value>
+  </data>
+  <data name="Aviso.PocoEspacio" xml:space="preserve">
+    <value>Only {0} are left free on disk {1}. With so little space the program may fail when saving or downloading backgrounds. Free some space (emptying the trash and the downloads is usually enough).</value>
+  </data>
+  <data name="Aviso.PocoEspacio.Titulo" xml:space="preserve">
+    <value>The disk is almost full</value>
+  </data>
+  <data name="Pixabay.NoSePudoBajar" xml:space="preserve">
+    <value>Could not download. Check the connection and the space on the disk.</value>
+  </data>
+  <data name="Placas.Diseno.Clasica" xml:space="preserve">
+    <value>Classic (piece by piece)</value>
+  </data>
+  <data name="Placas.Diseno.FotoDegrade" xml:space="preserve">
+    <value>Photo and gradient</value>
+  </data>
+  <data name="Placas.Diseno.Bloques" xml:space="preserve">
+    <value>Staggered blocks</value>
+  </data>
+  <data name="Placas.Diseno.Tarjeta" xml:space="preserve">
+    <value>Card with photo</value>
+  </data>
+  <data name="Placas.Diseno.Evento" xml:space="preserve">
+    <value>Event announcement</value>
+  </data>
+  <data name="Placas.Diseno.Mensaje" xml:space="preserve">
+    <value>Today's message</value>
+  </data>
+  <data name="Placas.Diseno.Cancion" xml:space="preserve">
+    <value>Song</value>
+  </data>
+  <data name="Placas.Diseno.Redes" xml:space="preserve">
+    <value>Social media with QR</value>
+  </data>
+  <data name="Placas.Diseno.Elegante" xml:space="preserve">
+    <value>Elegant, no box</value>
+  </data>
+  <data name="Placas.Icono.Ninguno" xml:space="preserve">
+    <value>No icon</value>
+  </data>
+  <data name="Placas.Icono.Biblia" xml:space="preserve">
+    <value>Bible</value>
+  </data>
+  <data name="Placas.Icono.Musica" xml:space="preserve">
+    <value>Music</value>
+  </data>
+  <data name="Placas.Icono.Navidad" xml:space="preserve">
+    <value>Christmas</value>
+  </data>
+  <data name="Placas.Icono.Cruz" xml:space="preserve">
+    <value>Cross</value>
+  </data>
+  <data name="Placas.Icono.Corazon" xml:space="preserve">
+    <value>Heart</value>
+  </data>
+  <data name="Placas.Icono.Estrella" xml:space="preserve">
+    <value>Star</value>
+  </data>
+  <data name="Placas.Icono.Calendario" xml:space="preserve">
+    <value>Calendar</value>
+  </data>
+  <data name="Canciones.Agregar.InternetAyuda" xml:space="preserve">
+    <value>By name, artist, a line of the lyrics or hymn number, on musica.com, a hymnal and lrclib.net</value>
+  </data>
+  <data name="Canciones.Agregar.InternetAyudaSinFrase" xml:space="preserve">
+    <value>By name, artist or hymn number, on musica.com, a hymnal and lrclib.net</value>
+  </data>
+  <data name="Canciones.Web.Ayuda" xml:space="preserve">
+    <value>Type the name, the artist, a line of the lyrics or a hymn number and press Enter. It searches musica.com, the hymnal «Himnos y Cánticos del Evangelio» and, as a backup, lrclib.net.</value>
+  </data>
+  <data name="Canciones.Web.AyudaSinFrase" xml:space="preserve">
+    <value>Type the name, the artist or a hymn number and press Enter. It searches musica.com, the hymnal «Himnos y Cánticos del Evangelio» and, as a backup, lrclib.net.</value>
+  </data>
+  <data name="Canciones.Web.Buscando" xml:space="preserve">
+    <value>Searching musica.com and the hymnal…</value>
+  </data>
+  <data name="Canciones.Web.YaImportada" xml:space="preserve">
+    <value>✓ Already imported into your library.  </value>
+  </data>
+  <data name="Canciones.Web.Importada" xml:space="preserve">
+    <value>✓ Imported</value>
+  </data>
+  <data name="Canciones.Web.CartelImportada" xml:space="preserve">
+    <value>«{0}» is already in your library.</value>
+  </data>
+  <data name="Canciones.Importar.PowerPoint.Elegi" xml:space="preserve">
+    <value>Choose the presentations with the songs.</value>
+  </data>
+  <data name="Canciones.Importar.PowerPoint.Como" xml:space="preserve">
+    <value>Click «Open files…» and choose one or more. Each file's name becomes the song's title. Before importing you will see the list and, with the 👁, how each one turned out.</value>
+  </data>
+  <data name="Canciones.Importar.PowerPoint.Encontre" xml:space="preserve">
+    <value>Found {0} song(s). Tick the ones you want to import; with the 👁 you see how each one turned out.</value>
+  </data>
+  <data name="Canciones.Importar.PowerPoint.SinLetra" xml:space="preserve">
+    <value>No lyrics were found in those files.</value>
+  </data>
+  <data name="Canciones.Importar.PowerPoint.Dialogo" xml:space="preserve">
+    <value>Presentations with songs (you can choose several)</value>
+  </data>
+  <data name="Canciones.Importar.PowerPoint.Filtro" xml:space="preserve">
+    <value>PowerPoint presentations</value>
+  </data>
+  <data name="Canciones.Importar.PowerPoint.Leyendo" xml:space="preserve">
+    <value>Reading the presentation…</value>
+  </data>
+  <data name="Canciones.Importar.PowerPoint.LeyendoVarias" xml:space="preserve">
+    <value>Reading {0} presentations…</value>
+  </data>
+  <data name="Canciones.Importar.PowerPoint.Varias" xml:space="preserve">
+    <value>{0} presentations</value>
+  </data>
+  <data name="Canciones.Importar.PowerPoint.ErrorTexto" xml:space="preserve">
+    <value>The presentations could not be read. The details are in the application log.</value>
+  </data>
+  <data name="Canciones.Importar.PowerPoint.ErrorTitulo" xml:space="preserve">
+    <value>Could not be read</value>
+  </data>
+  <data name="Canciones.Importar.PowerPoint.SinTexto" xml:space="preserve">
+    <value>It has no text (if the lyrics are a picture, they cannot be read)</value>
+  </data>
+  <data name="Canciones.Importar.PowerPoint.Detalle" xml:space="preserve">
+    <value>{0}  ·  {1} slide(s)</value>
+  </data>
+  <data name="Canciones.Agregar.PowerPoint" xml:space="preserve">
+    <value>Import from PowerPoint…</value>
+  </data>
+  <data name="Canciones.Agregar.PowerPointAyuda" xml:space="preserve">
+    <value>Each presentation is a song and each slide a paragraph. You can choose several at once</value>
+  </data>
+  <data name="Menu.Canciones.ImportarPowerPoint" xml:space="preserve">
+    <value>Import songs from PowerPoint…</value>
+  </data>
+  <data name="Canciones.Importar.Titulo" xml:space="preserve">
+    <value>Bring in songs</value>
+  </data>
+  <data name="Canciones.Importar.DeDonde" xml:space="preserve">
+    <value>Where do you want to bring the songs from?</value>
+  </data>
+  <data name="Canciones.Importar.PowerPoint.Nombre" xml:space="preserve">
+    <value>PowerPoint</value>
+  </data>
+  <data name="Canciones.Importar.PowerPoint.Panel" xml:space="preserve">
+    <value>Each presentation is a song and each slide a paragraph. The lyrics come in, not the design.</value>
+  </data>
+  <data name="Canciones.Importar.PowerPoint.Abrir" xml:space="preserve">
+    <value>Open files…</value>
+  </data>
+  <data name="Canciones.Importar.PowerPoint.AbrirAyuda" xml:space="preserve">
+    <value>You can choose several presentations at once</value>
+  </data>
+  <data name="Canciones.PowerPoint.FormatoViejo" xml:space="preserve">
+    <value>It is in the old format (.ppt): save it as .pptx from PowerPoint or Keynote</value>
+  </data>
+  <data name="Canciones.Vista.Ver" xml:space="preserve">
+    <value>See how the song turned out</value>
+  </data>
+  <data name="Canciones.Vista.Titulo" xml:space="preserve">
+    <value>This is how the song would look</value>
+  </data>
+  <data name="Canciones.Vista.Detalle" xml:space="preserve">
+    <value>{0}  ·  {1} slide(s) with text. After importing it you can fix it in the song editor.</value>
+  </data>
+  <data name="Canciones.Vista.Cerrar" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Medios.Pestanas.Ancho" xml:space="preserve">
+    <value>Width of the media tabs</value>
+  </data>
+  <data name="Medios.Pestanas.AnchoAyuda" xml:space="preserve">
+    <value>Drag to change the width of the tabs. Double-click: the usual one.</value>
+  </data>
+  <data name="Antes.Casilla" xml:space="preserve">
+    <value>Preview before projecting</value>
+  </data>
+  <data name="Antes.Casilla.Ayuda" xml:space="preserve">
+    <value>On: one click on a slide only shows it in PREVIEW, and it is projected with a double-click or Enter. The arrows still move through what is on the screen.</value>
+  </data>
+  <data name="Antes.Menu.Ayuda" xml:space="preserve">
+    <value>One click on a slide only shows it in PREVIEW; it is projected with a double-click or Enter.</value>
+  </data>
+  <data name="Antes.Vacio" xml:space="preserve">
+    <value>Choose a song or search for a Bible passage (e.g. "John 3:16")
+and its slides appear here.
+
+A click on a slide shows it in PREVIEW · double-click or Enter projects it
+· ←→ arrows move through the live one.</value>
+  </data>
+  <data name="Antes.Dejar" xml:space="preserve">
+    <value>Do not put it up</value>
+  </data>
+  <data name="Antes.Dejar.Nombre" xml:space="preserve">
+    <value>Do not put up the media</value>
+  </data>
+  <data name="Antes.Pregunta.Unidos" xml:space="preserve">
+    <value>PREVIEW is hidden: it shares the box with LIVE. Do you want to show it? They go into two separate boxes, seen at the same time (to undo: Ver → Separar el PREVIEW del LIVE).</value>
+  </data>
+  <data name="Antes.Pregunta.Escenario" xml:space="preserve">
+    <value>PREVIEW is showing the stage screen, so you will not see the slides before projecting them. Do you want to show them?</value>
+  </data>
+  <data name="Antes.Pregunta.Transmision" xml:space="preserve">
+    <value>PREVIEW is showing the stream, so you will not see the slides before projecting them. Do you want to show them?</value>
+  </data>
+  <data name="Antes.Pregunta.SiDiapositivas" xml:space="preserve">
+    <value>Yes, show the slides</value>
+  </data>
+  <data name="Antes.Pregunta.SiPreview" xml:space="preserve">
+    <value>Yes, show PREVIEW</value>
+  </data>
+  <data name="Antes.Pregunta.No" xml:space="preserve">
+    <value>No, leave it as it is</value>
+  </data>
+  <data name="Fondo.ColorODegrade" xml:space="preserve">
+    <value>Color or gradient…</value>
+  </data>
+  <data name="Fondo.ColorODegradeAyuda" xml:space="preserve">
+    <value>A plain color or a two-color gradient as its own background, instead of a picture or a video</value>
+  </data>
+  <data name="Medios.Pestana.SacarEnTransmision" xml:space="preserve">
+    <value>📡 Show on the stream</value>
+  </data>
+  <data name="Medios.Pestana.NoSacarEnTransmision" xml:space="preserve">
+    <value>📡 Do not show on the stream</value>
+  </data>
+  <data name="Diapositivas.Sermon.Editar" xml:space="preserve">
+    <value>Edit sermon (design)</value>
+  </data>
+  <data name="Diapositivas.Sermon.EdicionRapida" xml:space="preserve">
+    <value>Quick edit (main text)</value>
+  </data>
+  <data name="Diapositivas.Sermon.Diseno" xml:space="preserve">
+    <value>Sermon design…</value>
+  </data>
+  <data name="Diapositivas.Sermon.Retocar" xml:space="preserve">
+    <value>Touch up the sermon design…</value>
+  </data>
+  <data name="Diapositivas.Sermon.SepararPunto" xml:space="preserve">
+    <value>Split off a point as a title slide</value>
+  </data>
+  <data name="Diapositivas.Sermon.CopiarFormato" xml:space="preserve">
+    <value>Copy format</value>
+  </data>
+  <data name="Diapositivas.Sermon.PegarFormato" xml:space="preserve">
+    <value>Paste format</value>
+  </data>
+  <data name="Diapositivas.Sermon.PegarFormatoDe" xml:space="preserve">
+    <value>Paste format of «{0}»</value>
+  </data>
+  <data name="Diapositivas.Sermon.PegarFormatoEsDe" xml:space="preserve">
+    <value>Paste format (it is from «{0}»)</value>
+  </data>
+  <data name="Diapositivas.Sermon.PegarFormatoEnTodas" xml:space="preserve">
+    <value>Paste format on all «{0}» slides</value>
+  </data>
+  <data name="Diapositivas.Sermon.Nueva" xml:space="preserve">
+    <value>New slide after this one</value>
+  </data>
+  <data name="Copias.Faltan.Ninguno" xml:space="preserve">
+    <value>All the pictures, videos and songs of the library are on this computer.</value>
+  </data>
+  <data name="Copias.Faltan.NingunoTitulo" xml:space="preserve">
+    <value>No file is missing</value>
+  </data>
+  <data name="Copias.Faltan.Pregunta" xml:space="preserve">
+    <value>{0} file(s) of the library (pictures, videos or music) are not on this computer, for example:
+
+{1}
+
+If you have them in another folder or on a USB stick, choose it and EcclesiaCast looks for them by name, also in the folders inside it.</value>
+  </data>
+  <data name="Copias.Faltan.Buscar" xml:space="preserve">
+    <value>Search in a folder…</value>
+  </data>
+  <data name="Copias.Faltan.Cancelar" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Copias.Faltan.Titulo" xml:space="preserve">
+    <value>Find missing files</value>
+  </data>
+  <data name="Copias.Faltan.Donde" xml:space="preserve">
+    <value>Where are the files?</value>
+  </data>
+  <data name="Copias.Faltan.NoSePudo" xml:space="preserve">
+    <value>Could not search that folder</value>
+  </data>
+  <data name="Copias.Faltan.NoAparecieron" xml:space="preserve">
+    <value>None with the same name was found in that folder.</value>
+  </data>
+  <data name="Copias.Faltan.NoAparecieronTitulo" xml:space="preserve">
+    <value>Not found</value>
+  </data>
+  <data name="Copias.Faltan.Encontre" xml:space="preserve">
+    <value>Found {0} file(s) and the library now uses them from there. Still missing: {1}. You can search another folder from Archivo → Find missing files…</value>
+  </data>
+  <data name="Copias.Faltan.Listo" xml:space="preserve">
+    <value>Done</value>
+  </data>
+  <data name="Copias.Faltan.AhoraNo" xml:space="preserve">
+    <value>Not now</value>
+  </data>
+  <data name="Copias.Faltan.TituloDespues" xml:space="preserve">
+    <value>Files of the backup are missing</value>
+  </data>
+  <data name="Copias.Faltan.Buscando" xml:space="preserve">
+    <value>Searching in «{0}»…</value>
+  </data>
+  <data name="Copias.TodosLosArchivos" xml:space="preserve">
+    <value>All files</value>
+  </data>
+  <data name="Copias.Guardar.Titulo" xml:space="preserve">
+    <value>Save a backup of the library</value>
+  </data>
+  <data name="Copias.Guardar.Filtro" xml:space="preserve">
+    <value>EcclesiaCast backup (*.ecbackup)</value>
+  </data>
+  <data name="Copias.Guardar.Siempre" xml:space="preserve">
+    <value>The songs, Bibles, themes, playlists and the media list always go in.</value>
+  </data>
+  <data name="Copias.Guardar.Elegi" xml:space="preserve">
+    <value>Choose which picture, video and music files go in. The ones you do not tick keep only their name: on another computer they will not show.</value>
+  </data>
+  <data name="Copias.Guardar.SinArchivos" xml:space="preserve">
+    <value>The library has no picture, video or music files on this computer.</value>
+  </data>
+  <data name="Copias.Guardar.Detalle" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="Copias.Guardar.UnArchivo" xml:space="preserve">
+    <value>1 file</value>
+  </data>
+  <data name="Copias.Guardar.Archivos" xml:space="preserve">
+    <value>{0} files</value>
+  </data>
+  <data name="Copias.Guardar.FaltaUno" xml:space="preserve">
+    <value>1 file of the library is not on this computer, so it cannot go in the backup.</value>
+  </data>
+  <data name="Copias.Guardar.FaltanVarios" xml:space="preserve">
+    <value>{0} files of the library are not on this computer, so they cannot go in the backup.</value>
+  </data>
+  <data name="Copias.Guardar.TotalNada" xml:space="preserve">
+    <value>The backup will be small: only the library, no files.</value>
+  </data>
+  <data name="Copias.Guardar.Total" xml:space="preserve">
+    <value>The chosen files add up to {0}, plus the library. Check that it fits where you will save it.</value>
+  </data>
+  <data name="Copias.Guardar.Todo" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="Copias.Guardar.Nada" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="Copias.Guardar.Cancelar" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Copias.Guardar.Aceptar" xml:space="preserve">
+    <value>Save the backup…</value>
+  </data>
+  <data name="Copias.Guardar.Progreso" xml:space="preserve">
+    <value>Save a backup</value>
+  </data>
+  <data name="Copias.Guardar.ProgresoBiblioteca" xml:space="preserve">
+    <value>Saving the library…</value>
+  </data>
+  <data name="Copias.Guardar.ProgresoConArchivos" xml:space="preserve">
+    <value>Saving the library and its files…</value>
+  </data>
+  <data name="Copias.Guardar.NoSePudoPreparar" xml:space="preserve">
+    <value>The backup could not be prepared</value>
+  </data>
+  <data name="Copias.Guardar.NoSePudo" xml:space="preserve">
+    <value>The backup could not be saved</value>
+  </data>
+  <data name="Copias.Guardar.QuedoEn" xml:space="preserve">
+    <value>The backup is in:
+
+{0}
+
+({1})</value>
+  </data>
+  <data name="Copias.Guardar.NoSeLeyoUno" xml:space="preserve">
+    <value>«{0}» could not be read, so it is not in the backup.</value>
+  </data>
+  <data name="Copias.Guardar.NoSeLeyeronVarios" xml:space="preserve">
+    <value>{0} files could not be read, so they are not in the backup (for example «{1}»).</value>
+  </data>
+  <data name="Copias.Guardar.GuardalaAfuera" xml:space="preserve">
+    <value>Keep it outside this computer (on a USB stick or in the cloud), because if the disk breaks, it goes with it.</value>
+  </data>
+  <data name="Copias.Guardar.Guardada" xml:space="preserve">
+    <value>Backup saved</value>
+  </data>
+  <data name="Copias.Restaurar.Titulo" xml:space="preserve">
+    <value>Restore from a backup</value>
+  </data>
+  <data name="Copias.Restaurar.Filtro" xml:space="preserve">
+    <value>EcclesiaCast backup (*.ecbackup;*.db)</value>
+  </data>
+  <data name="Copias.Restaurar.NoEsCopia" xml:space="preserve">
+    <value>Look for the one ending in «.ecbackup», or the file «ecclesiacast.db».</value>
+  </data>
+  <data name="Copias.Restaurar.NoEsCopiaTitulo" xml:space="preserve">
+    <value>That file is not an EcclesiaCast backup</value>
+  </data>
+  <data name="Copias.Restaurar.MasNueva" xml:space="preserve">
+    <value>That backup was made by a newer version of EcclesiaCast than the one installed.
+
+Update the program and try again.</value>
+  </data>
+  <data name="Copias.Restaurar.NoSePudoLeer" xml:space="preserve">
+    <value>The backup could not be read</value>
+  </data>
+  <data name="Copias.Restaurar.NoSePudo" xml:space="preserve">
+    <value>The backup could not be restored</value>
+  </data>
+  <data name="Copias.Restaurar.LaCopiaTiene" xml:space="preserve">
+    <value>The backup holds {0}.</value>
+  </data>
+  <data name="Copias.Restaurar.Y" xml:space="preserve">
+    <value>{0} and {1}</value>
+  </data>
+  <data name="Copias.Restaurar.Pregunta" xml:space="preserve">
+    <value>What do you want to bring from the backup?</value>
+  </data>
+  <data name="Copias.Restaurar.NoTiene" xml:space="preserve">
+    <value>(not in the backup)</value>
+  </data>
+  <data name="Copias.Restaurar.Canciones" xml:space="preserve">
+    <value>Songs</value>
+  </data>
+  <data name="Copias.Restaurar.Sermones" xml:space="preserve">
+    <value>Sermons</value>
+  </data>
+  <data name="Copias.Restaurar.Biblias" xml:space="preserve">
+    <value>Bibles</value>
+  </data>
+  <data name="Copias.Restaurar.Temas" xml:space="preserve">
+    <value>Themes</value>
+  </data>
+  <data name="Copias.Restaurar.Playlists" xml:space="preserve">
+    <value>Playlists</value>
+  </data>
+  <data name="Copias.Restaurar.MediosDe" xml:space="preserve">
+    <value>Media · {0}</value>
+  </data>
+  <data name="Copias.Restaurar.UnaCancion" xml:space="preserve">
+    <value>1 song</value>
+  </data>
+  <data name="Copias.Restaurar.VariasCanciones" xml:space="preserve">
+    <value>{0} songs</value>
+  </data>
+  <data name="Copias.Restaurar.UnSermon" xml:space="preserve">
+    <value>1 sermon</value>
+  </data>
+  <data name="Copias.Restaurar.VariosSermones" xml:space="preserve">
+    <value>{0} sermons</value>
+  </data>
+  <data name="Copias.Restaurar.UnaVersion" xml:space="preserve">
+    <value>1 version</value>
+  </data>
+  <data name="Copias.Restaurar.VariasVersiones" xml:space="preserve">
+    <value>{0} versions</value>
+  </data>
+  <data name="Copias.Restaurar.UnaVersionDeLaBiblia" xml:space="preserve">
+    <value>1 Bible version</value>
+  </data>
+  <data name="Copias.Restaurar.VariasVersionesDeLaBiblia" xml:space="preserve">
+    <value>{0} Bible versions</value>
+  </data>
+  <data name="Copias.Restaurar.UnTema" xml:space="preserve">
+    <value>1 theme</value>
+  </data>
+  <data name="Copias.Restaurar.VariosTemas" xml:space="preserve">
+    <value>{0} themes</value>
+  </data>
+  <data name="Copias.Restaurar.UnaPlaylist" xml:space="preserve">
+    <value>1 playlist</value>
+  </data>
+  <data name="Copias.Restaurar.VariasPlaylists" xml:space="preserve">
+    <value>{0} playlists</value>
+  </data>
+  <data name="Copias.Restaurar.UnLogo" xml:space="preserve">
+    <value>1 logo</value>
+  </data>
+  <data name="Copias.Restaurar.VariosLogos" xml:space="preserve">
+    <value>{0} logos</value>
+  </data>
+  <data name="Copias.Restaurar.UnaPista" xml:space="preserve">
+    <value>1 track</value>
+  </data>
+  <data name="Copias.Restaurar.VariasPistas" xml:space="preserve">
+    <value>{0} tracks</value>
+  </data>
+  <data name="Copias.Restaurar.UnMedio" xml:space="preserve">
+    <value>1 media item</value>
+  </data>
+  <data name="Copias.Restaurar.VariosMedios" xml:space="preserve">
+    <value>{0} media items</value>
+  </data>
+  <data name="Copias.Restaurar.UnArchivo" xml:space="preserve">
+    <value>1 picture, video or music file</value>
+  </data>
+  <data name="Copias.Restaurar.VariosArchivos" xml:space="preserve">
+    <value>{0} picture, video and music files</value>
+  </data>
+  <data name="Copias.Restaurar.Todo" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="Copias.Restaurar.Nada" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="Copias.Restaurar.YLoQueTenes" xml:space="preserve">
+    <value>And what you already have on this computer?</value>
+  </data>
+  <data name="Copias.Restaurar.Sumar" xml:space="preserve">
+    <value>Add the backup to what I have</value>
+  </data>
+  <data name="Copias.Restaurar.SumarDetalle" xml:space="preserve">
+    <value>Nothing is deleted. If something is already there with the same name, you will be asked what to do.</value>
+  </data>
+  <data name="Copias.Restaurar.ReemplazarOpcion" xml:space="preserve">
+    <value>Replace what I have with the backup</value>
+  </data>
+  <data name="Copias.Restaurar.ReemplazarTodoDetalle" xml:space="preserve">
+    <value>Your whole library becomes the one in the backup, as before. What you have now is kept aside.</value>
+  </data>
+  <data name="Copias.Restaurar.ReemplazarParteDetalle" xml:space="preserve">
+    <value>Only what is ticked: what you have of that becomes the backup's, and the rest stays as it is.</value>
+  </data>
+  <data name="Copias.Restaurar.SinArchivos" xml:space="preserve">
+    <value>The backup does not carry the picture, video or music files: if they are not on this computer, after the restart you can look for them in a folder.</value>
+  </data>
+  <data name="Copias.Restaurar.Pie" xml:space="preserve">
+    <value>When it finishes, EcclesiaCast closes and opens again by itself. What you have now is kept aside, just in case.</value>
+  </data>
+  <data name="Copias.Restaurar.Cancelar" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Copias.Restaurar.Seguir" xml:space="preserve">
+    <value>Continue</value>
+  </data>
+  <data name="Copias.Restaurar.TituloPregunta" xml:space="preserve">
+    <value>Restore the backup</value>
+  </data>
+  <data name="Copias.Restaurar.ReemplazarTodoPregunta" xml:space="preserve">
+    <value>EVERYTHING you have now (songs, sermons, Bibles, themes, media and playlists) is replaced by what is in the backup.
+
+The current library is kept aside, just in case, and EcclesiaCast will close and open again by itself.</value>
+  </data>
+  <data name="Copias.Restaurar.ReemplazarTodo" xml:space="preserve">
+    <value>Replace everything</value>
+  </data>
+  <data name="Copias.Restaurar.AhoraNo" xml:space="preserve">
+    <value>Not now</value>
+  </data>
+  <data name="Copias.Restaurar.TituloParte" xml:space="preserve">
+    <value>Restore part of the backup</value>
+  </data>
+  <data name="Copias.Restaurar.ReemplazarPartePregunta" xml:space="preserve">
+    <value>What you have now of this becomes the backup's:
+
+{0}
+
+Whatever has the same name stays in its place with the backup's content, and what the backup does not have goes away. The rest of your library stays as it is.
+
+The current library is kept aside, just in case, and EcclesiaCast will close and open again by itself.</value>
+  </data>
+  <data name="Copias.Restaurar.Reemplazar" xml:space="preserve">
+    <value>Replace</value>
+  </data>
+  <data name="Copias.Restaurar.Sumando" xml:space="preserve">
+    <value>Adding the backup to the library…</value>
+  </data>
+  <data name="Copias.Restaurar.Preparando" xml:space="preserve">
+    <value>Preparing the library…</value>
+  </data>
+  <data name="Copias.Restaurar.Copiando" xml:space="preserve">
+    <value>Copying the pictures, videos and music…</value>
+  </data>
+  <data name="Copias.Restaurar.AbriloAMano" xml:space="preserve">
+    <value>Open it again by hand and the restore finishes by itself.</value>
+  </data>
+  <data name="Copias.Restaurar.NoSeAbrioSolo" xml:space="preserve">
+    <value>The backup is ready, but EcclesiaCast could not open itself again</value>
+  </data>
+  <data name="Copias.Conflictos.Titulo" xml:space="preserve">
+    <value>You already have things with the same name</value>
+  </data>
+  <data name="Copias.Conflictos.Explicacion" xml:space="preserve">
+    <value>Choose what to do with each one. The identical ones come ticked not to be brought in. «Replace» puts the backup's in place of yours, so playlists keep finding it. The filters below shorten the list; the «For…» buttons act only on those shown.</value>
+  </data>
+  <data name="Copias.Conflictos.UnaYaEsta" xml:space="preserve">
+    <value>1 thing in the backup is already in your library with the same name</value>
+  </data>
+  <data name="Copias.Conflictos.VariasYaEstan" xml:space="preserve">
+    <value>{0} things in the backup are already in your library with the same name</value>
+  </data>
+  <data name="Copias.Conflictos.YEsIgual" xml:space="preserve">
+    <value>, and it is identical.</value>
+  </data>
+  <data name="Copias.Conflictos.YTodasIguales" xml:space="preserve">
+    <value>, and all of them are identical.</value>
+  </data>
+  <data name="Copias.Conflictos.UnaIgual" xml:space="preserve">
+    <value> ({0} is identical).</value>
+  </data>
+  <data name="Copias.Conflictos.AlgunasIguales" xml:space="preserve">
+    <value> ({0} are identical).</value>
+  </data>
+  <data name="Copias.Conflictos.FiltroTipo" xml:space="preserve">
+    <value>Show only one kind of thing</value>
+  </data>
+  <data name="Copias.Conflictos.FiltroIgual" xml:space="preserve">
+    <value>The different ones are those to decide; the identical ones come ticked not to be brought in</value>
+  </data>
+  <data name="Copias.Conflictos.SoloDistintas" xml:space="preserve">
+    <value>Only the different ones ({0})</value>
+  </data>
+  <data name="Copias.Conflictos.SoloIguales" xml:space="preserve">
+    <value>Only the identical ones ({0})</value>
+  </data>
+  <data name="Copias.Conflictos.Todas" xml:space="preserve">
+    <value>Different and identical ({0})</value>
+  </data>
+  <data name="Copias.Conflictos.Buscar" xml:space="preserve">
+    <value>Search by name…</value>
+  </data>
+  <data name="Copias.Conflictos.ConTodas" xml:space="preserve">
+    <value>For all ({0}):</value>
+  </data>
+  <data name="Copias.Conflictos.ConLaQueSeVe" xml:space="preserve">
+    <value>For the one shown (1):</value>
+  </data>
+  <data name="Copias.Conflictos.ConLasQueSeVen" xml:space="preserve">
+    <value>For the {0} shown:</value>
+  </data>
+  <data name="Copias.Conflictos.TraerComoCopia" xml:space="preserve">
+    <value>Bring in as a copy</value>
+  </data>
+  <data name="Copias.Conflictos.Reemplazar" xml:space="preserve">
+    <value>Replace</value>
+  </data>
+  <data name="Copias.Conflictos.ReemplazarLoQueTengo" xml:space="preserve">
+    <value>Replace what I have</value>
+  </data>
+  <data name="Copias.Conflictos.NoTraer" xml:space="preserve">
+    <value>Skip</value>
+  </data>
+  <data name="Copias.Conflictos.LoSugerido" xml:space="preserve">
+    <value>Suggested</value>
+  </data>
+  <data name="Copias.Conflictos.LoSugeridoAyuda" xml:space="preserve">
+    <value>The identical ones are not brought in; the different ones come as copies.</value>
+  </data>
+  <data name="Copias.Conflictos.Igual" xml:space="preserve">
+    <value>It is identical to what you already have</value>
+  </data>
+  <data name="Copias.Conflictos.Distinto" xml:space="preserve">
+    <value>It is not identical to what you already have</value>
+  </data>
+  <data name="Copias.Conflictos.LoQueTenes" xml:space="preserve">
+    <value>What you have</value>
+  </data>
+  <data name="Copias.Conflictos.LoDeLaCopia" xml:space="preserve">
+    <value>The backup's</value>
+  </data>
+  <data name="Copias.Conflictos.NoEstaAca" xml:space="preserve">
+    <value>The file is not on this computer.</value>
+  </data>
+  <data name="Copias.Conflictos.NoLoTrae" xml:space="preserve">
+    <value>The backup does not carry the file.</value>
+  </data>
+  <data name="Copias.Conflictos.SinFecha" xml:space="preserve">
+    <value>No date (backup from before 1.6.1)</value>
+  </data>
+  <data name="Copias.Conflictos.Creado" xml:space="preserve">
+    <value>Created on {0:d/M/yyyy}</value>
+  </data>
+  <data name="Copias.Conflictos.Modificado" xml:space="preserve">
+    <value>changed on {0:d/M/yyyy}</value>
+  </data>
+  <data name="Copias.Conflictos.Ninguna" xml:space="preserve">
+    <value>None matches what you chose above.</value>
+  </data>
+  <data name="Copias.Conflictos.UnaComoCopia" xml:space="preserve">
+    <value>1 comes as a copy</value>
+  </data>
+  <data name="Copias.Conflictos.VariasComoCopia" xml:space="preserve">
+    <value>{0} come as copies</value>
+  </data>
+  <data name="Copias.Conflictos.UnaReemplaza" xml:space="preserve">
+    <value>1 replaces yours</value>
+  </data>
+  <data name="Copias.Conflictos.VariasReemplazan" xml:space="preserve">
+    <value>{0} replace yours</value>
+  </data>
+  <data name="Copias.Conflictos.UnaNoSeTrae" xml:space="preserve">
+    <value>1 is not brought in</value>
+  </data>
+  <data name="Copias.Conflictos.VariasNoSeTraen" xml:space="preserve">
+    <value>{0} are not brought in</value>
+  </data>
+  <data name="Copias.Conflictos.DeLas" xml:space="preserve">
+    <value>Of the {0}: </value>
+  </data>
+  <data name="Copias.Conflictos.ElResto" xml:space="preserve">
+    <value>{0}. The rest of the backup is added.</value>
+  </data>
+  <data name="Copias.Conflictos.Cancelar" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Copias.Conflictos.Sumar" xml:space="preserve">
+    <value>Add to the library</value>
+  </data>
+  <data name="Copias.Progreso.Empezando" xml:space="preserve">
+    <value>Starting…</value>
+  </data>
+  <data name="Copias.Progreso.Cancelando" xml:space="preserve">
+    <value>Cancelling…</value>
+  </data>
+  <data name="Copias.Progreso.Cancelar" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Medios.Brillo.Normal" xml:space="preserve">
+    <value>«{0}»: its media show as they are.</value>
+  </data>
+  <data name="Medios.Brillo.Cambiado" xml:space="preserve">
+    <value>«{0}»: brightness {1} for all its media (saved in the tab).</value>
+  </data>
+  <data name="Medios.Brillo.Titulo" xml:space="preserve">
+    <value>Brightness</value>
+  </data>
+  <data name="Medios.Brillo.Nombre" xml:space="preserve">
+    <value>Brightness of the tab's media</value>
+  </data>
+  <data name="Medios.Brillo.Ayuda" xml:space="preserve">
+    <value>Darkens (less) or lightens (more) the media so the lyrics stand out. 0 = as it is. Saved in the tab: all its media come out with this brightness.</value>
+  </data>
+  <data name="Medios.Brillo.Volver" xml:space="preserve">
+    <value>Back to the usual brightness (0) in this tab</value>
+  </data>
+  <data name="Medios.Pestana.Carrusel" xml:space="preserve">
+    <value>Carousel: with one click on a media item, it goes through all its pictures and videos by itself. Right-click → Configurar… for the seconds and the animation.</value>
+  </data>
+  <data name="Transmision.Que.TextoRapido" xml:space="preserve">
+    <value>The quick text</value>
+  </data>
+  <data name="Transmision.Que.AvisoAlPie" xml:space="preserve">
+    <value>The ticker</value>
+  </data>
+  <data name="Transmision.Que.CuentaRegresiva" xml:space="preserve">
+    <value>The countdown</value>
+  </data>
+  <data name="Transmision.Que.Sale" xml:space="preserve">
+    <value>{0} goes out on the stream.</value>
+  </data>
+  <data name="Transmision.Que.NoSale" xml:space="preserve">
+    <value>{0} no longer goes out on the stream.</value>
+  </data>
+  <data name="Transmision.Pestana.Sale" xml:space="preserve">
+    <value>«{0}»: its pictures and videos go out on the stream.</value>
+  </data>
+  <data name="Transmision.Pestana.NoSale" xml:space="preserve">
+    <value>«{0}»: its pictures and videos no longer go out on the stream.</value>
+  </data>
+  <data name="Atajos.EscenarioNoExiste" xml:space="preserve">
+    <value>{0}: the stage screen «{1}» no longer exists.</value>
+  </data>
+  <data name="Atajos.EscenarioYaPuesto" xml:space="preserve">
+    <value>Stage screen: {0} (it was already on).</value>
+  </data>
+  <data name="Atajos.CronometroEnMarcha" xml:space="preserve">
+    <value>Stopwatch running.</value>
+  </data>
+  <data name="Atajos.CronometroEnPausa" xml:space="preserve">
+    <value>Stopwatch paused.</value>
+  </data>
+  <data name="Atajos.CronometroEnCero" xml:space="preserve">
+    <value>Stopwatch reset.</value>
+  </data>
+  <data name="Atajos.SinSeccion" xml:space="preserve">
+    <value>No section is chosen in the Tiempos tab.</value>
+  </data>
+  <data name="Formato.Copiado" xml:space="preserve">
+    <value>«{0}» format copied: paste it on another «{0}» slide.</value>
+  </data>
+  <data name="Formato.PrimeroCopia" xml:space="preserve">
+    <value>First copy the format of a slide (right-click → Copy format).</value>
+  </data>
+  <data name="Formato.OtroTipo" xml:space="preserve">
+    <value>The copied format is from «{0}»: it only goes on «{0}» slides.</value>
+  </data>
+  <data name="Formato.Deshacer" xml:space="preserve">
+    <value>paste the format</value>
+  </data>
+  <data name="Formato.GuardarSermon" xml:space="preserve">
+    <value>Save the sermon «{0}»</value>
+  </data>
+  <data name="Formato.Pegado" xml:space="preserve">
+    <value>Format pasted.</value>
+  </data>
+  <data name="Formato.PegadoEnVarias" xml:space="preserve">
+    <value>Format pasted on {0} «{1}» slides.</value>
+  </data>
+  <data name="Cuenta.Panel.ATuGusto" xml:space="preserve">
+    <value>{0} (your way)</value>
+  </data>
+  <data name="Cuenta.Panel.FondoPuesto" xml:space="preserve">
+    <value>Whatever background is on</value>
+  </data>
+  <data name="Cuenta.Panel.ElLogo" xml:space="preserve">
+    <value>The logo</value>
+  </data>
+  <data name="Cuenta.Panel.FaltanMinutos" xml:space="preserve">
+    <value>Countdown: enter how many minutes are left, for example 5.</value>
+  </data>
+  <data name="Cuenta.Panel.FaltaHora" xml:space="preserve">
+    <value>Countdown: write the time like 10:30 or 19:00.</value>
+  </data>
+  <data name="Cuenta.Cambiada" xml:space="preserve">
+    <value>Countdown changed; it keeps its time.</value>
+  </data>
+  <data name="Cuenta.Empezo" xml:space="preserve">
+    <value>Countdown: {0} ({1}).</value>
+  </data>
+  <data name="Cuenta.Sigue" xml:space="preserve">
+    <value>Countdown: resumed.</value>
+  </data>
+  <data name="Cuenta.EnPausa" xml:space="preserve">
+    <value>Countdown paused at {0}.</value>
+  </data>
+  <data name="Cuenta.Ahora" xml:space="preserve">
+    <value>Countdown: {0}.</value>
+  </data>
+  <data name="Cuenta.Detenida" xml:space="preserve">
+    <value>Countdown stopped.</value>
+  </data>
+  <data name="Cuenta.NoSaleEnNingunLado" xml:space="preserve">
+    <value>It shows nowhere: the countdown's 📡 box is unticked.</value>
+  </data>
+  <data name="Cuenta.CeroSinSalida" xml:space="preserve">
+    <value>The countdown reached zero with the output off: «{0}» was not put up.</value>
+  </data>
+  <data name="Cuenta.EnCero" xml:space="preserve">
+    <value>Countdown at zero: {0}.</value>
+  </data>
+  <data name="Cuenta.Lugar.Ambos" xml:space="preserve">
+    <value>Screen and stream</value>
+  </data>
+  <data name="Cuenta.Lugar.Transmision" xml:space="preserve">
+    <value>Stream only</value>
+  </data>
+  <data name="Cuenta.Lugar.Pantalla" xml:space="preserve">
+    <value>Screen only</value>
+  </data>
+  <data name="Antes.Versiculo.Prendido" xml:space="preserve">
+    <value>Click: see in PREVIEW · Double-click or Enter: project it</value>
+  </data>
+  <data name="Antes.Versiculo.Apagado" xml:space="preserve">
+    <value>Projects this verse</value>
+  </data>
+  <data name="Antes.Prendido" xml:space="preserve">
+    <value>Preview before projecting: on. One click shows the slide, picture or video in PREVIEW; double-click or Enter projects it.</value>
+  </data>
+  <data name="Antes.Apagado" xml:space="preserve">
+    <value>Preview before projecting: off. One click projects the slide.</value>
+  </data>
+  <data name="Antes.DiapositivaEnPreview" xml:space="preserve">
+    <value>In PREVIEW, not projected: {0}. Double-click or Enter projects it.</value>
+  </data>
+  <data name="Antes.MedioSinPoner" xml:space="preserve">
+    <value>Not up yet: «{0}». Double-click or Enter puts it up.</value>
+  </data>
+  <data name="Antes.FondoSinPoner" xml:space="preserve">
+    <value>Background not up yet: «{0}». Double-click, Enter or projecting the slide puts it up.</value>
+  </data>
+  <data name="Antes.MedioEnPreview" xml:space="preserve">
+    <value>In PREVIEW, not up yet: «{0}». Double-click or Enter puts it up.</value>
+  </data>
+  <data name="Antes.FondoEnPreview" xml:space="preserve">
+    <value>In PREVIEW, not up yet: the background «{0}» with the marked slide. Double-click or Enter puts it up; so does projecting the slide.</value>
+  </data>
+  <data name="Looks.Accion.SinFondo" xml:space="preserve">
+    <value>Put «{0}» with no background on «{1}»</value>
+  </data>
+  <data name="Looks.Accion.TemaPrincipal" xml:space="preserve">
+    <value>Go back to the main theme on «{0}»</value>
+  </data>
+  <data name="Looks.Accion.UsarTema" xml:space="preserve">
+    <value>Use the theme «{0}» on «{1}»</value>
+  </data>
+  <data name="Looks.Accion.DisenoSermon" xml:space="preserve">
+    <value>Change the design of the sermon «{0}»</value>
+  </data>
+  <data name="Looks.Accion.Plantilla" xml:space="preserve">
+    <value>Put the template «{0}» on «{1}»</value>
+  </data>
+  <data name="Looks.Accion.GuardarDiseno" xml:space="preserve">
+    <value>Save the design «{0}»</value>
+  </data>
+  <data name="Looks.Accion.Retocar" xml:space="preserve">
+    <value>Touch up the design of the sermon «{0}»</value>
+  </data>
+  <data name="Looks.Deshacer" xml:space="preserve">
+    <value>change the design</value>
+  </data>
+  <data name="Looks.DisenoActualizado" xml:space="preserve">
+    <value>Sermon design updated.</value>
+  </data>
+  <data name="Looks.TemaActualizado" xml:space="preserve">
+    <value>Song theme updated.</value>
+  </data>
+  <data name="Looks.SermonConDiseno" xml:space="preserve">
+    <value>The sermon now has the design «{0}».</value>
+  </data>
+  <data name="Looks.SigueTemaPrincipal" xml:space="preserve">
+    <value>«{0}» follows the main theme.</value>
+  </data>
+  <data name="Looks.UsaTema" xml:space="preserve">
+    <value>«{0}» now uses the theme «{1}».</value>
+  </data>
+  <data name="Looks.TemaPropio" xml:space="preserve">
+    <value>«{0}» now has its own theme («{1}»).</value>
+  </data>
+  <data name="Looks.TituloSermon" xml:space="preserve">
+    <value>Design of the sermon «{0}»</value>
+  </data>
+  <data name="Looks.TituloCancion" xml:space="preserve">
+    <value>Theme of the song «{0}»</value>
+  </data>
+  <data name="Biblioteca.Sermones.Pestana" xml:space="preserve">
+    <value>Sermons</value>
+  </data>
+  <data name="Biblioteca.Sermones.EnVivo" xml:space="preserve">
+    <value>Live</value>
+  </data>
+  <data name="Biblioteca.Sermones.PestanaAyuda" xml:space="preserve">
+    <value>Presentations and sermons: slides built in the design editor</value>
+  </data>
+  <data name="Biblioteca.Sermones.Nuevo" xml:space="preserve">
+    <value> New</value>
+  </data>
+  <data name="Biblioteca.Sermones.NuevoNombre" xml:space="preserve">
+    <value>New presentation or sermon</value>
+  </data>
+  <data name="Biblioteca.Sermones.NuevoAyuda" xml:space="preserve">
+    <value>New presentation or sermon: give it a name and the editor opens</value>
+  </data>
+  <data name="Biblioteca.Sermones.Vacia" xml:space="preserve">
+    <value>There are no sermons yet.</value>
+  </data>
+  <data name="Biblioteca.Sermones.MenuEditar" xml:space="preserve">
+    <value>Edit slides</value>
+  </data>
+  <data name="Biblioteca.Sermones.MenuNombre" xml:space="preserve">
+    <value>Rename…</value>
+  </data>
+  <data name="Biblioteca.Sermones.MenuDiseno" xml:space="preserve">
+    <value>Sermon design…</value>
+  </data>
+  <data name="Biblioteca.Sermones.MenuRetocar" xml:space="preserve">
+    <value>Touch up the sermon design…</value>
+  </data>
+  <data name="Biblioteca.Sermones.MenuDuplicar" xml:space="preserve">
+    <value>Duplicate</value>
+  </data>
+  <data name="Biblioteca.Sermones.MenuEliminar" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Biblioteca.Editar" xml:space="preserve">
+    <value>Edit the chosen one</value>
+  </data>
+  <data name="Biblioteca.Eliminar" xml:space="preserve">
+    <value>Delete the chosen one</value>
+  </data>
+  <data name="Biblioteca.Buscar.Ayuda" xml:space="preserve">
+    <value>Search by title, artist or text</value>
+  </data>
+  <data name="Biblioteca.SinResultados" xml:space="preserve">
+    <value>Nothing matches.</value>
+  </data>
+  <data name="Menu.Edicion.NuevoSermon" xml:space="preserve">
+    <value>New presentation or sermon…</value>
+  </data>
+  <data name="Sermones.Nuevo.Titulo" xml:space="preserve">
+    <value>New presentation or sermon</value>
+  </data>
+  <data name="Sermones.Nuevo.Pregunta" xml:space="preserve">
+    <value>What shall we call it?</value>
+  </data>
+  <data name="Sermones.Renombrar.Titulo" xml:space="preserve">
+    <value>Rename</value>
+  </data>
+  <data name="Sermones.Renombrar.Nombre" xml:space="preserve">
+    <value>Name:</value>
+  </data>
+  <data name="Sermones.Deshacer.Nueva" xml:space="preserve">
+    <value>add a new slide</value>
+  </data>
+  <data name="Sermones.Deshacer.Separar" xml:space="preserve">
+    <value>split off a point as a title</value>
+  </data>
+  <data name="Sermones.Deshacer.Versiculos" xml:space="preserve">
+    <value>add Bible verses</value>
+  </data>
+  <data name="Sermones.Guardado" xml:space="preserve">
+    <value>Sermon saved.</value>
+  </data>
+  <data name="Sermones.PuntoComoTitulo" xml:space="preserve">
+    <value>«{0}» is now a title slide.</value>
+  </data>
+  <data name="Sermones.SinBiblia" xml:space="preserve">
+    <value>No Bible is installed.</value>
+  </data>
+  <data name="Sermones.Versiculos.Titulo" xml:space="preserve">
+    <value>Bible verses</value>
+  </data>
+  <data name="Sermones.Versiculos.Pasaje" xml:space="preserve">
+    <value>Passage (for example John 2:3-7 or Psalm 23):</value>
+  </data>
+  <data name="Sermones.Versiculos.Uno" xml:space="preserve">
+    <value>1 slide with the verse was added.</value>
+  </data>
+  <data name="Sermones.Versiculos.Varios" xml:space="preserve">
+    <value>{0} slides with the verses were added.</value>
+  </data>
+  <data name="Sermones.PasajeNoEntendido" xml:space="preserve">
+    <value>That passage was not understood. Write it like «John 2:3-7».</value>
+  </data>
+  <data name="Remoto.DireccionNoPermitida" xml:space="preserve">
+    <value>Address not allowed: use the IP or the name of the computer.</value>
+  </data>
+  <data name="Remoto.PuertosOcupados" xml:space="preserve">
+    <value>Another program may be using them.</value>
+  </data>
+  <data name="Remoto.SinPuertoParaVer" xml:space="preserve">
+    <value>No port could be opened to see the stream</value>
+  </data>
+  <data name="Biblia.Accion.AbrirCapitulo" xml:space="preserve">
+    <value>Open chapter {0} {1} ({2})</value>
+  </data>
+  <data name="Biblia.Versiculos.ConPreview" xml:space="preserve">
+    <value>{0} verse(s). Click to see it in PREVIEW; double-click or Enter projects it.</value>
+  </data>
+  <data name="Biblia.Versiculos.SinPreview" xml:space="preserve">
+    <value>{0} verse(s). Click a slide to project.</value>
+  </data>
+  <data name="Fondo.Accion.QuitarBiblia" xml:space="preserve">
+    <value>Remove the Bible's own background</value>
+  </data>
+  <data name="Fondo.Accion.Biblia" xml:space="preserve">
+    <value>Bible background: {0} {1}</value>
+  </data>
+  <data name="Fondo.BibliaUsara" xml:space="preserve">
+    <value>The Bible will use {0} as background each time you project a verse after something else.</value>
+  </data>
+  <data name="Fondo.Accion.Quitar" xml:space="preserve">
+    <value>Remove the own background of «{0}»</value>
+  </data>
+  <data name="Fondo.Accion.Propio" xml:space="preserve">
+    <value>Own background of «{0}»: {1}</value>
+  </data>
+  <data name="Fondo.CancionUsara" xml:space="preserve">
+    <value>«{0}» will use {1} as background each time you project it.</value>
+  </data>
+  <data name="Fondo.SermonUsara" xml:space="preserve">
+    <value>«{0}» will use {1} as background each time you project this sermon.</value>
+  </data>
+  <data name="Placas.Editando.Aviso" xml:space="preserve">
+    <value>✏ Editing «{0}». «Save» changes it; «Clear» leaves it as it was.</value>
+  </data>
+  <data name="Placas.CamposLimpios" xml:space="preserve">
+    <value>Fields cleared. The saved plates did not change.</value>
+  </data>
+  <data name="Placas.Editando" xml:space="preserve">
+    <value>Editing the plate «{0}».</value>
+  </data>
+  <data name="Placas.SoloTransmision" xml:space="preserve">
+    <value>Plate on the stream only (OBS)</value>
+  </data>
+  <data name="Placas.EnPantalla" xml:space="preserve">
+    <value>Plate on screen</value>
+  </data>
+  <data name="Placas.Casilla.Esta" xml:space="preserve">
+    <value>This plate on the stream only</value>
+  </data>
+  <data name="Placas.Casilla.EstaAyuda" xml:space="preserve">
+    <value>Shows only in OBS or vMix: the projector does not change. It is saved with the plate</value>
+  </data>
+  <data name="Placas.Casilla.Todas" xml:space="preserve">
+    <value>All on the stream only</value>
+  </data>
+  <data name="Placas.Casilla.TodasAyuda" xml:space="preserve">
+    <value>No plate goes to the projector: only OBS or vMix, whatever each one says</value>
+  </data>
+  <data name="Placas.Lista.SoloObs" xml:space="preserve">
+    <value>OBS only</value>
+  </data>
+  <data name="Placas.Etiqueta" xml:space="preserve">
+    <value>Label</value>
+  </data>
+  <data name="Placas.EtiquetaNombre" xml:space="preserve">
+    <value>Label of the plate</value>
+  </data>
+  <data name="Placas.EtiquetaAyuda" xml:space="preserve">
+    <value>The small line («Worship ministry», «Today's message»). Empty, the style's is used</value>
+  </data>
+  <data name="Placas.Enlace" xml:space="preserve">
+    <value>QR link</value>
+  </data>
+  <data name="Placas.EnlaceNombre" xml:space="preserve">
+    <value>QR code link</value>
+  </data>
+  <data name="Placas.EnlaceAyuda" xml:space="preserve">
+    <value>The address the QR code opens (your Instagram, your website). Empty, no code. No QR with a picture: remove it with ✕</value>
+  </data>
+  <data name="Placas.DisenarAyuda" xml:space="preserve">
+    <value>Colors, size of the box, fonts, place, and how it comes in and goes out</value>
+  </data>
+  <data name="Placas.EstiloAyuda" xml:space="preserve">
+    <value>How the plate looks and how it moves. They are designed with «✏ Design…»</value>
+  </data>
+  <data name="Placas.Disenador.Diseno" xml:space="preserve">
+    <value>DESIGN</value>
+  </data>
+  <data name="Placas.Disenador.DisenoAyuda" xml:space="preserve">
+    <value>«Classic» is built piece by piece; the others come already drawn and you change colors, fonts, size and place</value>
+  </data>
+  <data name="Placas.Disenador.Tamano" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="Placas.Disenador.TamanoAyuda" xml:space="preserve">
+    <value>The size of the whole plate, in percent</value>
+  </data>
+  <data name="Placas.Disenador.Color2" xml:space="preserve">
+    <value>2nd color</value>
+  </data>
+  <data name="Placas.Disenador.Color2Nombre" xml:space="preserve">
+    <value>Second color</value>
+  </data>
+  <data name="Placas.Disenador.Color2Ayuda" xml:space="preserve">
+    <value>The end of the gradient, the second block, the dots or the circle</value>
+  </data>
+  <data name="Placas.Disenador.Color3" xml:space="preserve">
+    <value>3rd color</value>
+  </data>
+  <data name="Placas.Disenador.Color3Nombre" xml:space="preserve">
+    <value>Third color</value>
+  </data>
+  <data name="Placas.Disenador.Color3Ayuda" xml:space="preserve">
+    <value>The event's circle and the message's label</value>
+  </data>
+  <data name="Placas.Disenador.Paleta" xml:space="preserve">
+    <value>Choose from a palette</value>
+  </data>
+  <data name="Placas.Disenador.Icono" xml:space="preserve">
+    <value>Icon</value>
+  </data>
+  <data name="Placas.Disenador.IconoAyuda" xml:space="preserve">
+    <value>Goes in the circle or square when the plate has no picture</value>
+  </data>
+  <data name="Placas.Disenador.EtiquetaAyuda" xml:space="preserve">
+    <value>The small line when the plate has none of its own</value>
+  </data>
+  <data name="Placas.Disenador.Redonda" xml:space="preserve">
+    <value>Picture or icon in a circle</value>
+  </data>
+  <data name="Placas.Disenador.Adornos" xml:space="preserve">
+    <value>Card decorations</value>
+  </data>
+  <data name="Placas.Disenador.Letra2" xml:space="preserve">
+    <value>2nd font</value>
+  </data>
+  <data name="Placas.Disenador.Letra2Ayuda" xml:space="preserve">
+    <value>Font of the role in the ready-made designs; empty, the same as the name</value>
+  </data>
+  <data name="Placas.Disenador.SeccionColor" xml:space="preserve">
+    <value>MAIN COLOR AND BAND</value>
+  </data>
+  <data name="Placas.Limpiar" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="Placas.LimpiarNombre" xml:space="preserve">
+    <value>Clear what is written on the plate</value>
+  </data>
+  <data name="Placas.LimpiarAyuda" xml:space="preserve">
+    <value>Empties the name, the role and the picture. Saved plates do not change</value>
+  </data>
+  <data name="Placas.Lista.Ayuda" xml:space="preserve">
+    <value>Drag to reorder them. New ones go on top</value>
+  </data>
+  <data name="Placas.Lista.EditarNombre" xml:space="preserve">
+    <value>Edit the plate</value>
+  </data>
+  <data name="Placas.Lista.EditarAyuda" xml:space="preserve">
+    <value>Load this plate above to change it</value>
+  </data>
+  <data name="Placas.Menu.Mostrar" xml:space="preserve">
+    <value>Show</value>
+  </data>
+  <data name="Placas.Menu.Editar" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="Placas.Menu.Subir" xml:space="preserve">
+    <value>Move up</value>
+  </data>
+  <data name="Placas.Menu.Bajar" xml:space="preserve">
+    <value>Move down</value>
+  </data>
+  <data name="Medios.Orden.MoverUno" xml:space="preserve">
+    <value>Move the media «{0}» inside «{1}»</value>
+  </data>
+  <data name="Medios.Orden.MoverVarios" xml:space="preserve">
+    <value>Move {0} media items inside «{1}»</value>
+  </data>
+  <data name="Medios.Orden.PasoUno" xml:space="preserve">
+    <value>«{0}» moved to position {1} of «{2}».</value>
+  </data>
+  <data name="Medios.Orden.PasaronVarios" xml:space="preserve">
+    <value>{0} media items moved to position {1} of «{2}».</value>
+  </data>
+  <data name="Canciones.DiapositivaAgregada" xml:space="preserve">
+    <value>New slide added.</value>
+  </data>
+  <data name="Candado.Trabado.Canciones" xml:space="preserve">
+    <value>🔒 Order locked: song slides no longer move when dragged.</value>
+  </data>
+  <data name="Candado.Trabado.Sermon" xml:space="preserve">
+    <value>🔒 Order locked: sermon slides no longer move when dragged.</value>
+  </data>
+  <data name="Candado.Destrabado.Canciones" xml:space="preserve">
+    <value>🔓 Order unlocked: drag a song slide to move it, and Ctrl+Z / Ctrl+Y undo and redo. Sermons have their own lock. Click the lock again to lock it.</value>
+  </data>
+  <data name="Candado.Destrabado.Sermon" xml:space="preserve">
+    <value>🔓 Order unlocked: drag a sermon slide to move it, and Ctrl+Z / Ctrl+Y undo and redo. Songs have their own lock. Click the lock again to lock it.</value>
+  </data>
+  <data name="Medios.Vacia" xml:space="preserve">
+    <value>Add pictures or videos with 📥 and apply them with one click.</value>
+  </data>
+  <data name="Medios.Carrusel.Vacio" xml:space="preserve">
+    <value>▶ This tab is a carousel: drag pictures and videos here (or add them with 📥) and click one to start. Then they go by themselves, one after another; to change the seconds or the animation: right-click the tab → Configurar…</value>
+  </data>
+  <data name="Medios.Transicion.Corte" xml:space="preserve">
+    <value>straight cut</value>
+  </data>
+  <data name="Medios.Transicion.Deslizamiento" xml:space="preserve">
+    <value>slide</value>
+  </data>
+  <data name="Medios.Transicion.Acercamiento" xml:space="preserve">
+    <value>soft zoom</value>
+  </data>
+  <data name="Medios.Transicion.Fundido" xml:space="preserve">
+    <value>fade</value>
+  </data>
+  <data name="Medios.Carrusel.EnOrden" xml:space="preserve">
+    <value>▶ «{0}» is a carousel in order: click a media item to start; pictures last {1} s (or what their Properties say), with {2} between them.</value>
+  </data>
+  <data name="Medios.Carrusel.AlAzar" xml:space="preserve">
+    <value>▶ «{0}» is a random carousel: click a media item to start; pictures last {1} s (or what their Properties say), with {2} between them.</value>
+  </data>
+  <data name="Medios.Fin.Continua" xml:space="preserve">
+    <value>Continuous playback in «{0}» → {1}.</value>
+  </data>
+  <data name="Medios.Fin.Logo" xml:space="preserve">
+    <value>"{0}" ended → logo.</value>
+  </data>
+  <data name="Medios.Fin.CarruselParado" xml:space="preserve">
+    <value>Carousel «{0}» stopped: the output is off. Put up a media item to go on.</value>
+  </data>
+  <data name="Medios.Fin.SalidaApagada" xml:space="preserve">
+    <value>"{0}" ended with the output off.</value>
+  </data>
+  <data name="Medios.Fin.Termino" xml:space="preserve">
+    <value>"{0}" ended.</value>
+  </data>
+  <data name="Tarjeta.Antes" xml:space="preserve">
+    <value>Click: see in PREVIEW · Double-click or Enter: project</value>
+  </data>
+  <data name="Tarjeta.Antes.Pagina" xml:space="preserve">
+    <value> · Right-click: Properties</value>
+  </data>
+  <data name="Tarjeta.Antes.Versiculo" xml:space="preserve">
+    <value> · Right-click: add to the playlist</value>
+  </data>
+  <data name="Tarjeta.Antes.Cancion" xml:space="preserve">
+    <value> · Drag (with the order unlocked 🔓): move it · Right-click: more options</value>
+  </data>
+  <data name="Tarjeta.CapituloAnterior" xml:space="preserve">
+    <value>Click: opens the previous chapter without projecting</value>
+  </data>
+  <data name="Tarjeta.CapituloSiguiente" xml:space="preserve">
+    <value>Click: opens the next chapter without projecting</value>
+  </data>
+  <data name="Licencias.Boton" xml:space="preserve">
+    <value>Third-party licenses</value>
+  </data>
+  <data name="Licencias.Titulo" xml:space="preserve">
+    <value>Third-party licenses</value>
+  </data>
+  <data name="Licencias.Cerrar" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Menu.Ayuda.QueFaltaEnMac" xml:space="preserve">
+    <value>What is missing on Mac</value>
+  </data>
+  <data name="Menu.Archivo.BuscarFaltan" xml:space="preserve">
+    <value>Find missing files…</value>
+  </data>
+  <data name="Menu.Archivo.BuscarFaltanAyuda" xml:space="preserve">
+    <value>Pictures, videos or music the library cannot find: they are looked for by name in the folder you choose.</value>
+  </data>
+  <data name="Transmision.Casilla" xml:space="preserve">
+    <value>📡 Goes on the stream (OBS / vMix)</value>
+  </data>
+  <data name="Transmision.Casilla.TextoRapido" xml:space="preserve">
+    <value>Unticked, the quick text shows on the projector and not in OBS or vMix</value>
+  </data>
+  <data name="Transmision.Casilla.Aviso" xml:space="preserve">
+    <value>Unticked, the notice shows on the projector and not in OBS or vMix</value>
+  </data>
+  <data name="Medios.EnTransmision" xml:space="preserve">
+    <value>📡 on the stream</value>
+  </data>
+  <data name="Medios.EnTransmision.Ayuda" xml:space="preserve">
+    <value>Ticked, the pictures and videos of this tab go out in OBS and vMix when they are alone on the screen (in «everything» and in «announcements»). Unticked, they show only on the projector.</value>
+  </data>
+  <data name="Medios.Pestana.SaleEnTransmision" xml:space="preserve">
+    <value>This tab goes on the stream</value>
+  </data>
+  <data name="Medios.Configurar.Transmision" xml:space="preserve">
+    <value>📡 Goes on the stream (OBS or vMix)</value>
+  </data>
+  <data name="Medios.Configurar.TransmisionAyuda" xml:space="preserve">
+    <value>The tab's pictures and videos also go out in OBS and vMix when they are alone on the screen. Unticked, they show only on the projector. It is the same «📡 on the stream» box at the top of Medios.</value>
+  </data>
+  <data name="Temas.Degrade" xml:space="preserve">
+    <value>Gradient to a second color</value>
+  </data>
+  <data name="Temas.DegradeAyuda" xml:space="preserve">
+    <value>The background goes gradually from the background color to this other one</value>
+  </data>
+  <data name="Temas.DegradeSegundo" xml:space="preserve">
+    <value>Choose the second color</value>
+  </data>
+  <data name="Temas.DegradeCostado" xml:space="preserve">
+    <value>→ Sideways</value>
+  </data>
+  <data name="Temas.DegradeAbajo" xml:space="preserve">
+    <value>↓ Top to bottom</value>
+  </data>
+  <data name="Temas.DegradeDiagonal" xml:space="preserve">
+    <value>↘ Diagonal</value>
+  </data>
+  <data name="Temas.Transicion.Entrada" xml:space="preserve">
+    <value>Entrance</value>
+  </data>
+  <data name="Temas.Transicion.EntradaNombre" xml:space="preserve">
+    <value>Entrance: how</value>
+  </data>
+  <data name="Temas.Transicion.EntradaAyuda" xml:space="preserve">
+    <value>How the lyrics appear when nothing was written: at the start, or coming back from Clear, Black or Logo</value>
+  </data>
+  <data name="Temas.Transicion.EntradaDuraNombre" xml:space="preserve">
+    <value>Entrance: how long</value>
+  </data>
+  <data name="Temas.Transicion.Cambio" xml:space="preserve">
+    <value>Between slides</value>
+  </data>
+  <data name="Temas.Transicion.CambioNombre" xml:space="preserve">
+    <value>Between slides: how</value>
+  </data>
+  <data name="Temas.Transicion.CambioAyuda" xml:space="preserve">
+    <value>How it goes from one verse (or part of the song) to the next</value>
+  </data>
+  <data name="Temas.Transicion.CambioDuraNombre" xml:space="preserve">
+    <value>Between slides: how long</value>
+  </data>
+  <data name="Temas.Transicion.Salida" xml:space="preserve">
+    <value>Exit</value>
+  </data>
+  <data name="Temas.Transicion.SalidaNombre" xml:space="preserve">
+    <value>Exit: how</value>
+  </data>
+  <data name="Temas.Transicion.SalidaAyuda" xml:space="preserve">
+    <value>How the lyrics leave when no other like them follows: with Clear or Logo, or when going between the Bible and the songs</value>
+  </data>
+  <data name="Temas.Transicion.SalidaDuraNombre" xml:space="preserve">
+    <value>Exit: how long</value>
+  </data>
+  <data name="Temas.Transicion.DuraAyuda" xml:space="preserve">
+    <value>How long it lasts, in seconds. 0.28 is the usual fade; more than 0.5 feels slow</value>
+  </data>
+  <data name="Temas.Transicion.Segundos" xml:space="preserve">
+    <value>seconds</value>
+  </data>
+  <data name="Temas.Transicion.Corte" xml:space="preserve">
+    <value>No transition (cut)</value>
+  </data>
+  <data name="Temas.Transicion.Fundido" xml:space="preserve">
+    <value>Fade</value>
+  </data>
+  <data name="Temas.Transicion.EntraDerecha" xml:space="preserve">
+    <value>Sideways (enters from the right)</value>
+  </data>
+  <data name="Temas.Transicion.EntraAbajo" xml:space="preserve">
+    <value>Upward (enters from below)</value>
+  </data>
+  <data name="Temas.Transicion.SeAcomoda" xml:space="preserve">
+    <value>Settles in (zoom)</value>
+  </data>
+  <data name="Temas.Transicion.PasaCostado" xml:space="preserve">
+    <value>Sideways (right to left)</value>
+  </data>
+  <data name="Temas.Transicion.PasaArriba" xml:space="preserve">
+    <value>Upward (bottom to top)</value>
+  </data>
+  <data name="Temas.Transicion.SaleIzquierda" xml:space="preserve">
+    <value>Sideways (leaves to the left)</value>
+  </data>
+  <data name="Temas.Transicion.SaleArriba" xml:space="preserve">
+    <value>Upward (leaves at the top)</value>
+  </data>
+  <data name="Temas.Transicion.SeAchica" xml:space="preserve">
+    <value>Shrinks (zoom)</value>
+  </data>
+  <data name="Temas.Transicion.VerEjemplo" xml:space="preserve">
+    <value>▶ See example</value>
+  </data>
+  <data name="Temas.Transicion.VerEjemploAyuda" xml:space="preserve">
+    <value>Shows the entrance, the change and the exit in the preview</value>
+  </data>
+  <data name="Temas.Transicion.CortaEsMejor" xml:space="preserve">
+    <value>Short is better: a slow transition makes people get to the lyrics late.</value>
+  </data>
+  <data name="Medios.Regla.DondeVa" xml:space="preserve">
+    <value>🖼  Where it goes</value>
+  </data>
+  <data name="Medios.Regla.ComoDigaCadaMedio" xml:space="preserve">
+    <value>As each media item says</value>
+  </data>
+  <data name="Medios.Regla.ComoDigaCadaMedioAyuda" xml:space="preserve">
+    <value>Each picture or video uses what its Properties say (background or foreground).</value>
+  </data>
+  <data name="Medios.Regla.TodoFondo" xml:space="preserve">
+    <value>Everything goes as background</value>
+  </data>
+  <data name="Medios.Regla.TodoFondoAyuda" xml:space="preserve">
+    <value>Shows behind the lyrics, and stays when the slide changes.</value>
+  </data>
+  <data name="Medios.Regla.TodoPrimerPlano" xml:space="preserve">
+    <value>Everything goes to the foreground</value>
+  </data>
+  <data name="Medios.Regla.TodoPrimerPlanoAyuda" xml:space="preserve">
+    <value>Takes the whole screen and covers the lyrics (announcements, intro videos).</value>
+  </data>
+  <data name="Medios.Regla.Logo" xml:space="preserve">
+    <value>When it ends, show the logo</value>
+  </data>
+  <data name="Medios.Regla.LogoAyuda" xml:space="preserve">
+    <value>Foreground only. Videos, when they end; pictures, after the seconds in their Properties.</value>
+  </data>
+  <data name="Medios.Regla.SonidoYTransmision" xml:space="preserve">
+    <value>🔊  Sound and stream</value>
+  </data>
+  <data name="Medios.Regla.Silenciar" xml:space="preserve">
+    <value>🔇 Mute the tab's media</value>
+  </data>
+  <data name="Medios.Regla.SilenciarAyuda" xml:space="preserve">
+    <value>Videos are projected without sound, even if their Properties have it on. The tab shows a 🔇.</value>
+  </data>
+  <data name="Medios.Regla.Brillo" xml:space="preserve">
+    <value>☀  Brightness of its media</value>
+  </data>
+  <data name="Medios.Regla.BrilloNombre" xml:space="preserve">
+    <value>Brightness of all the tab's media</value>
+  </data>
+  <data name="Medios.Regla.BrilloAyuda" xml:space="preserve">
+    <value>Below 0 darkens them and above 0 lightens them, so the lyrics stand out (for example −30 for backgrounds). 0 = as they are. It can also be changed live with «Brightness», at the bottom of Medios.</value>
+  </data>
+  <data name="Medios.Regla.Carrusel" xml:space="preserve">
+    <value>▶  Carousel: go through the media by itself</value>
+  </data>
+  <data name="Medios.Regla.CarruselAyuda" xml:space="preserve">
+    <value>With one click on a media item, the tab goes through its pictures and videos by itself, one after another, until you choose something else or turn off the output. The tab shows a ▶.</value>
+  </data>
+  <data name="Medios.Regla.UnoPorClic" xml:space="preserve">
+    <value>No, one per click</value>
+  </data>
+  <data name="Medios.Regla.EnOrden" xml:space="preserve">
+    <value>Yes, in order</value>
+  </data>
+  <data name="Medios.Regla.AlAzar" xml:space="preserve">
+    <value>Yes, random (no repeats until all have shown)</value>
+  </data>
+  <data name="Medios.Regla.CadaImagenDura" xml:space="preserve">
+    <value>Each picture lasts</value>
+  </data>
+  <data name="Medios.Regla.Segundos" xml:space="preserve">
+    <value>seconds</value>
+  </data>
+  <data name="Medios.Regla.SegundosNombre" xml:space="preserve">
+    <value>Seconds each picture lasts</value>
+  </data>
+  <data name="Medios.Regla.SegundosAyuda" xml:space="preserve">
+    <value>Videos go on until they end. If a picture has its own seconds in Properties, it uses those.</value>
+  </data>
+  <data name="Medios.Regla.Animacion" xml:space="preserve">
+    <value>Animation between them</value>
+  </data>
+  <data name="Medios.Regla.AnimacionNinguna" xml:space="preserve">
+    <value>None (cut)</value>
+  </data>
+  <data name="Medios.Regla.AnimacionFundido" xml:space="preserve">
+    <value>Fade</value>
+  </data>
+  <data name="Medios.Regla.AnimacionDeslizar" xml:space="preserve">
+    <value>Slide</value>
+  </data>
+  <data name="Medios.Regla.AnimacionAcercar" xml:space="preserve">
+    <value>Soft zoom in</value>
+  </data>
+  <data name="Medios.Regla.AnimacionDura" xml:space="preserve">
+    <value>The animation lasts</value>
+  </data>
+  <data name="Medios.Regla.AnimacionDuraNombre" xml:space="preserve">
+    <value>How long the animation lasts</value>
+  </data>
+  <data name="Medios.Regla.AnimacionAyuda" xml:space="preserve">
+    <value>With «low performance» on it is a cut.</value>
+  </data>
+  <data name="Medios.Regla.Presentacion" xml:space="preserve">
+    <value>📑  Presentation</value>
+  </data>
+  <data name="Medios.Regla.UsarComoPresentacion" xml:space="preserve">
+    <value>Use as a presentation</value>
+  </data>
+  <data name="Medios.Regla.PresentacionAyuda" xml:space="preserve">
+    <value>Pictures and videos open in the central box, one per page, like a song: a click on a card projects it and the arrows turn pages. It works well with an imported PDF or presentation. It does not combine with the carousel.</value>
+  </data>
+  <data name="Medios.Regla.Guardar" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Medios.Regla.Cancelar" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Transmision.Salida.QueSale" xml:space="preserve">
+    <value>What goes out at this address</value>
+  </data>
+  <data name="Transmision.Salida.QueSaleDetalle" xml:space="preserve">
+    <value>Untick what you do not want in the stream. The change shows in OBS within a second, without touching anything there.</value>
+  </data>
+  <data name="Transmision.Salida.Biblia" xml:space="preserve">
+    <value>Bible</value>
+  </data>
+  <data name="Transmision.Salida.Canciones" xml:space="preserve">
+    <value>Songs</value>
+  </data>
+  <data name="Transmision.Salida.Sermones" xml:space="preserve">
+    <value>Sermons</value>
+  </data>
+  <data name="Transmision.Salida.Anuncios" xml:space="preserve">
+    <value>Announcements</value>
+  </data>
+  <data name="Transmision.Salida.Placas" xml:space="preserve">
+    <value>Plates</value>
+  </data>
+  <data name="Transmision.Salida.AnunciosAyuda" xml:space="preserve">
+    <value>Quick text, images, videos, the ticker and the countdown</value>
+  </data>
+  <data name="Transmision.Salida.PlacasAyuda" xml:space="preserve">
+    <value>The name plates</value>
+  </data>
+  <data name="Transmision.Salida.Capas" xml:space="preserve">
+    <value>There is an address for each one: the Bible, the songs, the sermons, the announcements (quick text, images, videos, the ticker and the countdown) and the name plates. That way you can show or hide each one separately in OBS. Put the plates layer above the others.</value>
+  </data>
+  <data name="Transmision.Salida.CopiarBiblia" xml:space="preserve">
+    <value>Copy: Bible</value>
+  </data>
+  <data name="Transmision.Salida.CopiarCanciones" xml:space="preserve">
+    <value>Copy: Songs</value>
+  </data>
+  <data name="Transmision.Salida.CopiarSermones" xml:space="preserve">
+    <value>Copy: Sermons</value>
+  </data>
+  <data name="Transmision.Salida.CopiarAnuncios" xml:space="preserve">
+    <value>Copy: Announcements</value>
+  </data>
+  <data name="Transmision.Salida.CopiarPlacas" xml:space="preserve">
+    <value>Copy: Plates</value>
+  </data>
+  <data name="Transmision.Salida.SonidoAyuda" xml:space="preserve">
+    <value>With video, its sound is heard in the stream only if you add «&amp;sonido=1» at the end: by default it goes without sound, so as not to repeat what comes out of the projector.</value>
+  </data>
+  <data name="Transmision.Salida.NotaAnuncios" xml:space="preserve">
+    <value>Announcements go out only if their «📡» box is ticked: in the Quick text and Ticker tabs, under «Where it goes» of the countdown window and in each media tab.</value>
+  </data>
+  <data name="Cuenta.Barra.Controles" xml:space="preserve">
+    <value>Countdown controls</value>
+  </data>
+  <data name="Cuenta.Barra.EnPausa" xml:space="preserve">
+    <value>paused</value>
+  </data>
+  <data name="Cuenta.Barra.Pausar" xml:space="preserve">
+    <value>⏸ Pause</value>
+  </data>
+  <data name="Cuenta.Barra.PausarAyuda" xml:space="preserve">
+    <value>Freezes the number on the screen until you resume.</value>
+  </data>
+  <data name="Cuenta.Barra.Seguir" xml:space="preserve">
+    <value>▶ Resume</value>
+  </data>
+  <data name="Cuenta.Barra.SeguirAyuda" xml:space="preserve">
+    <value>Keeps counting from where it stopped.</value>
+  </data>
+  <data name="Cuenta.Barra.PausarNombre" xml:space="preserve">
+    <value>Pause or resume the countdown</value>
+  </data>
+  <data name="Cuenta.Barra.Restar10Ayuda" xml:space="preserve">
+    <value>Takes away 10 seconds</value>
+  </data>
+  <data name="Cuenta.Barra.Sumar10" xml:space="preserve">
+    <value>+10 s</value>
+  </data>
+  <data name="Cuenta.Barra.Sumar10Ayuda" xml:space="preserve">
+    <value>Adds 10 seconds</value>
+  </data>
+  <data name="Cuenta.Barra.Sumar30Ayuda" xml:space="preserve">
+    <value>Adds 30 seconds</value>
+  </data>
+  <data name="Cuenta.Barra.Sumar60Ayuda" xml:space="preserve">
+    <value>Adds one minute. If it had already reached zero, it counts again from there.</value>
+  </data>
+  <data name="Cuenta.Barra.Cambiar" xml:space="preserve">
+    <value>Change the countdown</value>
+  </data>
+  <data name="Cuenta.Barra.CambiarAyuda" xml:space="preserve">
+    <value>Opens the countdown to change the text, style, background or where it goes.</value>
+  </data>
+  <data name="Cuenta.Barra.Detener" xml:space="preserve">
+    <value>Stop the countdown</value>
+  </data>
+  <data name="Cuenta.Pestana.Titulo" xml:space="preserve">
+    <value>Countdown</value>
+  </data>
+  <data name="Cuenta.Pestana.Ayuda" xml:space="preserve">
+    <value>The countdown before the service: start it with one click and choose what happens at zero</value>
+  </data>
+  <data name="Cuenta.Pestana.AbrirVentana" xml:space="preserve">
+    <value>⚙ Open the countdown window…</value>
+  </data>
+  <data name="Cuenta.Pestana.AbrirVentanaAyuda" xml:space="preserve">
+    <value>The full window: preview, videos and backgrounds, font and color</value>
+  </data>
+  <data name="Cuenta.Pestana.Pausar" xml:space="preserve">
+    <value>⏸ / ▶</value>
+  </data>
+  <data name="Cuenta.Pestana.PausarAyuda" xml:space="preserve">
+    <value>Pause or resume</value>
+  </data>
+  <data name="Cuenta.Pestana.Restar10" xml:space="preserve">
+    <value>−10 s</value>
+  </data>
+  <data name="Cuenta.Pestana.Sumar30" xml:space="preserve">
+    <value>+30 s</value>
+  </data>
+  <data name="Cuenta.Pestana.Sumar60" xml:space="preserve">
+    <value>+1 min</value>
+  </data>
+  <data name="Cuenta.Pestana.Detener" xml:space="preserve">
+    <value>✕ Stop</value>
+  </data>
+  <data name="Cuenta.Pestana.EmpezarEn" xml:space="preserve">
+    <value>START IN (one click)</value>
+  </data>
+  <data name="Cuenta.Pestana.Min1" xml:space="preserve">
+    <value>1 min</value>
+  </data>
+  <data name="Cuenta.Pestana.Min3" xml:space="preserve">
+    <value>3 min</value>
+  </data>
+  <data name="Cuenta.Pestana.Min5" xml:space="preserve">
+    <value>5 min</value>
+  </data>
+  <data name="Cuenta.Pestana.Min10" xml:space="preserve">
+    <value>10 min</value>
+  </data>
+  <data name="Cuenta.Pestana.Min15" xml:space="preserve">
+    <value>15 min</value>
+  </data>
+  <data name="Cuenta.Pestana.Min30" xml:space="preserve">
+    <value>30 min</value>
+  </data>
+  <data name="Cuenta.Pestana.Minutos" xml:space="preserve">
+    <value>Countdown minutes</value>
+  </data>
+  <data name="Cuenta.Pestana.EmpezarMinutos" xml:space="preserve">
+    <value>min ▶</value>
+  </data>
+  <data name="Cuenta.Pestana.EmpezarMinutosAyuda" xml:space="preserve">
+    <value>Start with those minutes</value>
+  </data>
+  <data name="Cuenta.Pestana.Hora" xml:space="preserve">
+    <value>Countdown time</value>
+  </data>
+  <data name="Cuenta.Pestana.EmpezarHora" xml:space="preserve">
+    <value>time ▶</value>
+  </data>
+  <data name="Cuenta.Pestana.EmpezarHoraAyuda" xml:space="preserve">
+    <value>Count down to that time of the clock</value>
+  </data>
+  <data name="Cuenta.Pestana.TextoArriba" xml:space="preserve">
+    <value>Text above</value>
+  </data>
+  <data name="Cuenta.Pestana.TextoArribaNombre" xml:space="preserve">
+    <value>Text above the countdown</value>
+  </data>
+  <data name="Cuenta.Pestana.MensajeCero" xml:space="preserve">
+    <value>Message at zero</value>
+  </data>
+  <data name="Cuenta.Pestana.Ademas" xml:space="preserve">
+    <value>And also, at zero</value>
+  </data>
+  <data name="Cuenta.Pestana.AdemasNombre" xml:space="preserve">
+    <value>What to do at zero</value>
+  </data>
+  <data name="Cuenta.Pestana.Estilo" xml:space="preserve">
+    <value>Style</value>
+  </data>
+  <data name="Cuenta.Pestana.EstiloNombre" xml:space="preserve">
+    <value>Countdown style</value>
+  </data>
+  <data name="Cuenta.Pestana.Fondo" xml:space="preserve">
+    <value>Background</value>
+  </data>
+  <data name="Cuenta.Pestana.FondoNombre" xml:space="preserve">
+    <value>Countdown background</value>
+  </data>
+  <data name="Cuenta.Pestana.DondeSale" xml:space="preserve">
+    <value>Where it goes</value>
+  </data>
+  <data name="Cuenta.Pestana.DondeSaleNombre" xml:space="preserve">
+    <value>Where the countdown goes</value>
+  </data>
+  <data name="Transmision.Salida.UsaSuEstilo" xml:space="preserve">
+    <value>The Bible, the songs, the sermons and the announcements each come out with their style from Streaming → Stream styles…, at the general address and at their own.</value>
+  </data>
+  <data name="Atajos.Titulo" xml:space="preserve">
+    <value>Shortcuts</value>
+  </data>
+  <data name="Ajustes.Atajos.Explicacion" xml:space="preserve">
+    <value>Give a key to what you use often. Click the action's button and press the key: F5 to F12, or Ctrl with a letter or a number (also with Shift). The ones the program already uses (F1 to F4, Esc, Enter, the arrows, Ctrl+K, Ctrl+Z…) cannot be chosen. They work with the main window in front.</value>
+  </data>
+  <data name="Ajustes.Atajos.ExplicacionMac" xml:space="preserve">
+    <value>Give a key to what you use often. Click the action's button and press the key: F5 to F9 or F12 (on some Macs, together with fn), or ⌘ with a letter or a number (also with ⇧). The ones the program or macOS already use (⌘1 to ⌘4, Esc, Enter, the arrows, ⌘K, ⌘Z, ⌘Q, ⌘W…) cannot be chosen. They work with the main window in front.</value>
+  </data>
+  <data name="Ajustes.Atajos.CapturarAyuda" xml:space="preserve">
+    <value>Click and press the key you want (Esc cancels)</value>
+  </data>
+  <data name="Ajustes.Atajos.Quitar" xml:space="preserve">
+    <value>Remove the shortcut</value>
+  </data>
+  <data name="Ajustes.Atajos.Apreta" xml:space="preserve">
+    <value>Press the key…</value>
+  </data>
+  <data name="Ajustes.Atajos.SinAtajo" xml:space="preserve">
+    <value>No shortcut</value>
+  </data>
+  <data name="Ajustes.Atajos.NoEnMac" xml:space="preserve">
+    <value>{0} (not on Mac)</value>
+  </data>
+  <data name="Ajustes.Atajos.Listo" xml:space="preserve">
+    <value>Done: {0} → {1}.</value>
+  </data>
+  <data name="Atajos.Mac.Permitidas" xml:space="preserve">
+    <value>Use F5 to F9, F12, or ⌘ with a letter or a number (also with ⇧).</value>
+  </data>
+  <data name="Atajos.Mac.Modificador" xml:space="preserve">
+    <value>Not with Option or Control. {0}</value>
+  </data>
+  <data name="Atajos.Mac.Pantalla" xml:space="preserve">
+    <value>{0} already controls the screen (Black, Clear, Logo or No background). {1}</value>
+  </data>
+  <data name="Atajos.Mac.Ocupada" xml:space="preserve">
+    <value>The program or macOS already uses that key. {0}</value>
+  </data>
+  <data name="Atajos.Mac.SoloLetra" xml:space="preserve">
+    <value>A letter or number alone is for typing: add ⌘. {0}</value>
+  </data>
+  <data name="Atajos.Mac.YaEs" xml:space="preserve">
+    <value>{0} is already a shortcut of the program or macOS. {1}</value>
+  </data>
+  <data name="Atajos.Mac.DeOtro" xml:space="preserve">
+    <value>{0} is already the shortcut of «{1}». Remove it first or choose another.</value>
+  </data>
+  <data name="Ajustes.Iglesia.Explicacion" xml:space="preserve">
+    <value>If you like, you can write the name of your church. It is only for information: it helps know who uses the program and keep improving it. It is not needed, and you can delete it whenever you like. It is the same name as in «Enviar comentarios»: writing it in one place fills the other.</value>
+  </data>
+  <data name="Falta.Titulo" xml:space="preserve">
+    <value>What is missing on Mac</value>
+  </data>
+  <data name="Falta.Intro" xml:space="preserve">
+    <value>The Mac version is in beta and does not yet do everything the Windows one does. This is what is missing. The list gets shorter with new versions.</value>
+  </data>
+  <data name="Falta.Version" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="Falta.Cerrar" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Falta.Grupo.Todavia" xml:space="preserve">
+    <value>Things the Mac does not do yet</value>
+  </data>
+  <data name="Falta.Grupo.Nuevo" xml:space="preserve">
+    <value>What came to Windows in 1.6</value>
+  </data>
+  <data name="Falta.PowerPoint.Titulo" xml:space="preserve">
+    <value>Project PowerPoint</value>
+  </data>
+  <data name="Falta.PowerPoint.Detalle" xml:space="preserve">
+    <value>.pptx files are not projected: to show a presentation, export it to PDF (File → Export → PDF) and load the PDF. Songs can be brought in from .pptx (Canciones → Import songs from PowerPoint…); those in the old format (.ppt) have to be saved as .pptx.</value>
+  </data>
+  <data name="Falta.Web.Titulo" xml:space="preserve">
+    <value>Web pages</value>
+  </data>
+  <data name="Falta.Web.Detalle" xml:space="preserve">
+    <value>There is no 🌐 panel to show a page on the screen, nor 🖼 Pictures to search for pictures and GIFs on the internet.</value>
+  </data>
+  <data name="Falta.Capturar.Titulo" xml:space="preserve">
+    <value>Capture another window</value>
+  </data>
+  <data name="Falta.Capturar.Detalle" xml:space="preserve">
+    <value>What another program shows cannot be projected.</value>
+  </data>
+  <data name="Salida.Ventana.Forma169" xml:space="preserve">
+    <value>Shape: 16:9 (widescreen)</value>
+  </data>
+  <data name="Salida.Ventana.Forma43" xml:space="preserve">
+    <value>Shape: 4:3 (square projector)</value>
+  </data>
+  <data name="Salida.Ventana.Forma916" xml:space="preserve">
+    <value>Shape: 9:16 (vertical)</value>
+  </data>
+  <data name="Salida.Ventana.Tamano" xml:space="preserve">
+    <value>Size: {0}</value>
+  </data>
+  <data name="Salida.Ventana.SiempreVisible" xml:space="preserve">
+    <value>Always on top</value>
+  </data>
+  <data name="Salida.Ventana.SiempreVisible.Ayuda" xml:space="preserve">
+    <value>Stays above the other windows, including the program's</value>
+  </data>
+  <data name="Salida.Ventana.Apagar" xml:space="preserve">
+    <value>Turn off the output</value>
+  </data>
+  <data name="Salida.Patron.Ayuda" xml:space="preserve">
+    <value>The whole red border and the round circle must show</value>
+  </data>
+  <data name="Salida.Patron.Arriba" xml:space="preserve">
+    <value>Top</value>
+  </data>
+  <data name="Salida.Patron.Abajo" xml:space="preserve">
+    <value>Bottom</value>
+  </data>
+  <data name="Salida.Patron.Izquierda" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="Salida.Patron.Derecha" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="Salida.YouTube.NoAbre" xml:space="preserve">
+    <value>The YouTube player could not be opened. Install WebView2 (Microsoft Edge WebView2) and put the video up again, or download it to use without internet.</value>
+  </data>
+  <data name="Salida.YouTube.NoArranca" xml:space="preserve">
+    <value>The YouTube video does not start. Check whether there is internet; meanwhile you can put another background.</value>
+  </data>
+  <data name="Salida.YouTube.Vuelve" xml:space="preserve">
+    <value>The YouTube player closed by itself: it is opening again, where the video was.</value>
+  </data>
+  <data name="Salida.YouTube.SeCayo" xml:space="preserve">
+    <value>The YouTube player closed by itself. To see it again, take the video off the screen and put it up again.</value>
+  </data>
+  <data name="YouTube.Ventana.Titulo" xml:space="preserve">
+    <value>YouTube — search and connect your account</value>
+  </data>
+  <data name="YouTube.Ventana.Sonido" xml:space="preserve">
+    <value>Sound of the YouTube window</value>
+  </data>
+  <data name="YouTube.Ventana.SinSonido" xml:space="preserve">
+    <value>Sound off</value>
+  </data>
+  <data name="YouTube.Ventana.SinSonido.Ayuda" xml:space="preserve">
+    <value>The YouTube window has no sound, so it does not play over what is projected. Click: hear it.</value>
+  </data>
+  <data name="YouTube.Ventana.ConSonido" xml:space="preserve">
+    <value>Sound on</value>
+  </data>
+  <data name="YouTube.Ventana.ConSonido.Ayuda" xml:space="preserve">
+    <value>The YouTube window has sound. Click: mute it.</value>
+  </data>
+  <data name="YouTube.Ventana.Agregar" xml:space="preserve">
+    <value>➕ Add this video</value>
+  </data>
+  <data name="YouTube.Ventana.Agregar.Ayuda" xml:space="preserve">
+    <value>Adds the video you are watching to the YouTube tab</value>
+  </data>
+  <data name="YouTube.Ventana.Cerrar" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="YouTube.Ventana.Inicio" xml:space="preserve">
+    <value>Back to the YouTube home</value>
+  </data>
+  <data name="YouTube.Ventana.Ojo" xml:space="preserve">
+    <value>Careful: a video played over the internet may show ads on the screen (not with a Premium account). For the service, download it beforehand. Searching needs no account; if you sign in, it stays saved.</value>
+  </data>
+  <data name="YouTube.Ventana.NoEsVideo" xml:space="preserve">
+    <value>First open the video you want to add (the page has to be the video's).</value>
+  </data>
+  <data name="YouTube.Ventana.SinNavegador" xml:space="preserve">
+    <value>Install the WebView2 runtime (Microsoft Edge WebView2) and try again.</value>
+  </data>
+  <data name="YouTube.Ventana.SinNavegador.Titulo" xml:space="preserve">
+    <value>The built-in browser could not be opened</value>
+  </data>
+  <data name="YouTube.Ventana.SeCerro" xml:space="preserve">
+    <value>The browser closed by itself. Open the YouTube window again.</value>
+  </data>
+  <data name="Falta.YouTube.Titulo" xml:space="preserve">
+    <value>YouTube live playback</value>
+  </data>
+  <data name="Falta.YouTube.Detalle" xml:space="preserve">
+    <value>Videos are downloaded by pasting the link and played from the Mac, but they cannot be played straight from YouTube. There is also no ▶ YouTube button to search videos and sign in inside the program.</value>
+  </data>
+  <data name="Falta.Frase.Titulo" xml:space="preserve">
+    <value>Search songs by a line</value>
+  </data>
+  <data name="Falta.Frase.Detalle" xml:space="preserve">
+    <value>The internet search is by name, artist or hymn number. With a line of the lyrics it may not find the song.</value>
+  </data>
+  <data name="Falta.Teclas.Titulo" xml:space="preserve">
+    <value>Media keys and Spotify</value>
+  </data>
+  <data name="Falta.Teclas.Detalle" xml:space="preserve">
+    <value>Music of another program cannot be controlled from EcclesiaCast.</value>
+  </data>
+  <data name="Falta.Seguir.Titulo" xml:space="preserve">
+    <value>Follow the song</value>
+  </data>
+  <data name="Falta.Seguir.Detalle" xml:space="preserve">
+    <value>The program does not listen to the microphone to advance the slides.</value>
+  </data>
+  <data name="Falta.Transmision.Titulo" xml:space="preserve">
+    <value>Stream (OBS and vMix)</value>
+  </data>
+  <data name="Falta.Transmision.Detalle" xml:space="preserve">
+    <value>The stream cannot be seen inside the program: not in the STREAM tab, nor in Multiview (which shows the audience and the stage), nor in «Estilos de la transmisión», which has no «See how it looks» with the transitions either. To see a change, «Ver en el navegador» opens the layer's page, after «Save».</value>
+  </data>
+  <data name="Comentarios.Correo.Titulo" xml:space="preserve">
+    <value>Will you leave us your email?</value>
+  </data>
+  <data name="Comentarios.Correo.Detalle" xml:space="preserve">
+    <value>That way we can contact you and answer your questions. It is optional.</value>
+  </data>
+  <data name="Comentarios.Correo.EnviarSin" xml:space="preserve">
+    <value>Send without email</value>
+  </data>
+  <data name="Comentarios.Correo.Agregar" xml:space="preserve">
+    <value>Add email</value>
+  </data>
+  <data name="Fondo.Ventana.Titulo" xml:space="preserve">
+    <value>Color or gradient background</value>
+  </data>
+  <data name="Fondo.Ventana.Intro" xml:space="preserve">
+    <value>Own background for {0}. It overrides the theme's background and, when projected, removes the picture or video that is on.</value>
+  </data>
+  <data name="Fondo.Ventana.LaCancion" xml:space="preserve">
+    <value>the song «{0}»</value>
+  </data>
+  <data name="Fondo.Ventana.ElSermon" xml:space="preserve">
+    <value>the sermon «{0}»</value>
+  </data>
+  <data name="Fondo.Ventana.LaBiblia" xml:space="preserve">
+    <value>the Bible</value>
+  </data>
+  <data name="Fondo.Ventana.Liso" xml:space="preserve">
+    <value>Plain color</value>
+  </data>
+  <data name="Fondo.Ventana.Degrade" xml:space="preserve">
+    <value>Gradient (two colors)</value>
+  </data>
+  <data name="Fondo.Ventana.Ejemplo" xml:space="preserve">
+    <value>Holy, holy, holy</value>
+  </data>
+  <data name="Fondo.Ventana.Color" xml:space="preserve">
+    <value>Color</value>
+  </data>
+  <data name="Fondo.Ventana.PrimerColor" xml:space="preserve">
+    <value>First color</value>
+  </data>
+  <data name="Fondo.Ventana.SegundoColor" xml:space="preserve">
+    <value>Second color</value>
+  </data>
+  <data name="Fondo.Ventana.Direccion" xml:space="preserve">
+    <value>Direction</value>
+  </data>
+  <data name="Fondo.Ventana.Listos" xml:space="preserve">
+    <value>Ready gradients (click to use)</value>
+  </data>
+  <data name="Fondo.Ventana.OtroColor" xml:space="preserve">
+    <value>Another color…</value>
+  </data>
+  <data name="Fondo.Ventana.OtroColorAyuda" xml:space="preserve">
+    <value>Choose any color</value>
+  </data>
+  <data name="Fondo.Ventana.Elegido" xml:space="preserve">
+    <value>Chosen: {0}</value>
+  </data>
+  <data name="Fondo.Ventana.Cancelar" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Fondo.Ventana.Usar" xml:space="preserve">
+    <value>Use this background</value>
+  </data>
+  <data name="Menu.Ver.BibliaSeccion" xml:space="preserve">
+    <value>The Bible in its own section (wider, with reading view)</value>
+  </data>
+  <data name="Biblia.Lectura.Nombre" xml:space="preserve">
+    <value>Change how verses are shown</value>
+  </data>
+  <data name="Biblia.Lectura.Lectura" xml:space="preserve">
+    <value>Reading ⇄</value>
+  </data>
+  <data name="Biblia.Lectura.LecturaAyuda" xml:space="preserve">
+    <value>The chapter to read, with both versions side by side. Click to go back to the cards. A click on a verse projects it, just like on the cards.</value>
+  </data>
+  <data name="Biblia.Lectura.Tarjetas" xml:space="preserve">
+    <value>▦ Cards ⇄</value>
+  </data>
+  <data name="Biblia.Lectura.TarjetasAyuda" xml:space="preserve">
+    <value>The verses as cards. Click to read the chapter: one row per verse, with both versions side by side and the Bible wider on the left.</value>
+  </data>
+  <data name="Menu.Ver.OcultarGrilla" xml:space="preserve">
+    <value>Hide the Verses grid with reading view open</value>
+  </data>
+  <data name="Menu.Ver.OcultarGrillaAyuda" xml:space="preserve">
+    <value>With the chapter in reading view, the center already lists every verse: the books and chapters stay on the left, with more room.</value>
+  </data>
+  <data name="Menu.Ver.BarraArriba" xml:space="preserve">
+    <value>Make the top bar smaller</value>
+  </data>
+  <data name="Menu.Ver.BarraArribaAyuda" xml:space="preserve">
+    <value>Black, Clear, Logo, Temas, Escenario, the output and «Poner en vivo» get smaller, in a slim bar. Everything can still be clicked.</value>
+  </data>
+  <data name="Salida.Divisor.Cajas" xml:space="preserve">
+    <value>Drag to change the height of the boxes</value>
+  </data>
+  <data name="Salida.Divisor.Pestanas" xml:space="preserve">
+    <value>Drag to share the height between the view and the tabs below</value>
+  </data>
+  <data name="Barra.Achicar.Nombre" xml:space="preserve">
+    <value>Make the top bar smaller or bigger</value>
+  </data>
+  <data name="Barra.Achicar.Ayuda" xml:space="preserve">
+    <value>Make the top bar smaller (or bigger again); the buttons can still be clicked</value>
+  </data>
+  <data name="Menu.Ver.LibrosColores" xml:space="preserve">
+    <value>Bible books with colors (in the list)</value>
+  </data>
+  <data name="Menu.Ver.LibrosColoresAyuda" xml:space="preserve">
+    <value>The book list takes the color of its group (Law, History, Poetry…), like the chips of the grid</value>
+  </data>
+  <data name="Menu.Ver.BibliaSeccionAyuda" xml:space="preserve">
+    <value>With the Biblia tab open, the left panel widens and the center shows the chapter to read, with both versions side by side</value>
+  </data>
+  <data name="Transmision.Estilos.Pestana.Sermones" xml:space="preserve">
+    <value>Sermons</value>
+  </data>
+  <data name="Transmision.Estilos.Formato" xml:space="preserve">
+    <value>Layout</value>
+  </data>
+  <data name="Transmision.Estilos.FormatoAyuda" xml:space="preserve">
+    <value>Where the lyrics, the plate, the colors and the background of this layer go</value>
+  </data>
+  <data name="Transmision.Estilos.Transiciones" xml:space="preserve">
+    <value>Transitions</value>
+  </data>
+  <data name="Transmision.Estilos.TransicionesAyuda" xml:space="preserve">
+    <value>How this layer's lyrics come in, change and leave in OBS or vMix</value>
+  </data>
+  <data name="Transmision.Estilos.TransIntro" xml:space="preserve">
+    <value>How this layer's lyrics come in, change and leave in OBS or vMix, in seconds. With 0 it cuts at once. These are separate from the projector's. Name plates use the motion of their style.</value>
+  </data>
+  <data name="Transmision.Estilos.Plantillas" xml:space="preserve">
+    <value>Ready templates</value>
+  </data>
+  <data name="Transmision.Estilos.PlantillasTransAyuda" xml:space="preserve">
+    <value>One click sets the entrance, the change and the exit. Then you fine-tune them below.</value>
+  </data>
+  <data name="Transmision.Estilos.Letra" xml:space="preserve">
+    <value>Lyrics</value>
+  </data>
+  <data name="Transmision.Estilos.Entrada" xml:space="preserve">
+    <value>Entrance</value>
+  </data>
+  <data name="Transmision.Estilos.EntradaAyuda" xml:space="preserve">
+    <value>When lyrics appear where there were none</value>
+  </data>
+  <data name="Transmision.Estilos.Cambio" xml:space="preserve">
+    <value>Change</value>
+  </data>
+  <data name="Transmision.Estilos.CambioAyuda" xml:space="preserve">
+    <value>From one verse, stanza or text to the next</value>
+  </data>
+  <data name="Transmision.Estilos.Salida" xml:space="preserve">
+    <value>Exit</value>
+  </data>
+  <data name="Transmision.Estilos.SalidaAyuda" xml:space="preserve">
+    <value>When the lyrics leave and no other comes (Clear, Black, Logo, a picture)</value>
+  </data>
+  <data name="Transmision.Estilos.Segundos" xml:space="preserve">
+    <value>s</value>
+  </data>
+  <data name="Transmision.Estilos.ImagenesAvisos" xml:space="preserve">
+    <value>Pictures, videos and notices</value>
+  </data>
+  <data name="Transmision.Estilos.ImagenesVideos" xml:space="preserve">
+    <value>Pictures and videos</value>
+  </data>
+  <data name="Transmision.Estilos.ImagenesVideosAyuda" xml:space="preserve">
+    <value>They fade when appearing, changing and leaving.</value>
+  </data>
+  <data name="Transmision.Estilos.AvisoCuenta" xml:space="preserve">
+    <value>Ticker and countdown</value>
+  </data>
+  <data name="Transmision.Estilos.AvisoCuentaAyuda" xml:space="preserve">
+    <value>They fade when appearing and leaving. They show in the announcements layer and at the address with everything.</value>
+  </data>
+  <data name="Transmision.Estilos.GuardarAviso" xml:space="preserve">
+    <value>On saving, OBS and vMix pick them up by themselves. With «&amp;formato=no» in the address everything cuts at once.</value>
+  </data>
+  <data name="Transmision.Estilos.FabricaAyuda" xml:space="preserve">
+    <value>Only of what you have open: the layout or the transitions of this layer</value>
+  </data>
+  <data name="Transmision.Estilos.Efecto.Fundido" xml:space="preserve">
+    <value>Fade</value>
+  </data>
+  <data name="Transmision.Estilos.Efecto.Subir" xml:space="preserve">
+    <value>Rise</value>
+  </data>
+  <data name="Transmision.Estilos.Efecto.Deslizar" xml:space="preserve">
+    <value>Slide</value>
+  </data>
+  <data name="Transmision.Estilos.Efecto.Acercar" xml:space="preserve">
+    <value>Zoom in</value>
+  </data>
+  <data name="Transmision.Estilos.Efecto.Corte" xml:space="preserve">
+    <value>Cut (no motion)</value>
+  </data>
+  <data name="Transmision.Estilos.Pista.Biblia" xml:space="preserve">
+    <value>At the address with everything, from a song to a verse is the song's exit and the Bible's entrance.</value>
+  </data>
+  <data name="Transmision.Estilos.Pista.Canciones" xml:space="preserve">
+    <value>At the address with everything, from a verse to a song is the Bible's exit and the song's entrance. Sermons use these same transitions.</value>
+  </data>
+  <data name="Transmision.Estilos.Pista.Sermones" xml:space="preserve">
+    <value>Sermons move like the songs: changing them here changes them there too.</value>
+  </data>
+  <data name="Transmision.Estilos.Pista.Anuncios" xml:space="preserve">
+    <value>They apply to the quick text and to whatever is neither Bible nor song.</value>
+  </data>
+  <data name="Menu.Ver.Multivista" xml:space="preserve">
+    <value>Multiview (audience and stage)…</value>
+  </data>
+  <data name="Menu.Ver.MultivistaAyuda" xml:space="preserve">
+    <value>A window with what is projected and the stage screen, at once</value>
+  </data>
+  <data name="Multivista.Nombre" xml:space="preserve">
+    <value>Multiview</value>
+  </data>
+  <data name="Multivista.Boton.Ayuda" xml:space="preserve">
+    <value>Multiview: the audience and the stage at once, in a window you can enlarge or move to another monitor</value>
+  </data>
+  <data name="Multivista.Titulo" xml:space="preserve">
+    <value>Multiview · audience and stage</value>
+  </data>
+  <data name="Menu.Ver.Multivista.ConTransmision" xml:space="preserve">
+    <value>Multiview (audience, stage and OBS)…</value>
+  </data>
+  <data name="Menu.Ver.Multivista.ConTransmisionAyuda" xml:space="preserve">
+    <value>A window with what is projected, the stage screen and what goes out in OBS, at once</value>
+  </data>
+  <data name="Multivista.ConTransmision.Titulo" xml:space="preserve">
+    <value>Multiview · audience, stage and stream</value>
+  </data>
+  <data name="Multivista.ConTransmision.BotonAyuda" xml:space="preserve">
+    <value>Multiview: the audience, the stage and the stream (OBS) at once, in a window you can enlarge or move to another monitor</value>
+  </data>
+  <data name="Multivista.Transmision" xml:space="preserve">
+    <value>STREAM · OBS</value>
+  </data>
+  <data name="Multivista.TransmisionAyuda" xml:space="preserve">
+    <value>What goes out in OBS or vMix: the same page as the «/salida» address</value>
+  </data>
+  <data name="Salida.Transmision.Pestana" xml:space="preserve">
+    <value>STREAM</value>
+  </data>
+  <data name="Salida.Transmision.Boton" xml:space="preserve">
+    <value>Stream</value>
+  </data>
+  <data name="Salida.Transmision.Ayuda" xml:space="preserve">
+    <value>What goes out in OBS or vMix: the same page as the «/salida» address, with its styles, transitions and the plates that go only to the stream</value>
+  </data>
+  <data name="Transmision.Vista.Preparando" xml:space="preserve">
+    <value>Preparing the stream view…</value>
+  </data>
+  <data name="Transmision.Vista.Apagada" xml:space="preserve">
+    <value>The OBS output is off.</value>
+  </data>
+  <data name="Transmision.Vista.NoSePudo" xml:space="preserve">
+    <value>The stream could not be shown.
+Install the WebView2 runtime (Microsoft Edge WebView2) and try again.</value>
+  </data>
+  <data name="Transmision.Estilos.VerComoQueda" xml:space="preserve">
+    <value>▶  See how it looks</value>
+  </data>
+  <data name="Transmision.Estilos.VerComoQuedaAyuda" xml:space="preserve">
+    <value>Shows the entrance, the change and the exit in the preview</value>
+  </data>
+  <data name="Transmision.Estilos.VistaPreviaCamara" xml:space="preserve">
+    <value>Preview (over a sample camera)</value>
+  </data>
+  <data name="Multivista.Publico" xml:space="preserve">
+    <value>AUDIENCE · WHAT IS PROJECTED</value>
+  </data>
+  <data name="Multivista.Escenario" xml:space="preserve">
+    <value>STAGE</value>
+  </data>
+  <data name="Multivista.EscenarioAyuda" xml:space="preserve">
+    <value>What the musicians and the preacher see, even if the stage screen is off</value>
+  </data>
+  <data name="Video.Transporte.Atras10" xml:space="preserve">
+    <value>Back 10 seconds</value>
+  </data>
+  <data name="Video.Transporte.Adelante10" xml:space="preserve">
+    <value>Forward 10 seconds</value>
+  </data>
+  <data name="Video.Transporte.Avance" xml:space="preserve">
+    <value>Video position</value>
+  </data>
+  <data name="Video.Transporte.Volumen" xml:space="preserve">
+    <value>Show or hide the volume</value>
+  </data>
+  <data name="Video.Transporte.Plegar" xml:space="preserve">
+    <value>Shrink the controls to a single row (hides the volume)</value>
+  </data>
+  <data name="Video.Transporte.Desplegar" xml:space="preserve">
+    <value>Show the volume and «Sound off»</value>
+  </data>
+  <data name="Escenario.Borde" xml:space="preserve">
+    <value>Border</value>
+  </data>
+  <data name="Escenario.Borde.Con" xml:space="preserve">
+    <value>With border</value>
+  </data>
+  <data name="Escenario.Borde.Con.Ayuda" xml:space="preserve">
+    <value>A frame around the box, so everything does not look stuck together</value>
+  </data>
+  <data name="Escenario.Borde.Grosor.Ayuda" xml:space="preserve">
+    <value>Border thickness</value>
+  </data>
+  <data name="Escenario.Borde.Color" xml:space="preserve">
+    <value>Color</value>
+  </data>
+  <data name="Escenario.Borde.Color.Ayuda" xml:space="preserve">
+    <value>Choose the color of the border</value>
+  </data>
+  <data name="Escenario.Borde.Todos" xml:space="preserve">
+    <value>Put this border on all</value>
+  </data>
+  <data name="Escenario.Borde.Todos.Ayuda" xml:space="preserve">
+    <value>Puts the same border (thickness and color) on all the boxes of this stage screen. If this box has no border, it removes it from all.</value>
+  </data>
+  <data name="Escenario.Relleno" xml:space="preserve">
+    <value>Fill</value>
+  </data>
+  <data name="Escenario.Relleno.Ayuda" xml:space="preserve">
+    <value>What is painted behind the box's text</value>
+  </data>
+  <data name="Escenario.Relleno.Sin" xml:space="preserve">
+    <value>No fill</value>
+  </data>
+  <data name="Escenario.Relleno.Solido" xml:space="preserve">
+    <value>Solid color</value>
+  </data>
+  <data name="Escenario.Relleno.Degrade" xml:space="preserve">
+    <value>Gradient (top to bottom)</value>
+  </data>
+  <data name="Escenario.Relleno.MismoQueBorde" xml:space="preserve">
+    <value>Same color as the border</value>
+  </data>
+  <data name="Escenario.Relleno.Color" xml:space="preserve">
+    <value>Color</value>
+  </data>
+  <data name="Escenario.Relleno.Arriba" xml:space="preserve">
+    <value>Top</value>
+  </data>
+  <data name="Escenario.Relleno.Color.Ayuda" xml:space="preserve">
+    <value>Choose the fill color (the top one, if it is a gradient)</value>
+  </data>
+  <data name="Escenario.Relleno.Abajo" xml:space="preserve">
+    <value>Bottom</value>
+  </data>
+  <data name="Escenario.Relleno.Abajo.Ayuda" xml:space="preserve">
+    <value>The bottom color of the gradient</value>
+  </data>
+  <data name="Escenario.Relleno.Opacidad" xml:space="preserve">
+    <value>Opacity</value>
+  </data>
+  <data name="Escenario.Relleno.Opacidad.Ayuda" xml:space="preserve">
+    <value>100 is a full color; less lets the stage's black background show through</value>
+  </data>
+  <data name="Escenario.Contraste.SinBorde" xml:space="preserve">
+    <value>This box has no border, so there is no color to take: it shows with no fill. Give it a border above.</value>
+  </data>
+  <data name="Escenario.Contraste.Poco" xml:space="preserve">
+    <value>⚠ The text is hard to read on this fill (contrast {0}, at least {1} needed).</value>
+  </data>
+  <data name="Escenario.Contraste.Ajustar" xml:space="preserve">
+    <value>Adjust the text color</value>
+  </data>
+  <data name="Escenario.Contraste.Ajustar.Ayuda" xml:space="preserve">
+    <value>Makes the text white or black, whichever reads better on the fill</value>
+  </data>
+  <data name="Cuenta.Ventana.Titulo" xml:space="preserve">
+    <value>Countdown</value>
+  </data>
+  <data name="Cuenta.Ventana.CuantoFalta" xml:space="preserve">
+    <value>TIME LEFT</value>
+  </data>
+  <data name="Cuenta.Ventana.EmpezarEn" xml:space="preserve">
+    <value>Start in</value>
+  </data>
+  <data name="Cuenta.Ventana.Minutos" xml:space="preserve">
+    <value>minutes</value>
+  </data>
+  <data name="Cuenta.Ventana.EmpezarALas" xml:space="preserve">
+    <value>Start at</value>
+  </data>
+  <data name="Cuenta.Ventana.HoraDelReloj" xml:space="preserve">
+    <value>(clock time)</value>
+  </data>
+  <data name="Cuenta.Ventana.HoraDelRelojAyuda" xml:space="preserve">
+    <value>Clock time, 24-hour: 10:30, 19:00</value>
+  </data>
+  <data name="Cuenta.Ventana.TextoDeArriba" xml:space="preserve">
+    <value>TEXT ABOVE</value>
+  </data>
+  <data name="Cuenta.Ventana.CuandoLlegaACero" xml:space="preserve">
+    <value>AT ZERO</value>
+  </data>
+  <data name="Cuenta.Ventana.CuandoLlegaACeroAyuda" xml:space="preserve">
+    <value>Stays on the screen until you stop it. Empty leaves the 0:00.</value>
+  </data>
+  <data name="Cuenta.Ventana.ComoSeVe" xml:space="preserve">
+    <value>LOOK</value>
+  </data>
+  <data name="Cuenta.Ventana.EstilosListos" xml:space="preserve">
+    <value>READY STYLES</value>
+  </data>
+  <data name="Cuenta.Ventana.PonerEstilo" xml:space="preserve">
+    <value>Use the style «{0}»</value>
+  </data>
+  <data name="Cuenta.Ventana.LetraYColor" xml:space="preserve">
+    <value>FONT AND COLOR</value>
+  </data>
+  <data name="Cuenta.Ventana.Texto" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="Cuenta.Ventana.Numero" xml:space="preserve">
+    <value>Number</value>
+  </data>
+  <data name="Cuenta.Ventana.ColorDelTexto" xml:space="preserve">
+    <value>Color of the text above</value>
+  </data>
+  <data name="Cuenta.Ventana.ColorDelNumero" xml:space="preserve">
+    <value>Color of the number</value>
+  </data>
+  <data name="Cuenta.Ventana.DetenerLaQueCorre" xml:space="preserve">
+    <value>Stop the running one</value>
+  </data>
+  <data name="Cuenta.Ventana.Proyectar" xml:space="preserve">
+    <value>Project</value>
+  </data>
+  <data name="Cuenta.Ventana.Cancelar" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Cuenta.Ventana.EmpezandoEn" xml:space="preserve">
+    <value>We start in</value>
+  </data>
+  <data name="Cuenta.Ventana.Ademas" xml:space="preserve">
+    <value>And also, at zero:</value>
+  </data>
+  <data name="Cuenta.Ventana.AdemasNombre" xml:space="preserve">
+    <value>What to do at zero</value>
+  </data>
+  <data name="Cuenta.Ventana.Elegir" xml:space="preserve">
+    <value>Choose…</value>
+  </data>
+  <data name="Cuenta.Ventana.ElegirAyuda" xml:space="preserve">
+    <value>Choose the picture or video from the library</value>
+  </data>
+  <data name="Cuenta.Ventana.Cero.Nada" xml:space="preserve">
+    <value>The closing message stays on the screen until you stop the countdown.</value>
+  </data>
+  <data name="Cuenta.Ventana.Cero.Logo" xml:space="preserve">
+    <value>The countdown stops and the logo appears.</value>
+  </data>
+  <data name="Cuenta.Ventana.Cero.Negro" xml:space="preserve">
+    <value>The countdown stops and the screen goes black.</value>
+  </data>
+  <data name="Cuenta.Ventana.Cero.FaltaElegir" xml:space="preserve">
+    <value>You have not chosen which yet: click «Choose…». Without it nothing happens at zero.</value>
+  </data>
+  <data name="Cuenta.Ventana.Cero.Fondo" xml:space="preserve">
+    <value>The countdown stops and «{0}» goes in as background.</value>
+  </data>
+  <data name="Cuenta.Ventana.Cero.PantallaCompleta" xml:space="preserve">
+    <value>The countdown stops and «{0}» shows full screen.</value>
+  </data>
+  <data name="Cuenta.Ventana.SinCarpeta" xml:space="preserve">
+    <value>(no folder)</value>
+  </data>
+  <data name="Cuenta.Ventana.NadaDeEsteTipo" xml:space="preserve">
+    <value>There is nothing of this kind in the library yet</value>
+  </data>
+  <data name="Cuenta.Ventana.DondeSale" xml:space="preserve">
+    <value>WHERE IT GOES</value>
+  </data>
+  <data name="Cuenta.Ventana.Lugar.Ambos" xml:space="preserve">
+    <value>On the main screen and on the stream (OBS / vMix)</value>
+  </data>
+  <data name="Cuenta.Ventana.Lugar.Pantalla" xml:space="preserve">
+    <value>Main screen only</value>
+  </data>
+  <data name="Cuenta.Ventana.Lugar.Transmision" xml:space="preserve">
+    <value>📡 Stream only (OBS / vMix)</value>
+  </data>
+  <data name="Cuenta.Ventana.Lugar.Ayuda" xml:space="preserve">
+    <value>It replaces the «📡 Goes on the stream» box: what you choose applies on projecting and is saved.</value>
+  </data>
+  <data name="Cuenta.Ventana.CambiarSinReiniciar" xml:space="preserve">
+    <value>Change without restarting</value>
+  </data>
+  <data name="Cuenta.Ventana.CambiarSinReiniciarAyuda" xml:space="preserve">
+    <value>The running one takes the new texts, style, background and place, and keeps its time.</value>
+  </data>
+  <data name="Cuenta.Ventana.AbajoAyuda" xml:space="preserve">
+    <value>While it runs, you can pause, add time and stop it at the bottom right of the program.</value>
+  </data>
+  <data name="Cuenta.Ventana.Fondo" xml:space="preserve">
+    <value>BACKGROUND</value>
+  </data>
+  <data name="Cuenta.Ventana.Fondo.Puesto" xml:space="preserve">
+    <value>Whatever background is on</value>
+  </data>
+  <data name="Cuenta.Ventana.Fondo.Logo" xml:space="preserve">
+    <value>The logo (like the Logo button)</value>
+  </data>
+  <data name="Cuenta.Ventana.Fondo.Biblioteca" xml:space="preserve">
+    <value>One from the library</value>
+  </data>
+  <data name="Cuenta.Ventana.Fondo.DeLaBiblioteca" xml:space="preserve">
+    <value>From the library: {0}</value>
+  </data>
+  <data name="Cuenta.Ventana.Fondo.NotaLogo" xml:space="preserve">
+    <value>Background: the logo</value>
+  </data>
+  <data name="Cuenta.Ventana.Fondo.NotaPuesto" xml:space="preserve">
+    <value>Background: whatever is on</value>
+  </data>
+  <data name="Cuenta.Ventana.Fondo.EnLaTransmision" xml:space="preserve">
+    <value>On the stream, with the background too</value>
+  </data>
+  <data name="Cuenta.Ventana.Fondo.EnLaTransmisionAyuda" xml:space="preserve">
+    <value>Unticked, OBS or vMix get only the text and the number, transparent over the camera.</value>
+  </data>
+  <data name="Cuenta.Ventana.EmpezandoEnMayusculas" xml:space="preserve">
+    <value>WE START IN</value>
+  </data>
+  <data name="DisenoCancion.TituloSermon" xml:space="preserve">
+    <value>Sermon: {0}</value>
+  </data>
+  <data name="DisenoCancion.TextoPrincipal" xml:space="preserve">
+    <value>Main text</value>
+  </data>
+  <data name="DisenoCancion.CodigoQr" xml:space="preserve">
+    <value>QR code</value>
+  </data>
+  <data name="DisenoCancion.Texto" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="DisenoCancion.Vinetas" xml:space="preserve">
+    <value>• Bullets</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.Pestana" xml:space="preserve">
+    <value>Verses</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.PestanaAyuda" xml:space="preserve">
+    <value>The Bible verses of this sermon: see, remove, add and edit passages</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.Explica" xml:space="preserve">
+    <value>Each passage and its slides. Choose one to see it on the canvas. A verse's text cannot be changed: the reference and the format can.</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.Agregar" xml:space="preserve">
+    <value> Add passage…</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.AgregarAyuda" xml:space="preserve">
+    <value>Adds the verses of another passage after the chosen slide</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.Sacar" xml:space="preserve">
+    <value> Remove</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.SacarAyuda" xml:space="preserve">
+    <value>Removes the whole passage, or only the slide if you chose one</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.Editar" xml:space="preserve">
+    <value> Edit passage…</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.EditarAyuda" xml:space="preserve">
+    <value>Change the reference (for example from John 2:3-7 to John 2:1-10), how many verses go on each slide and the format. What is already there stays as it is. Also with a double-click on the passage</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.UnoAntes" xml:space="preserve">
+    <value>＋1 before</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.UnoAntesAyuda" xml:space="preserve">
+    <value>Adds a verse before the chosen slide: first the one missing inside the passage, then the one before the passage</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.UnoDespues" xml:space="preserve">
+    <value>＋1 after</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.UnoDespuesAyuda" xml:space="preserve">
+    <value>Adds a verse after the chosen slide: first the one missing inside the passage, then the one after the passage</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.FormatoDelPasaje" xml:space="preserve">
+    <value>Passage format</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.FormatoSermonBoton" xml:space="preserve">
+    <value>The sermon's</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.FormatoSermonAyuda" xml:space="preserve">
+    <value>With the sermon's design and the reference in a separate box</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.FormatoBibliaBoton" xml:space="preserve">
+    <value>The Bible's</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.FormatoBibliaAyuda" xml:space="preserve">
+    <value>As projected from the Biblia tab, with its theme and the reference below</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.SinBiblia" xml:space="preserve">
+    <value>No Bible is installed</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.SinPasaje" xml:space="preserve">
+    <value>This verse slide has no passage yet. «➕ Add passage…» puts the verses in their place.</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.SinVersiculos" xml:space="preserve">
+    <value>This sermon has no Bible verses yet. «➕ Add passage…» adds them.</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.LookBiblia" xml:space="preserve">
+    <value>Bible format</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.LookSermon" xml:space="preserve">
+    <value>sermon format</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.EditarTitulo" xml:space="preserve">
+    <value>Edit the passage</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.EditarMensaje" xml:space="preserve">
+    <value>Write the passage the way you want it. Now it is {0}: for example, «{1} {2}:{3}-{4}» adds two verses before and two after. What is already there stays as it is.</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.SePierde" xml:space="preserve">
+    <value>The new passage no longer includes {0}, where you added {1}.
+
+If you go on, that is lost.</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.SePierdeQr" xml:space="preserve">
+    <value>a QR code</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.SePierdeImagenes" xml:space="preserve">
+    <value>pictures or shapes</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.SePierdeCuadros" xml:space="preserve">
+    <value>text boxes</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.CambiarIgual" xml:space="preserve">
+    <value>Change anyway</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.OtroCapitulo" xml:space="preserve">
+    <value>«{0}» is from another chapter. To add it use «➕ Add passage…».</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.ExtenderTitulo" xml:space="preserve">
+    <value>Extend the passage</value>
+  </data>
+  <data name="DisenoCancion.Versiculos.SinMas" xml:space="preserve">
+    <value>{0} {1} has no more verses on that side.</value>
+  </data>
+  <data name="DisenoCancion.Lista.Duplicar" xml:space="preserve">
+    <value>Duplicate</value>
+  </data>
+  <data name="DisenoCancion.Lista.Eliminar" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="DisenoCancion.Lista.EliminarTecla" xml:space="preserve">
+    <value>Del</value>
+  </data>
+  <data name="DisenoCancion.Lista.CopiarFormatoDe" xml:space="preserve">
+    <value>Copy format of «{0}»</value>
+  </data>
+  <data name="Versiculos.Pregunta.Escribi" xml:space="preserve">
+    <value>Write a passage, for example «John 2:3-7».</value>
+  </data>
+  <data name="Versiculos.Pregunta.PorDiapositiva" xml:space="preserve">
+    <value>Verses per slide (1 = one on each, 2 = two at a time…)</value>
+  </data>
+  <data name="Versiculos.Pregunta.Formato" xml:space="preserve">
+    <value>Verse format</value>
+  </data>
+  <data name="Versiculos.Pregunta.FormatoSermon" xml:space="preserve">
+    <value>The sermon's: its design, with the reference in a separate box</value>
+  </data>
+  <data name="Versiculos.Pregunta.FormatoBiblia" xml:space="preserve">
+    <value>The Bible's: as projected from the Biblia tab, with its theme</value>
+  </data>
+  <data name="Versiculos.Pregunta.Version" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="Versiculos.Pregunta.Segunda" xml:space="preserve">
+    <value>Second version (each verse in both, as in the Biblia tab)</value>
+  </data>
+  <data name="Versiculos.Pregunta.Ninguna" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="Versiculos.Pregunta.DespuesSePuede" xml:space="preserve">
+    <value>It can be changed later in the sermon editor, «Verses» tab.</value>
+  </data>
+  <data name="Versiculos.Pregunta.Cancelar" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Versiculos.Pregunta.Aceptar" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="DisenoCancion.VinetasAyuda" xml:space="preserve">
+    <value>Adds or removes the bullet on the chosen lines. While typing, Enter adds the next one; Enter on an empty bullet ends the list.</value>
+  </data>
+  <data name="DisenoCancion.Numeros" xml:space="preserve">
+    <value>1. Numbers</value>
+  </data>
+  <data name="DisenoCancion.NumerosAyuda" xml:space="preserve">
+    <value>Numbers the chosen lines or removes the numbering. While typing, Enter adds the next number; Enter on an empty one ends the list.</value>
+  </data>
+  <data name="DisenoCancion.AplicarTipo" xml:space="preserve">
+    <value>Apply format to this type</value>
+  </data>
+  <data name="DisenoCancion.AplicarTipoAyuda" xml:space="preserve">
+    <value>Copies the format (boxes, font, colors and places) of this slide to the others of the same type: a title to titles, a verse to verses. What is written is not touched</value>
+  </data>
+  <data name="DisenoCancion.Diseno" xml:space="preserve">
+    <value>Design</value>
+  </data>
+  <data name="DisenoCancion.Tema" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="DisenoCancion.DisenoAyuda" xml:space="preserve">
+    <value>Choose among the ready designs, seeing the sermon with each one. It shows right away and stays when you save</value>
+  </data>
+  <data name="DisenoCancion.TemaAyuda" xml:space="preserve">
+    <value>Choose the song's theme, seeing the song with each one: the main one, your themes or a ready template. It stays when you save</value>
+  </data>
+  <data name="DisenoCancion.ElegirDiseno" xml:space="preserve">
+    <value>Choose the design</value>
+  </data>
+  <data name="DisenoCancion.RetocarDiseno" xml:space="preserve">
+    <value>Touch up the design…</value>
+  </data>
+  <data name="DisenoCancion.RetocarLetra" xml:space="preserve">
+    <value>Touch up font and colors…</value>
+  </data>
+  <data name="DisenoCancion.RetocarDisenoAyuda" xml:space="preserve">
+    <value>Opens the sermon design editor: the title, the points and the verse, one by one (font, size, color, place and background)</value>
+  </data>
+  <data name="DisenoCancion.RetocarTemaAyuda" xml:space="preserve">
+    <value>Opens the theme editor on this song's theme (font, colors, background); what you change there is saved on closing it</value>
+  </data>
+  <data name="Diapositivas.NuevaAyuda" xml:space="preserve">
+    <value>Add a slide at the end (in a sermon, choosing the format). To put it elsewhere: right-click a slide → «New slide after this one».</value>
+  </data>
+  <data name="Galeria.Titulo" xml:space="preserve">
+    <value>Design</value>
+  </data>
+  <data name="Galeria.Disenos" xml:space="preserve">
+    <value>DESIGNS</value>
+  </data>
+  <data name="Galeria.TemasYPlantillas" xml:space="preserve">
+    <value>THEMES AND TEMPLATES</value>
+  </data>
+  <data name="Galeria.PasaElMouse" xml:space="preserve">
+    <value>Hover to see it large; one click chooses it and a double-click uses it.</value>
+  </data>
+  <data name="Galeria.OtrasSermon" xml:space="preserve">
+    <value>Other slides of the sermon with the same design: click one to see it large and on all the cards.</value>
+  </data>
+  <data name="Galeria.OtrasCancion" xml:space="preserve">
+    <value>Other parts of the song with the same theme: click one to see it large and on all the cards.</value>
+  </data>
+  <data name="Galeria.RetocarDiseno" xml:space="preserve">
+    <value>Touch up the design…</value>
+  </data>
+  <data name="Galeria.RetocarLetra" xml:space="preserve">
+    <value>Touch up font, colors and background…</value>
+  </data>
+  <data name="Galeria.RetocarDisenoAyuda" xml:space="preserve">
+    <value>Applies the chosen design and opens the sermon design editor: the title, the points and the verse, one by one</value>
+  </data>
+  <data name="Galeria.RetocarLetraAyuda" xml:space="preserve">
+    <value>Applies the chosen one and opens the theme editor on the song's theme, to change the font, colors or background</value>
+  </data>
+  <data name="Galeria.Ejemplo" xml:space="preserve">
+    <value>{0} (example)</value>
+  </data>
+  <data name="Galeria.ComoEstaba" xml:space="preserve">
+    <value>As it was</value>
+  </data>
+  <data name="Galeria.YaEstaPuesto" xml:space="preserve">
+    <value>Already on</value>
+  </data>
+  <data name="Galeria.Usar" xml:space="preserve">
+    <value>Use «{0}»</value>
+  </data>
+  <data name="Galeria.EsElQueTiene" xml:space="preserve">
+    <value>It is the current one. Choose another on the right, or «Touch up» to change the font, colors or background.</value>
+  </data>
+  <data name="Galeria.SeVeEnElEditor" xml:space="preserve">
+    <value>It shows right away in the editor and stays when you click «Save».</value>
+  </data>
+  <data name="Galeria.Pasa.TemaPrincipal" xml:space="preserve">
+    <value>The song goes back to following the main theme.</value>
+  </data>
+  <data name="Galeria.Pasa.Tema" xml:space="preserve">
+    <value>The song uses that theme and follows its changes.</value>
+  </data>
+  <data name="Galeria.Pasa.Plantilla" xml:space="preserve">
+    <value>It becomes the song's own theme; the main theme does not change.</value>
+  </data>
+  <data name="Galeria.Pasa.Diseno" xml:space="preserve">
+    <value>It is saved right away: colors and font change, what is written is not touched.</value>
+  </data>
+  <data name="Galeria.Pasa.ComoEstaba" xml:space="preserve">
+    <value>Goes back to how it was.</value>
+  </data>
+  <data name="Galeria.RenombrarTitulo" xml:space="preserve">
+    <value>Rename the design</value>
+  </data>
+  <data name="Galeria.NombreNuevo" xml:space="preserve">
+    <value>New name of the design:</value>
+  </data>
+  <data name="Galeria.NombreTomado" xml:space="preserve">
+    <value>You already have a design called «{0}». Choose another name.</value>
+  </data>
+  <data name="Galeria.BorrarTitulo" xml:space="preserve">
+    <value>Delete the design</value>
+  </data>
+  <data name="Galeria.BorrarPregunta" xml:space="preserve">
+    <value>Delete the design «{0}» from the gallery?
+
+Sermons that already use it keep it.</value>
+  </data>
+  <data name="Galeria.Borrar" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Galeria.AsiSeVe" xml:space="preserve">
+    <value>This is how it will look on the screen</value>
+  </data>
+  <data name="Galeria.VistaPrevia" xml:space="preserve">
+    <value>PREVIEW</value>
+  </data>
+  <data name="Galeria.PuestoAhora" xml:space="preserve">
+    <value>✓ On now</value>
+  </data>
+  <data name="Galeria.SoloMirando" xml:space="preserve">
+    <value>· just looking: click to choose it</value>
+  </data>
+  <data name="Galeria.Renombrar" xml:space="preserve">
+    <value>Rename…</value>
+  </data>
+  <data name="Galeria.RenombrarAyuda" xml:space="preserve">
+    <value>Renames this design of yours</value>
+  </data>
+  <data name="Galeria.BorrarAyuda" xml:space="preserve">
+    <value>Removes it from the gallery; sermons that already have it do not change</value>
+  </data>
+  <data name="Galeria.VerlaGrande" xml:space="preserve">
+    <value>See it large, and on all the cards</value>
+  </data>
+  <data name="Galeria.Puesto" xml:space="preserve">
+    <value>✓ On</value>
+  </data>
+  <data name="Galeria.Lista" xml:space="preserve">
+    <value>Designs</value>
+  </data>
+  <data name="Galeria.Cancelar" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Galeria.CancelarAyuda" xml:space="preserve">
+    <value>Closes without changing anything</value>
+  </data>
+  <data name="Galeria.SinFondo" xml:space="preserve">
+    <value>No background</value>
+  </data>
+  <data name="Galeria.SinFondoAyuda" xml:space="preserve">
+    <value>All designs without their background, to use over the camera or a video</value>
+  </data>
+  <data name="DisenoSermon.Titulo" xml:space="preserve">
+    <value>Sermon design</value>
+  </data>
+  <data name="DisenoSermon.DiapositivaTitulo" xml:space="preserve">
+    <value>Title slide</value>
+  </data>
+  <data name="DisenoSermon.DiapositivaPuntos" xml:space="preserve">
+    <value>Points slide</value>
+  </data>
+  <data name="DisenoSermon.DiapositivaVersiculo" xml:space="preserve">
+    <value>Verse slide</value>
+  </data>
+  <data name="DisenoSermon.ElTitulo" xml:space="preserve">
+    <value>The title</value>
+  </data>
+  <data name="DisenoSermon.LosPuntos" xml:space="preserve">
+    <value>The points</value>
+  </data>
+  <data name="DisenoSermon.ElVersiculo" xml:space="preserve">
+    <value>The verse</value>
+  </data>
+  <data name="DisenoSermon.LaCita" xml:space="preserve">
+    <value>The reference</value>
+  </data>
+  <data name="DisenoSermon.VolverA" xml:space="preserve">
+    <value>↺ Back to «{0}»</value>
+  </data>
+  <data name="DisenoSermon.VolverAAyuda" xml:space="preserve">
+    <value>Undoes what you changed in this window</value>
+  </data>
+  <data name="DisenoSermon.RetocadoDe" xml:space="preserve">
+    <value>Touched up from «{0}»</value>
+  </data>
+  <data name="DisenoSermon.MiDiseno" xml:space="preserve">
+    <value>My design</value>
+  </data>
+  <data name="DisenoSermon.YaTenes" xml:space="preserve">
+    <value>You already have a design called «{0}». Replace it with this one?
+
+Yes: replaces it.  No: choose another name.</value>
+  </data>
+  <data name="DisenoSermon.GuardarNuevo" xml:space="preserve">
+    <value>Save as a new design</value>
+  </data>
+  <data name="DisenoSermon.NombreDelDiseno" xml:space="preserve">
+    <value>Name of the design (it stays in the gallery for all sermons):</value>
+  </data>
+  <data name="DisenoSermon.Si" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="DisenoSermon.No" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="DisenoSermon.AsiSeVe" xml:space="preserve">
+    <value>This is how it will look on the screen</value>
+  </data>
+  <data name="DisenoSermon.VistaPrevia" xml:space="preserve">
+    <value>PREVIEW</value>
+  </data>
+  <data name="DisenoSermon.ElegiQue" xml:space="preserve">
+    <value>Choose which slide to touch up. What you change goes to all slides of that type; what is written is not touched.</value>
+  </data>
+  <data name="DisenoSermon.Pestana.Titulo" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="DisenoSermon.Pestana.Puntos" xml:space="preserve">
+    <value>Points</value>
+  </data>
+  <data name="DisenoSermon.Pestana.Versiculo" xml:space="preserve">
+    <value>Verse</value>
+  </data>
+  <data name="DisenoSermon.Diseno" xml:space="preserve">
+    <value>DESIGN</value>
+  </data>
+  <data name="DisenoSermon.FondoDeTodas" xml:space="preserve">
+    <value>Background of all slides</value>
+  </data>
+  <data name="DisenoSermon.SinFondo" xml:space="preserve">
+    <value>No background (to use over the camera or a video)</value>
+  </data>
+  <data name="DisenoSermon.SinFondoAyuda" xml:space="preserve">
+    <value>The text goes alone, with no color behind: whatever is on as background shows</value>
+  </data>
+  <data name="DisenoSermon.ColorDeFondo" xml:space="preserve">
+    <value>Background color</value>
+  </data>
+  <data name="DisenoSermon.ElegirColor" xml:space="preserve">
+    <value>Choose the color</value>
+  </data>
+  <data name="DisenoSermon.Degrade" xml:space="preserve">
+    <value>Gradient to a second color</value>
+  </data>
+  <data name="DisenoSermon.DeCostado" xml:space="preserve">
+    <value>→ Sideways</value>
+  </data>
+  <data name="DisenoSermon.DeArribaAbajo" xml:space="preserve">
+    <value>↓ Top to bottom</value>
+  </data>
+  <data name="DisenoSermon.EnDiagonal" xml:space="preserve">
+    <value>↘ Diagonal</value>
+  </data>
+  <data name="DisenoSermon.Letra" xml:space="preserve">
+    <value>Font</value>
+  </data>
+  <data name="DisenoSermon.LetraAyuda" xml:space="preserve">
+    <value>The typeface. Under each name you see how it looks</value>
+  </data>
+  <data name="DisenoSermon.Muestra" xml:space="preserve">
+    <value>Holy 123</value>
+  </data>
+  <data name="DisenoSermon.Tamano" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="DisenoSermon.TamanoAyuda" xml:space="preserve">
+    <value>The text size when it fits; if the text is long it shrinks by itself</value>
+  </data>
+  <data name="DisenoSermon.Negrita" xml:space="preserve">
+    <value>Bold</value>
+  </data>
+  <data name="DisenoSermon.Cursiva" xml:space="preserve">
+    <value>Italic</value>
+  </data>
+  <data name="DisenoSermon.Mayusculas" xml:space="preserve">
+    <value>UPPERCASE</value>
+  </data>
+  <data name="DisenoSermon.MayusculasAyuda" xml:space="preserve">
+    <value>Projects in uppercase without changing what is written</value>
+  </data>
+  <data name="DisenoSermon.ColorDeLaLetra" xml:space="preserve">
+    <value>Text color</value>
+  </data>
+  <data name="DisenoSermon.Alineacion" xml:space="preserve">
+    <value>Alignment</value>
+  </data>
+  <data name="DisenoSermon.Izquierda" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="DisenoSermon.Centro" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="DisenoSermon.Derecha" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="DisenoSermon.Lugar" xml:space="preserve">
+    <value>Place on the screen</value>
+  </data>
+  <data name="DisenoSermon.ArribaAbajo" xml:space="preserve">
+    <value>Up ↕ down</value>
+  </data>
+  <data name="DisenoSermon.ArribaAbajoAyuda" xml:space="preserve">
+    <value>Moves the block up or down on the screen</value>
+  </data>
+  <data name="DisenoSermon.Ancho" xml:space="preserve">
+    <value>Width</value>
+  </data>
+  <data name="DisenoSermon.AnchoAyuda" xml:space="preserve">
+    <value>How wide the block is; it stays against the side of the alignment</value>
+  </data>
+  <data name="DisenoSermon.Alto" xml:space="preserve">
+    <value>Height</value>
+  </data>
+  <data name="DisenoSermon.AltoAyuda" xml:space="preserve">
+    <value>How much room the text has downward before shrinking</value>
+  </data>
+  <data name="DisenoSermon.ParaQueSeDestaque" xml:space="preserve">
+    <value>To make it stand out</value>
+  </data>
+  <data name="DisenoSermon.Cuadro" xml:space="preserve">
+    <value>Color box behind</value>
+  </data>
+  <data name="DisenoSermon.CuadroAyuda" xml:space="preserve">
+    <value>A box behind the text; a semi-transparent color lets the background show</value>
+  </data>
+  <data name="DisenoSermon.SinRaya" xml:space="preserve">
+    <value>No line</value>
+  </data>
+  <data name="DisenoSermon.BarraAlCostado" xml:space="preserve">
+    <value>Side bar</value>
+  </data>
+  <data name="DisenoSermon.RayaDebajo" xml:space="preserve">
+    <value>Line below</value>
+  </data>
+  <data name="DisenoSermon.ColorDeLaRaya" xml:space="preserve">
+    <value>Line color</value>
+  </data>
+  <data name="DisenoSermon.GuardarNuevoBoton" xml:space="preserve">
+    <value>Save as a new design…</value>
+  </data>
+  <data name="DisenoSermon.GuardarNuevoAyuda" xml:space="preserve">
+    <value>Give it a name and it stays in the gallery, to use in any sermon</value>
+  </data>
+  <data name="DisenoSermon.SoloEste" xml:space="preserve">
+    <value>Use only on this sermon</value>
+  </data>
+  <data name="DisenoSermon.SoloEsteAyuda" xml:space="preserve">
+    <value>It stays as this sermon's design; other sermons do not change</value>
+  </data>
+  <data name="DisenoSermon.Cancelar" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="DisenoSermon.CancelarAyuda" xml:space="preserve">
+    <value>Closes without changing anything</value>
+  </data>
+  <data name="DisenoSermon.Nota" xml:space="preserve">
+    <value>It goes on all the slides of the sermon, without touching what is written. As a new design, it also stays in the gallery for the other sermons.</value>
+  </data>
+  <data name="DisenoCancion.RestablecerSermonAyuda" xml:space="preserve">
+    <value>This slide goes back to its format (title, points, verse…) and to the sermon's design; what you wrote stays</value>
+  </data>
+  <data name="Texto.Cortar" xml:space="preserve">
+    <value>Cut</value>
+  </data>
+  <data name="Texto.Copiar" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="Texto.Pegar" xml:space="preserve">
+    <value>Paste</value>
+  </data>
+  <data name="Ortografia.SinSugerencias" xml:space="preserve">
+    <value>(no suggestions)</value>
+  </data>
+  <data name="Ortografia.Agregar" xml:space="preserve">
+    <value>Add «{0}» to the dictionary</value>
+  </data>
+  <data name="Ortografia.Ignorar" xml:space="preserve">
+    <value>Ignore in this text</value>
+  </data>
+  <data name="Ortografia.Ayuda" xml:space="preserve">
+    <value>Doubtful words are underlined in red · right-click for suggestions</value>
+  </data>
+  <data name="Ortografia.AyudaDeLaLetra" xml:space="preserve">
+    <value>Doubtful words are underlined in red · right-click for suggestions or to add them to the dictionary</value>
+  </data>
+  <data name="Web.Panel.Cerrar" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Web.Panel.Cerrar.Ayuda" xml:space="preserve">
+    <value>Back to the slides. If the page is live, it keeps being projected.</value>
+  </data>
+  <data name="Web.Panel.Atras" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="Web.Panel.Atras.Ayuda" xml:space="preserve">
+    <value>Previous page</value>
+  </data>
+  <data name="Web.Panel.Adelante" xml:space="preserve">
+    <value>Forward</value>
+  </data>
+  <data name="Web.Panel.Adelante.Ayuda" xml:space="preserve">
+    <value>Next page</value>
+  </data>
+  <data name="Web.Panel.Recargar" xml:space="preserve">
+    <value>Reload</value>
+  </data>
+  <data name="Web.Panel.Recargar.Ayuda" xml:space="preserve">
+    <value>Load the page again</value>
+  </data>
+  <data name="Web.Panel.Direccion" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="Web.Panel.Direccion.Ayuda" xml:space="preserve">
+    <value>Type an address (google.com) or what you want to search on Google, and press Enter</value>
+  </data>
+  <data name="Web.Panel.Achicar" xml:space="preserve">
+    <value>Make the text smaller</value>
+  </data>
+  <data name="Web.Panel.Achicar.Signo" xml:space="preserve">
+    <value>A−</value>
+  </data>
+  <data name="Web.Panel.Agrandar.Signo" xml:space="preserve">
+    <value>A+</value>
+  </data>
+  <data name="Web.Panel.Achicar.Ayuda" xml:space="preserve">
+    <value>Make the page smaller</value>
+  </data>
+  <data name="Web.Panel.Agrandar" xml:space="preserve">
+    <value>Make the text bigger</value>
+  </data>
+  <data name="Web.Panel.Agrandar.Ayuda" xml:space="preserve">
+    <value>Make the page bigger, so the text can be read on the big screen</value>
+  </data>
+  <data name="Web.Panel.Foto" xml:space="preserve">
+    <value>Project snapshot</value>
+  </data>
+  <data name="Web.Panel.Foto.Ayuda" xml:space="preserve">
+    <value>Takes a snapshot of the page as it is and projects it. If you keep browsing, the screen does not change until the next snapshot.</value>
+  </data>
+  <data name="Web.Panel.EnVivo" xml:space="preserve">
+    <value>Live</value>
+  </data>
+  <data name="Web.Panel.EnVivo.Ayuda" xml:space="preserve">
+    <value>Projects the page as it moves: what you do here (scrolling, a video, an animation) shows on the screen.</value>
+  </data>
+  <data name="Web.Panel.DejarEnVivo" xml:space="preserve">
+    <value>Stop projecting live</value>
+  </data>
+  <data name="Web.Panel.DejarEnVivo.Ayuda" xml:space="preserve">
+    <value>The page is being projected live. Click to take it off the screen.</value>
+  </data>
+  <data name="Web.Panel.Puntero" xml:space="preserve">
+    <value>Show the pointer</value>
+  </data>
+  <data name="Web.Panel.Puntero.Ayuda" xml:space="preserve">
+    <value>Live, it draws an arrow on the screen where your mouse is over the page, so the congregation sees what you point at.</value>
+  </data>
+  <data name="Web.Panel.Guardar" xml:space="preserve">
+    <value>Save to media</value>
+  </data>
+  <data name="Web.Panel.Guardar.Ayuda" xml:space="preserve">
+    <value>With a snapshot of this page, saves it as a picture. Without one, saves the page (with its thumbnail) to open it again with one click.</value>
+  </data>
+  <data name="Web.Panel.Vacio" xml:space="preserve">
+    <value>Type an address (google.com) or what you want to search,
+and press Enter.
+
+What you see here is what is projected.</value>
+  </data>
+  <data name="Web.Panel.NoAbre" xml:space="preserve">
+    <value>The browser could not be opened.
+
+Install the WebView2 runtime (Microsoft Edge WebView2) and try again.</value>
+  </data>
+  <data name="Web.Falla.Pagina" xml:space="preserve">
+    <value>The page closed by itself.
+
+Click ⟳ to load it again.</value>
+  </data>
+  <data name="Web.Falla.Pagina.Estado" xml:space="preserve">
+    <value>The web page closed by itself. Click ⟳ in the web panel to load it again.</value>
+  </data>
+  <data name="Web.Falla.NoResponde" xml:space="preserve">
+    <value>The web page is not responding. If it does not recover by itself, click ⟳ in the web panel.</value>
+  </data>
+  <data name="Web.Falla.Navegador" xml:space="preserve">
+    <value>The browser closed by itself.
+
+Click ⟳ to open it again.</value>
+  </data>
+  <data name="Web.Falla.Navegador.Estado" xml:space="preserve">
+    <value>The web panel's browser closed by itself. Click ⟳ in the web panel to open it again.</value>
+  </data>
+  <data name="Web.Falla.Navegador.Vuelve" xml:space="preserve">
+    <value>The web panel's browser closed by itself: it is opening again with the same page.</value>
+  </data>
+  <data name="Web.Menu.Agregar" xml:space="preserve">
+    <value>Add to media</value>
+  </data>
+  <data name="Web.Menu.AbrirVinculo" xml:space="preserve">
+    <value>Open link</value>
+  </data>
+  <data name="Web.Menu.CopiarVinculo" xml:space="preserve">
+    <value>Copy link</value>
+  </data>
+  <data name="Web.Menu.Copiar" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="Web.Imagenes.Caja" xml:space="preserve">
+    <value>Search pictures</value>
+  </data>
+  <data name="Web.Imagenes.Caja.Ayuda" xml:space="preserve">
+    <value>What picture you are looking for (for example: cross, dove, fire). Enter searches pictures.</value>
+  </data>
+  <data name="Web.Imagenes.Libres" xml:space="preserve">
+    <value>Free license only</value>
+  </data>
+  <data name="Web.Imagenes.Libres.Ayuda" xml:space="preserve">
+    <value>Uses Google's «Usage rights» filter: only pictures it says can be used and shared. That is what Google states, not a guarantee.</value>
+  </data>
+  <data name="Web.Imagenes.Buscar" xml:space="preserve">
+    <value>Pictures</value>
+  </data>
+  <data name="Web.Imagenes.Buscar.Ayuda" xml:space="preserve">
+    <value>Search pictures on Google Images</value>
+  </data>
+  <data name="Web.Imagenes.Gif" xml:space="preserve">
+    <value>GIF</value>
+  </data>
+  <data name="Web.Imagenes.Gif.Ayuda" xml:space="preserve">
+    <value>Search animated GIFs on Google Images</value>
+  </data>
+  <data name="Web.Imagenes.AgregarAbierta" xml:space="preserve">
+    <value>Add the open one</value>
+  </data>
+  <data name="Web.Imagenes.AgregarAbierta.Ayuda" xml:space="preserve">
+    <value>Adds to media the picture you opened large on the right of Google Images (same as right-click → Add to media)</value>
+  </data>
+  <data name="Web.Imagenes.Pista" xml:space="preserve">
+    <value>To add a picture: click it to see it large and, on the large one, right-click → «Add to media».</value>
+  </data>
+  <data name="Medios.PowerPoint.Cancelar" xml:space="preserve">
+    <value>Cancel PowerPoint</value>
+  </data>
+  <data name="Medios.PowerPoint.Cancelado" xml:space="preserve">
+    <value>Cancelled: the presentation was not added.</value>
+  </data>
+  <data name="Medios.PowerPoint.Ocupado" xml:space="preserve">
+    <value>PowerPoint is still busy with another presentation. Check whether it has a window open waiting for an answer (for example, a password), close it and try again.</value>
+  </data>
+  <data name="Medios.PowerPoint.ConClave" xml:space="preserve">
+    <value>the presentation asks for a password to open. Open it in PowerPoint, remove the password or save it as PDF, and bring it in again.</value>
+  </data>
+  <data name="Medios.PowerPoint.NoSePudo" xml:space="preserve">
+    <value>PowerPoint could not open or convert it. Try opening it in PowerPoint and saving it as PDF: the PDF goes in without trouble.</value>
+  </data>
+  <data name="Musica.Sonando.Titulo" xml:space="preserve">
+    <value>SPOTIFY OR ANOTHER PLAYER</value>
+  </data>
+  <data name="Musica.Sonando.Nada" xml:space="preserve">
+    <value>Nothing is playing</value>
+  </data>
+  <data name="Musica.Sonando.NadaAyuda" xml:space="preserve">
+    <value>Open Spotify and put on a song.</value>
+  </data>
+  <data name="Musica.Sonando.SinTitulo" xml:space="preserve">
+    <value>No title</value>
+  </data>
+  <data name="Musica.Sonando.Anterior" xml:space="preserve">
+    <value>Previous song</value>
+  </data>
+  <data name="Musica.Sonando.Pausa" xml:space="preserve">
+    <value>Play or pause</value>
+  </data>
+  <data name="Musica.Sonando.Siguiente" xml:space="preserve">
+    <value>Next song</value>
+  </data>
+  <data name="Musica.Sonando.Bajar" xml:space="preserve">
+    <value>Volume down</value>
+  </data>
+  <data name="Musica.Sonando.Subir" xml:space="preserve">
+    <value>Volume up</value>
+  </data>
+  <data name="Musica.Sonando.Silenciar" xml:space="preserve">
+    <value>Mute</value>
+  </data>
+  <data name="Musica.Sonando.SilenciarAyuda" xml:space="preserve">
+    <value>Mute or hear again</value>
+  </data>
+  <data name="Musica.Sonando.Ayuda" xml:space="preserve">
+    <value>Shows and controls whatever is playing on this computer (Spotify or whichever player is open). The volume is the whole computer's, the same that comes out of the projector.</value>
+  </data>
+  <data name="Medios.Ventana.Titulo" xml:space="preserve">
+    <value>Project another window</value>
+  </data>
+  <data name="Medios.Ventana.Explicacion" xml:space="preserve">
+    <value>Choose the window you want on the screen. It shows live, as it is on this computer: the picture does not leave it.</value>
+  </data>
+  <data name="Medios.Ventana.Actualizar" xml:space="preserve">
+    <value>↻ Refresh</value>
+  </data>
+  <data name="Medios.Ventana.Actualizar.Ayuda" xml:space="preserve">
+    <value>Look for the open windows again</value>
+  </data>
+  <data name="Medios.Ventana.Selector" xml:space="preserve">
+    <value>Choose with the Windows picker…</value>
+  </data>
+  <data name="Medios.Ventana.Selector.Ayuda" xml:space="preserve">
+    <value>The Windows picker: it can also project a whole screen</value>
+  </data>
+  <data name="Medios.Ventana.Cancelar" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Medios.Ventana.Guardar" xml:space="preserve">
+    <value>💾 Save to media</value>
+  </data>
+  <data name="Medios.Ventana.Guardar.Ayuda" xml:space="preserve">
+    <value>Leaves a card with the window's name in the chosen media tab. One click on the card projects it, if the program is open.</value>
+  </data>
+  <data name="Medios.Ventana.Proyectar" xml:space="preserve">
+    <value>Project ▶</value>
+  </data>
+  <data name="Medios.Ventana.Puntero" xml:space="preserve">
+    <value>Show the mouse pointer on the screen</value>
+  </data>
+  <data name="Medios.Ventana.Puntero.Ayuda" xml:space="preserve">
+    <value>If ticked, the mouse arrow also shows in the projected window.</value>
+  </data>
+  <data name="Medios.Ventana.Borde" xml:space="preserve">
+    <value>Windows outlines the chosen window with a yellow border: it shows only on this screen, not on the congregation's.</value>
+  </data>
+  <data name="Medios.Ventana.Lista" xml:space="preserve">
+    <value>Open windows</value>
+  </data>
+  <data name="Medios.Ventana.Vacia" xml:space="preserve">
+    <value>There are no other open windows to project. Open the program you want to show and click «Refresh».</value>
+  </data>
+  <data name="Medios.Ventana.Cerrada" xml:space="preserve">
+    <value>That window is no longer open.</value>
+  </data>
+  <data name="Medios.Ventana.Negada" xml:space="preserve">
+    <value>Windows did not allow capturing that window. If it belongs to a program opened «as administrator», EcclesiaCast has to be opened that way too, or try another.</value>
+  </data>
+  <data name="Medios.Ventana.SinSelector" xml:space="preserve">
+    <value>The Windows window picker could not be opened.</value>
+  </data>
+  <data name="SeguirCancion.Titulo" xml:space="preserve">
+    <value>Follow the song (beta)</value>
+  </data>
+  <data name="SeguirCancion.Explicacion" xml:space="preserve">
+    <value>The program listens to what comes in through the microphone or the line input and follows the open song. It is being tested: it works best with slow songs and clear voices, and you are always in charge with the arrows.</value>
+  </data>
+  <data name="SeguirCancion.Bajar" xml:space="preserve">
+    <value>Download the speech recognizer</value>
+  </data>
+  <data name="SeguirCancion.CancelarDescarga" xml:space="preserve">
+    <value>Cancel the download</value>
+  </data>
+  <data name="SeguirCancion.DeDonde" xml:space="preserve">
+    <value>Listens from</value>
+  </data>
+  <data name="SeguirCancion.BuscarEntradas" xml:space="preserve">
+    <value>Look for the inputs again</value>
+  </data>
+  <data name="SeguirCancion.Barra" xml:space="preserve">
+    <value>While the program listens, the bar has to move with the music. «Lo que suena en esta PC» is for trying it at home with a recording.</value>
+  </data>
+  <data name="SeguirCancion.QueHace" xml:space="preserve">
+    <value>What it does with what it hears</value>
+  </data>
+  <data name="SeguirCancion.Sugerir" xml:space="preserve">
+    <value>Suggest only: marks the next slide and you press Enter</value>
+  </data>
+  <data name="SeguirCancion.Seguir" xml:space="preserve">
+    <value>Follow: puts up the slide when it hears it being sung</value>
+  </data>
+  <data name="SeguirCancion.Adelantarse" xml:space="preserve">
+    <value>Get ahead: moves to the next one when the current one is ending</value>
+  </data>
+  <data name="SeguirCancion.PasarCuandoFalten" xml:space="preserve">
+    <value>Move on when</value>
+  </data>
+  <data name="SeguirCancion.Palabras" xml:space="preserve">
+    <value>words are left on the slide</value>
+  </data>
+  <data name="SeguirCancion.Palabras.Ayuda" xml:space="preserve">
+    <value>For suggesting and getting ahead. More words = moves sooner. With 2 the slide usually arrives just before they sing it; if it arrives late, raise it.</value>
+  </data>
+  <data name="SeguirCancion.Cerrar" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="SeguirCancion.Cerrar.Ayuda" xml:space="preserve">
+    <value>The window closes; if it is listening, it keeps listening</value>
+  </data>
+  <data name="SeguirCancion.Escuchando.Ayuda" xml:space="preserve">
+    <value>Follow the song by what is heard (beta). Click to open its options.</value>
+  </data>
+  <data name="Cuenta.EmpiezaConLaSalida" xml:space="preserve">
+    <value>It starts running when you turn on the output.</value>
+  </data>
+  <data name="Cuenta.DetenidaSinSalida" xml:space="preserve">
+    <value>Stopped: it goes on when the output is on and the countdown shows on the screen or the stream.</value>
+  </data>
+  <data name="Placas.SinImagen" xml:space="preserve">
+    <value>No picture</value>
+  </data>
+  <data name="Placas.ConQrSinImagen" xml:space="preserve">
+    <value>No picture with a QR</value>
+  </data>
+  <data name="Tarjeta.LaAgregaElPrograma" xml:space="preserve">
+    <value> · The program adds it to each song (Ajustes → Songs): it cannot be edited or moved</value>
+  </data>
+  <data name="Qr.AnuncioListo" xml:space="preserve">
+    <value>Announcement with QR ready. With right-click → «Sermon design…» you change its design.</value>
+  </data>
+  <data name="Qr.AnuncioAgregado" xml:space="preserve">
+    <value>The announcement with QR was added.</value>
+  </data>
+  <data name="Qr.Deshacer" xml:space="preserve">
+    <value>add an announcement with QR</value>
+  </data>
+  <data name="VersiculoTamano.DelTema" xml:space="preserve">
+    <value>Verse at the theme's size</value>
+  </data>
+  <data name="VersiculoTamano.EnVivoAl" xml:space="preserve">
+    <value>Live verse at {0}</value>
+  </data>
+  <data name="VersiculoTamano.Aviso" xml:space="preserve">
+    <value>Verse at {0} of the theme's size, until you move to another chapter. If it does not fit, it shrinks by itself.</value>
+  </data>
+  <data name="FondoDiapositiva.Puesto" xml:space="preserve">
+    <value>«{0}» will put up the background «{1}» each time you project it.</value>
+  </data>
+  <data name="FondoDiapositiva.NoHayEnPantalla" xml:space="preserve">
+    <value>There is no background picture or video on the screen. Put one up from Medios and click here again.</value>
+  </data>
+  <data name="FondoDiapositiva.Quitado" xml:space="preserve">
+    <value>«{0}» no longer has its own background: it uses the song's.</value>
+  </data>
+  <data name="FondoDiapositiva.QuitadoDeTodas" xml:space="preserve">
+    <value>The «{0}» slides no longer have their own background.</value>
+  </data>
+  <data name="FondoDiapositiva.PuestoEnTodas" xml:space="preserve">
+    <value>The {0} «{1}» slides will put up the background «{2}».</value>
+  </data>
+  <data name="FondoDiapositiva.QueSirve" xml:space="preserve">
+    <value>A picture, a video or a YouTube video can be a slide's background.</value>
+  </data>
+  <data name="FondoDiapositiva.LaLetra" xml:space="preserve">
+    <value>the lyrics</value>
+  </data>
+  <data name="FondoDiapositiva.DeshacerQuitar" xml:space="preserve">
+    <value>remove the slide's background</value>
+  </data>
+  <data name="FondoDiapositiva.Deshacer" xml:space="preserve">
+    <value>the slide's background</value>
+  </data>
+  <data name="FondoDiapositiva.AccionQuitar" xml:space="preserve">
+    <value>Remove the own background of {0} slide(s) of «{1}»</value>
+  </data>
+  <data name="FondoDiapositiva.Accion" xml:space="preserve">
+    <value>Own background of {0} slide(s) of «{1}»: {2}</value>
+  </data>
+  <data name="FondoDiapositiva.Menu" xml:space="preserve">
+    <value>Background of this slide</value>
+  </data>
+  <data name="FondoDiapositiva.Menu.Con" xml:space="preserve">
+    <value>Background of this slide: {0}</value>
+  </data>
+  <data name="FondoDiapositiva.Menu.Ayuda" xml:space="preserve">
+    <value>A background just for this slide: it goes up when you project it, and the next one without its own goes back to the song's</value>
+  </data>
+  <data name="FondoDiapositiva.Menu.UsarElDePantalla" xml:space="preserve">
+    <value>Use the background on screen</value>
+  </data>
+  <data name="FondoDiapositiva.Menu.QuitarDeTodas" xml:space="preserve">
+    <value>Remove the own background of all «{0}»</value>
+  </data>
+  <data name="FondoDiapositiva.Menu.PonerEnTodas" xml:space="preserve">
+    <value>Put this background on all «{0}»</value>
+  </data>
+  <data name="FondoDiapositiva.Menu.Quitar" xml:space="preserve">
+    <value>Remove this slide's background</value>
+  </data>
+  <data name="Area.LaSalidaDeLaLista" xml:space="preserve">
+    <value>The output (projector or LED screen)</value>
+  </data>
+  <data name="Area.LaSalida" xml:space="preserve">
+    <value>The output</value>
+  </data>
+  <data name="Area.ElEscenario" xml:space="preserve">
+    <value>The stage screen</value>
+  </data>
+  <data name="Area.Lugar.ArribaIzquierda" xml:space="preserve">
+    <value>Top left</value>
+  </data>
+  <data name="Area.Lugar.ArribaCentro" xml:space="preserve">
+    <value>Top center</value>
+  </data>
+  <data name="Area.Lugar.ArribaDerecha" xml:space="preserve">
+    <value>Top right</value>
+  </data>
+  <data name="Area.Lugar.MedioIzquierda" xml:space="preserve">
+    <value>Middle left</value>
+  </data>
+  <data name="Area.Lugar.Medio" xml:space="preserve">
+    <value>Middle</value>
+  </data>
+  <data name="Area.Lugar.MedioDerecha" xml:space="preserve">
+    <value>Middle right</value>
+  </data>
+  <data name="Area.Lugar.AbajoIzquierda" xml:space="preserve">
+    <value>Bottom left</value>
+  </data>
+  <data name="Area.Lugar.AbajoCentro" xml:space="preserve">
+    <value>Bottom center</value>
+  </data>
+  <data name="Area.Lugar.AbajoDerecha" xml:space="preserve">
+    <value>Bottom right</value>
+  </data>
+  <data name="Area.Lugar.Otro" xml:space="preserve">
+    <value>Another place (the numbers below)</value>
+  </data>
+  <data name="Area.ElegiUnaPantalla" xml:space="preserve">
+    <value>Choose a screen (not «En una ventana» or «Sólo la transmisión») to use this.</value>
+  </data>
+  <data name="Area.EmpezandoEn" xml:space="preserve">
+    <value>starting at X {0}, Y {1}</value>
+  </data>
+  <data name="Area.Entera" xml:space="preserve">
+    <value>{0} measures {1}×{2} and the picture takes all of it. Type the size of the LED screen.</value>
+  </data>
+  <data name="Area.Parte" xml:space="preserve">
+    <value>{0} measures {1}×{2}. The picture goes in {3}×{4} ({5}), {6}; the rest stays black.</value>
+  </data>
+  <data name="Area.PrendeElEscenario" xml:space="preserve">
+    <value>First turn on the stage screen (▾ Escenario) to see the pattern there.</value>
+  </data>
+  <data name="Area.PatronEnElEscenario" xml:space="preserve">
+    <value>Test pattern on the stage screen.</value>
+  </data>
+  <data name="Area.PatronEnLaPantalla" xml:space="preserve">
+    <value>Test pattern on the screen.</value>
+  </data>
+  <data name="Area.SacarPatron" xml:space="preserve">
+    <value>Remove the test pattern</value>
+  </data>
+  <data name="Area.MostrarPatron" xml:space="preserve">
+    <value>Show the test pattern on the screen</value>
+  </data>
+  <data name="YouTube.Activar1080" xml:space="preserve">
+    <value>Turn on 1080p</value>
+  </data>
+  <data name="YouTube.Activando1080" xml:space="preserve">
+    <value>Turning on 1080p…</value>
+  </data>
+  <data name="YouTube.Cancelando" xml:space="preserve">
+    <value>Cancelling…</value>
+  </data>
+  <data name="YouTube.Calidad.Mejor" xml:space="preserve">
+    <value>Downloads the best quality up to 1080p.</value>
+  </data>
+  <data name="YouTube.Calidad.SinFfmpeg" xml:space="preserve">
+    <value>Without ffmpeg installed, the best quality in a single file is downloaded (usually 360p). Installing ffmpeg reaches 1080p.</value>
+  </data>
+  <data name="YouTube.Calidad.Baja" xml:space="preserve">
+    <value>This video will be in low quality (usually 360p). With «Turn on 1080p» the program downloads what is missing by itself (about 110 MB, only once) and the video starts again in the best quality.</value>
+  </data>
+  <data name="YouTube.Calidad.UnaVez" xml:space="preserve">
+    <value>Downloaded only once; then the video goes on by itself, up to 1080p.</value>
+  </data>
+  <data name="YouTube.Calidad.Mientras" xml:space="preserve">
+    <value>Meanwhile, this video will be in low quality (usually 360p).</value>
+  </data>
+  <data name="YouTube.Ffmpeg.Bajando" xml:space="preserve">
+    <value>Downloading the 1080p component</value>
+  </data>
+  <data name="YouTube.Ffmpeg.Preparando" xml:space="preserve">
+    <value>Preparing the 1080p component…</value>
+  </data>
+  <data name="YouTube.Ffmpeg.NoSePudo" xml:space="preserve">
+    <value>The 1080p component could not be downloaded.</value>
+  </data>
+  <data name="YouTube.Ffmpeg.NoEsElEsperado" xml:space="preserve">
+    <value>The 1080p component that was downloaded is not the expected one.</value>
+  </data>
   <data name="Ajustes.Led.Titulo" xml:space="preserve">
     <value>LED screen</value>
   </data>
@@ -235,71 +4043,6 @@
   <data name="Placas.TamanoAyuda" xml:space="preserve">
     <value>The size of this plate only, without changing its style. It is saved with it</value>
   </data>
-  <data name="DisenoCancion.CodigoQr" xml:space="preserve">
-    <value>QR code</value>
-  </data>
-  <data name="Transmision.Salida.Capas" xml:space="preserve">
-    <value>There is an address for each one: the Bible, the songs, the sermons, the announcements (quick text, images, videos, the ticker and the countdown) and the name plates. That way you can show or hide each one separately in OBS. Put the plates layer above the others.</value>
-  </data>
-  <data name="Transmision.Salida.NovedadGeneral" xml:space="preserve">
-    <value>Now you can choose what goes out at the general address (/salida): the Bible, the songs, the sermons, the announcements and the name plates. You tick it right here, under «What goes out at this address», and there is no need to paste an address for each thing. By default everything goes out, as before.
-
-The separate addresses keep working the same. Sermons have their own (/salida/sermones) and their own style in «Edit the styles…».</value>
-  </data>
-  <data name="Transmision.Salida.NovedadGeneralTitulo" xml:space="preserve">
-    <value>News in the output for OBS or vMix</value>
-  </data>
-  <data name="Transmision.Salida.QueSale" xml:space="preserve">
-    <value>What goes out at this address</value>
-  </data>
-  <data name="Transmision.Salida.QueSaleDetalle" xml:space="preserve">
-    <value>Untick what you do not want in the stream. The change shows in OBS within a second, without touching anything there.</value>
-  </data>
-  <data name="Transmision.Salida.Biblia" xml:space="preserve">
-    <value>Bible</value>
-  </data>
-  <data name="Transmision.Salida.Canciones" xml:space="preserve">
-    <value>Songs</value>
-  </data>
-  <data name="Transmision.Salida.Sermones" xml:space="preserve">
-    <value>Sermons</value>
-  </data>
-  <data name="Transmision.Salida.Anuncios" xml:space="preserve">
-    <value>Announcements</value>
-  </data>
-  <data name="Transmision.Salida.Placas" xml:space="preserve">
-    <value>Plates</value>
-  </data>
-  <data name="Transmision.Salida.AnunciosAyuda" xml:space="preserve">
-    <value>Quick text, images, videos, the ticker and the countdown</value>
-  </data>
-  <data name="Transmision.Salida.PlacasAyuda" xml:space="preserve">
-    <value>The name plates</value>
-  </data>
-  <data name="Transmision.Salida.CopiarBiblia" xml:space="preserve">
-    <value>Copy: Bible</value>
-  </data>
-  <data name="Transmision.Salida.CopiarCanciones" xml:space="preserve">
-    <value>Copy: Songs</value>
-  </data>
-  <data name="Transmision.Salida.CopiarSermones" xml:space="preserve">
-    <value>Copy: Sermons</value>
-  </data>
-  <data name="Transmision.Salida.CopiarAnuncios" xml:space="preserve">
-    <value>Copy: Announcements</value>
-  </data>
-  <data name="Transmision.Salida.CopiarPlacas" xml:space="preserve">
-    <value>Copy: Plates</value>
-  </data>
-  <data name="Transmision.Salida.SonidoAyuda" xml:space="preserve">
-    <value>With video, its sound is heard in the stream only if you add «&amp;sonido=1» at the end: by default it goes without sound, so as not to repeat what comes out of the projector.</value>
-  </data>
-  <data name="Transmision.Salida.NotaAnuncios" xml:space="preserve">
-    <value>Announcements go out only if their «📡» box is ticked: in the Quick text and Ticker tabs, under «Where it goes» of the countdown window and in each media tab.</value>
-  </data>
-  <data name="Transmision.Salida.UsaSuEstilo" xml:space="preserve">
-    <value>The Bible, the songs, the sermons and the announcements each come out with their style from Streaming → Stream styles…, at the general address and at their own.</value>
-  </data>
   <data name="Transmision.Salida.Titulo" xml:space="preserve">
     <value>Streaming output</value>
   </data>
@@ -461,9 +4204,6 @@ The separate addresses keep working the same. Sermons have their own (/salida/se
   </data>
   <data name="Medios.Propiedades.Color" xml:space="preserve">
     <value>Color</value>
-  </data>
-  <data name="Medios.Brillo.Titulo" xml:space="preserve">
-    <value>Brightness</value>
   </data>
   <data name="Medios.Propiedades.BrilloAyuda" xml:space="preserve">
     <value>Below 0 darkens (helps read the lyrics on top), above 0 lightens. It adds to the brightness of the tab.</value>
