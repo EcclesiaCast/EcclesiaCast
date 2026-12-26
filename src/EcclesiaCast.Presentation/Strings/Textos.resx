@@ -7374,4 +7374,100 @@ Se descarga gratis desde el sitio de Microsoft; en Windows 11 suele venir instal
     <value>{0} video(s) de YouTube agregado(s) por link, para reproducir por internet. En un momento toman el título del video.</value>
     <comment>Videos de YouTube.</comment>
   </data>
+  <data name="Musica.Repetir.AyudaLista" xml:space="preserve">
+    <value>Repite la lista: después del último vuelve al primero. Clic: repetir sólo esta</value>
+    <comment>Pestaña Música: YouTube y repetición.</comment>
+  </data>
+  <data name="Musica.Repetir.AyudaUna" xml:space="preserve">
+    <value>Repite esta canción una y otra vez (ideal para un pad). Clic: sin repetir</value>
+    <comment>Pestaña Música: YouTube y repetición.</comment>
+  </data>
+  <data name="Musica.Repetir.AyudaNo" xml:space="preserve">
+    <value>Sin repetir: la música para después del último. Clic: repetir la lista</value>
+    <comment>Pestaña Música: YouTube y repetición.</comment>
+  </data>
+  <data name="Musica.Repetir.Lista" xml:space="preserve">
+    <value>Repetir la lista: después del último audio vuelve al primero.</value>
+    <comment>Pestaña Música: YouTube y repetición.</comment>
+  </data>
+  <data name="Musica.Repetir.Una" xml:space="preserve">
+    <value>Repetir esta: el audio que suena vuelve a empezar al terminar.</value>
+    <comment>Pestaña Música: YouTube y repetición.</comment>
+  </data>
+  <data name="Musica.Repetir.No" xml:space="preserve">
+    <value>Sin repetir: la música para después del último audio de la lista.</value>
+    <comment>Pestaña Música: YouTube y repetición.</comment>
+  </data>
+  <data name="Musica.YouTube.SinTexto" xml:space="preserve">
+    <value>Escribí un artista, una canción o, por ejemplo, «pad en Re».</value>
+    <comment>Pestaña Música: YouTube y repetición.</comment>
+  </data>
+  <data name="Musica.YouTube.EsLink" xml:space="preserve">
+    <value>Link de YouTube: tocá ▶ para escucharlo, ➕ para sumarlo a la lista o 💾 para guardarlo.</value>
+    <comment>Pestaña Música: YouTube y repetición.</comment>
+  </data>
+  <data name="Musica.YouTube.ResultadosDe" xml:space="preserve">
+    <value>{0} resultado(s) de YouTube para «{1}». ▶ escucha, ➕ suma a la lista, 💾 guarda para usar sin internet.</value>
+    <comment>Pestaña Música: YouTube y repetición. {0}: results.Count. {1}: query.</comment>
+  </data>
+  <data name="Musica.YouTube.Nada" xml:space="preserve">
+    <value>YouTube no encontró nada para «{0}».</value>
+    <comment>Pestaña Música: YouTube y repetición. {0}: query.</comment>
+  </data>
+  <data name="Musica.YouTube.NoSeBusco" xml:space="preserve">
+    <value>No se pudo buscar en YouTube. {0}</value>
+    <comment>Pestaña Música: YouTube y repetición. {0}: YtDlp.ExplainMusic(ex).</comment>
+  </data>
+  <data name="Musica.YouTube.Sumado" xml:space="preserve">
+    <value>«{0}» se sumó a la lista (suena por internet; con 💾 queda guardado para usar sin internet).</value>
+    <comment>Pestaña Música: YouTube y repetición. {0}: result.Title.</comment>
+  </data>
+  <data name="Musica.YouTube.YaEstaba" xml:space="preserve">
+    <value>«{0}» ya estaba en la lista.</value>
+    <comment>Pestaña Música: YouTube y repetición. {0}: result.Title.</comment>
+  </data>
+  <data name="Musica.YouTube.Sumados" xml:space="preserve">
+    <value>{0} audio(s) de YouTube sumado(s) a la lista.</value>
+    <comment>Pestaña Música: YouTube y repetición. {0}: added.</comment>
+  </data>
+  <data name="Musica.YouTube.Repetidos" xml:space="preserve">
+    <value> {0} ya estaba(n).</value>
+    <comment>Pestaña Música: YouTube y repetición. Se suma a Musica.YouTube.Sumados. {0}: repeated.</comment>
+  </data>
+  <data name="Musica.YouTube.ElegiParaGuardar" xml:space="preserve">
+    <value>Elegí en la lista un audio de YouTube (los que tienen 🌐) para guardarlo en la computadora.</value>
+    <comment>Pestaña Música: YouTube y repetición.</comment>
+  </data>
+  <data name="Musica.YouTube.YaSeGuarda" xml:space="preserve">
+    <value>«{0}» ya se está guardando…</value>
+    <comment>Pestaña Música: YouTube y repetición. {0}: title.</comment>
+  </data>
+  <data name="Musica.YouTube.Guardando" xml:space="preserve">
+    <value>Guardando «{0}»… {1:0}%</value>
+    <comment>Pestaña Música: YouTube y repetición. {0}: title. {1}: p.Percent.</comment>
+  </data>
+  <data name="Musica.YouTube.NoSeGuardo" xml:space="preserve">
+    <value>No se pudo guardar «{0}».</value>
+    <comment>Pestaña Música: YouTube y repetición. {0}: title.</comment>
+  </data>
+  <data name="Musica.YouTube.Guardado" xml:space="preserve">
+    <value>«{0}» quedó guardado: ahora funciona sin internet (está en Música › EcclesiaCast).</value>
+    <comment>Pestaña Música: YouTube y repetición. {0}: title.</comment>
+  </data>
+  <data name="Musica.YouTube.NoSeGuardoMotivo" xml:space="preserve">
+    <value>No se pudo guardar «{0}». {1}</value>
+    <comment>Pestaña Música: YouTube y repetición. {0}: title. {1}: YtDlp.ExplainMusic(ex).</comment>
+  </data>
+  <data name="Musica.YouTube.BuscandoAudio" xml:space="preserve">
+    <value>Buscando el audio de «{0}» en YouTube…</value>
+    <comment>Pestaña Música: YouTube y repetición. {0}: item.Name.</comment>
+  </data>
+  <data name="Musica.YouTube.TrayendoAudio" xml:space="preserve">
+    <value>Trayendo «{0}» de YouTube… {1:0}%</value>
+    <comment>Pestaña Música: YouTube y repetición. {0}: item.Name. {1}: p.Percent.</comment>
+  </data>
+  <data name="Musica.YouTube.NoSeReprodujo" xml:space="preserve">
+    <value>No se pudo reproducir «{0}». {1}</value>
+    <comment>Pestaña Música: YouTube y repetición. {0}: name. {1}: YtDlp.ExplainMusic(ex).</comment>
+  </data>
 </root>

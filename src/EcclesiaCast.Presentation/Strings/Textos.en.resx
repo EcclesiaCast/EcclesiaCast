@@ -6058,4 +6058,76 @@ You can download it for free from Microsoft's site; Windows 11 usually has it in
   <data name="YouTube.Agregados.Link" xml:space="preserve">
     <value>{0} YouTube video(s) added by link, to play over the internet. In a moment they'll take the video's title.</value>
   </data>
+  <data name="Musica.Repetir.AyudaLista" xml:space="preserve">
+    <value>Repeats the list: after the last one it goes back to the first. Click: repeat only this one</value>
+  </data>
+  <data name="Musica.Repetir.AyudaUna" xml:space="preserve">
+    <value>Repeats this song over and over (ideal for a pad). Click: no repeat</value>
+  </data>
+  <data name="Musica.Repetir.AyudaNo" xml:space="preserve">
+    <value>No repeat: the music stops after the last one. Click: repeat the list</value>
+  </data>
+  <data name="Musica.Repetir.Lista" xml:space="preserve">
+    <value>Repeat the list: after the last audio file it goes back to the first.</value>
+  </data>
+  <data name="Musica.Repetir.Una" xml:space="preserve">
+    <value>Repeat this one: the audio playing starts again when it ends.</value>
+  </data>
+  <data name="Musica.Repetir.No" xml:space="preserve">
+    <value>No repeat: the music stops after the last audio file on the list.</value>
+  </data>
+  <data name="Musica.YouTube.SinTexto" xml:space="preserve">
+    <value>Type an artist, a song or, for example, “pad in D”.</value>
+  </data>
+  <data name="Musica.YouTube.EsLink" xml:space="preserve">
+    <value>YouTube link: click ▶ to listen, ➕ to add it to the list or 💾 to save it.</value>
+  </data>
+  <data name="Musica.YouTube.ResultadosDe" xml:space="preserve">
+    <value>{0} YouTube result(s) for “{1}”. ▶ listens, ➕ adds to the list, 💾 saves to use offline.</value>
+  </data>
+  <data name="Musica.YouTube.Nada" xml:space="preserve">
+    <value>YouTube found nothing for “{0}”.</value>
+  </data>
+  <data name="Musica.YouTube.NoSeBusco" xml:space="preserve">
+    <value>Couldn't search YouTube. {0}</value>
+  </data>
+  <data name="Musica.YouTube.Sumado" xml:space="preserve">
+    <value>“{0}” was added to the list (plays over the internet; with 💾 it's saved to use offline).</value>
+  </data>
+  <data name="Musica.YouTube.YaEstaba" xml:space="preserve">
+    <value>“{0}” was already on the list.</value>
+  </data>
+  <data name="Musica.YouTube.Sumados" xml:space="preserve">
+    <value>{0} YouTube audio file(s) added to the list.</value>
+  </data>
+  <data name="Musica.YouTube.Repetidos" xml:space="preserve">
+    <value> {0} already there.</value>
+  </data>
+  <data name="Musica.YouTube.ElegiParaGuardar" xml:space="preserve">
+    <value>Choose a YouTube audio on the list (the ones with 🌐) to save it on your computer.</value>
+  </data>
+  <data name="Musica.YouTube.YaSeGuarda" xml:space="preserve">
+    <value>“{0}” is already being saved…</value>
+  </data>
+  <data name="Musica.YouTube.Guardando" xml:space="preserve">
+    <value>Saving “{0}”… {1:0}%</value>
+  </data>
+  <data name="Musica.YouTube.NoSeGuardo" xml:space="preserve">
+    <value>Couldn't save “{0}”.</value>
+  </data>
+  <data name="Musica.YouTube.Guardado" xml:space="preserve">
+    <value>“{0}” saved: it now works offline (it's in Music › EcclesiaCast).</value>
+  </data>
+  <data name="Musica.YouTube.NoSeGuardoMotivo" xml:space="preserve">
+    <value>Couldn't save “{0}”. {1}</value>
+  </data>
+  <data name="Musica.YouTube.BuscandoAudio" xml:space="preserve">
+    <value>Looking for the audio of “{0}” on YouTube…</value>
+  </data>
+  <data name="Musica.YouTube.TrayendoAudio" xml:space="preserve">
+    <value>Fetching “{0}” from YouTube… {1:0}%</value>
+  </data>
+  <data name="Musica.YouTube.NoSeReprodujo" xml:space="preserve">
+    <value>Couldn't play “{0}”. {1}</value>
+  </data>
 </root>

@@ -6058,4 +6058,76 @@ Baixa-se de graça no site da Microsoft; no Windows 11 costuma vir instalado.</v
   <data name="YouTube.Agregados.Link" xml:space="preserve">
     <value>{0} vídeo(s) do YouTube adicionados por link, para reproduzir pela internet. Daqui a pouco eles pegam o título do vídeo.</value>
   </data>
+  <data name="Musica.Repetir.AyudaLista" xml:space="preserve">
+    <value>Repete a lista: depois do último volta ao primeiro. Clique: repetir só esta</value>
+  </data>
+  <data name="Musica.Repetir.AyudaUna" xml:space="preserve">
+    <value>Repete esta música várias vezes (ideal para um pad). Clique: sem repetir</value>
+  </data>
+  <data name="Musica.Repetir.AyudaNo" xml:space="preserve">
+    <value>Sem repetir: a música para depois do último. Clique: repetir a lista</value>
+  </data>
+  <data name="Musica.Repetir.Lista" xml:space="preserve">
+    <value>Repetir a lista: depois do último áudio volta ao primeiro.</value>
+  </data>
+  <data name="Musica.Repetir.Una" xml:space="preserve">
+    <value>Repetir esta: o áudio que toca recomeça quando termina.</value>
+  </data>
+  <data name="Musica.Repetir.No" xml:space="preserve">
+    <value>Sem repetir: a música para depois do último áudio da lista.</value>
+  </data>
+  <data name="Musica.YouTube.SinTexto" xml:space="preserve">
+    <value>Digite um artista, uma música ou, por exemplo, «pad em Ré».</value>
+  </data>
+  <data name="Musica.YouTube.EsLink" xml:space="preserve">
+    <value>Link do YouTube: clique em ▶ para ouvir, ➕ para adicionar à lista ou 💾 para salvar.</value>
+  </data>
+  <data name="Musica.YouTube.ResultadosDe" xml:space="preserve">
+    <value>{0} resultado(s) do YouTube para «{1}». ▶ ouve, ➕ adiciona à lista, 💾 salva para usar sem internet.</value>
+  </data>
+  <data name="Musica.YouTube.Nada" xml:space="preserve">
+    <value>O YouTube não encontrou nada para «{0}».</value>
+  </data>
+  <data name="Musica.YouTube.NoSeBusco" xml:space="preserve">
+    <value>Não foi possível pesquisar no YouTube. {0}</value>
+  </data>
+  <data name="Musica.YouTube.Sumado" xml:space="preserve">
+    <value>«{0}» foi adicionado à lista (toca pela internet; com 💾 fica salvo para usar sem internet).</value>
+  </data>
+  <data name="Musica.YouTube.YaEstaba" xml:space="preserve">
+    <value>«{0}» já estava na lista.</value>
+  </data>
+  <data name="Musica.YouTube.Sumados" xml:space="preserve">
+    <value>{0} áudio(s) do YouTube adicionado(s) à lista.</value>
+  </data>
+  <data name="Musica.YouTube.Repetidos" xml:space="preserve">
+    <value> {0} já estava(m).</value>
+  </data>
+  <data name="Musica.YouTube.ElegiParaGuardar" xml:space="preserve">
+    <value>Escolha na lista um áudio do YouTube (os que têm 🌐) para salvá-lo no computador.</value>
+  </data>
+  <data name="Musica.YouTube.YaSeGuarda" xml:space="preserve">
+    <value>«{0}» já está sendo salvo…</value>
+  </data>
+  <data name="Musica.YouTube.Guardando" xml:space="preserve">
+    <value>Salvando «{0}»… {1:0}%</value>
+  </data>
+  <data name="Musica.YouTube.NoSeGuardo" xml:space="preserve">
+    <value>Não foi possível salvar «{0}».</value>
+  </data>
+  <data name="Musica.YouTube.Guardado" xml:space="preserve">
+    <value>«{0}» foi salvo: agora funciona sem internet (está em Música › EcclesiaCast).</value>
+  </data>
+  <data name="Musica.YouTube.NoSeGuardoMotivo" xml:space="preserve">
+    <value>Não foi possível salvar «{0}». {1}</value>
+  </data>
+  <data name="Musica.YouTube.BuscandoAudio" xml:space="preserve">
+    <value>Procurando o áudio de «{0}» no YouTube…</value>
+  </data>
+  <data name="Musica.YouTube.TrayendoAudio" xml:space="preserve">
+    <value>Buscando «{0}» do YouTube… {1:0}%</value>
+  </data>
+  <data name="Musica.YouTube.NoSeReprodujo" xml:space="preserve">
+    <value>Não foi possível reproduzir «{0}». {1}</value>
+  </data>
 </root>
