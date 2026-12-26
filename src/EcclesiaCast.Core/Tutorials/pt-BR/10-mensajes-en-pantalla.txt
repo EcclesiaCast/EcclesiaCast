@@ -1,0 +1,67 @@
+# Translated from ../10-mensajes-en-pantalla.txt. What is lit and opened («señalar», «abrir», «resaltar»,
+# «dibujo») must stay the same as there.
+titulo: Mensagens na tela
+resumen: Um anúncio em tela cheia, ou uma faixa embaixo sem tirar o que se vê.
+icono: 💬
+orden: 10
+
+[paso]
+señalar: ToolsTabs
+titulo: Duas formas de avisar
+texto: «Texto rápido» e «Aviso no rodapé», duas abas embaixo à direita, funcionam parecido: você escreve e manda. O que muda é como fica na tela principal. Vemos primeiro um e depois o outro.
+
+[paso]
+señalar: QuickTextBox
+abrir: herramienta:TabQuick
+titulo: Texto rápido: escreva
+texto: Escreva o anúncio aqui. Enter faz uma nova linha. Enquanto você escreve, ele se monta no PREVIEW, e o público ainda não vê.
+
+[paso]
+señalar: QuickTextFontBox
+abrir: herramienta:TabQuick
+titulo: A fonte
+texto: Sai com o tema das músicas. Se quiser outra fonte só para o texto rápido, escolha aqui. Se deixar vazio, fica a do tema.
+
+[paso]
+señalar: QuickTextButton
+abrir: herramienta:TabQuick
+titulo: Projete
+texto: Com «Projetar ▶» (ou Ctrl+Enter) vai para a tela no lugar da letra ou do versículo. Sobre uma imagem ou vídeo em primeiro plano, o fundo fica preto. Clear (F2) tira e volta o que havia.
+texto-mac: Com «Projetar ▶» (ou ⌘+Enter) vai para a tela no lugar da letra ou do versículo. Sobre uma imagem ou vídeo em primeiro plano, o fundo fica preto. Clear (⌘2) tira e volta o que havia.
+
+[paso]
+señalar: OverlayTextBox
+abrir: herramienta:TabOverlay
+titulo: Aviso no rodapé: escreva
+texto: Funciona parecido: você escreve aqui e manda. Mas sai como uma faixa embaixo e não substitui o que se vê. Serve para «o carro ABC 123 está com os faróis acesos».
+
+[paso]
+señalar: OverlayStyleRow
+abrir: herramienta:TabOverlay
+titulo: A fonte e o tamanho
+texto: Escolha a fonte e o tamanho do aviso, de 20 a 160 (o de sempre é 54). O que você escolher fica salvo para a próxima.
+
+[paso]
+señalar: OverlayButtons
+abrir: herramienta:TabOverlay
+titulo: Mostrar e Remover
+texto: «Mostrar» (ou Ctrl+Enter) coloca a faixa, que fica até você clicar em «Remover». Se depois mudar o texto, clique em «Mostrar» de novo.
+texto-mac: «Mostrar» (ou ⌘+Enter) coloca a faixa, que fica até você clicar em «Remover». Se depois mudar o texto, clique em «Mostrar» de novo.
+
+[paso]
+señalar: LiveView
+abrir: herramienta:TabOverlay
+titulo: No que diferem
+texto: O texto rápido ocupa a tela, com o tema das músicas, e sai com Clear. O aviso fica por cima de tudo, até com Black, com fonte e tamanho próprios; Clear não o tira: clique em «Remover».
+
+[paso]
+señalar: LiveView
+abrir: herramienta:TabOverlay
+titulo: Veja como ficou
+texto: O quadro LIVE mostra o que está saindo. O aviso no rodapé também chega à tela do palco, nos designs «Cantantes» e «Predicador».
+
+[paso]
+señalar: OverlayStreamBox
+abrir: herramienta:TabOverlay
+titulo: E na transmissão?
+texto: Se você transmite com OBS ou vMix, marque «📡 Sai na transmissão» para aparecer lá. O texto rápido tem a mesma caixa na aba dele. As duas vêm desmarcadas.

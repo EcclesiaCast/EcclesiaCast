@@ -222,9 +222,14 @@ public sealed partial class MainWindowTests
     }
 
     /// <summary>The thin bar leaves every button in sight and the right size to touch, the new version's too.</summary>
-    [AvaloniaFact]
-    public void Nothing_of_the_thin_top_bar_is_cut()
+    [AvaloniaTheory]
+    [InlineData("es")]
+    [InlineData("en")]
+    [InlineData("it")]
+    [InlineData("pt-BR")]
+    public void Nothing_of_the_thin_top_bar_is_cut(string language)
     {
+        using var _ = new LanguageSettingsTests.InLanguage(language);
         using var open = new OpenWindow(saved: s => s.WriteFlag(MainWindowSettings.TopBarCompactKey, true));
         open.Vm.HasUpdate = true;
         // The narrowest the window gets.

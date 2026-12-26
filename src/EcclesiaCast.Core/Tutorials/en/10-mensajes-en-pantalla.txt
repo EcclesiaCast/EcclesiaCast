@@ -1,0 +1,67 @@
+# Translated from ../10-mensajes-en-pantalla.txt. What is lit and opened («señalar», «abrir», «resaltar»,
+# «dibujo») must stay the same as there.
+titulo: Messages on screen
+resumen: A full-screen announcement, or a strip at the bottom without removing what is shown.
+icono: 💬
+orden: 10
+
+[paso]
+señalar: ToolsTabs
+titulo: Two ways to announce
+texto: «Quick text» and «Ticker», two tabs at the bottom right, work alike: you type and send. What changes is how it looks on the main screen. First one, then the other.
+
+[paso]
+señalar: QuickTextBox
+abrir: herramienta:TabQuick
+titulo: Quick text: type it
+texto: Write the announcement here. Enter makes a new line. As you type it builds in PREVIEW, and people don't see it yet.
+
+[paso]
+señalar: QuickTextFontBox
+abrir: herramienta:TabQuick
+titulo: The font
+texto: It uses the songs' theme. If you want another font just for quick text, choose it here. Leave it empty to keep the theme's.
+
+[paso]
+señalar: QuickTextButton
+abrir: herramienta:TabQuick
+titulo: Project it
+texto: With «Project ▶» (or Ctrl+Enter) it goes to the screen instead of the lyrics or verse. Over a foreground image or video, the background turns black. Clear (F2) removes it and what was there returns.
+texto-mac: With «Project ▶» (or ⌘+Enter) it goes to the screen instead of the lyrics or verse. Over a foreground image or video, the background turns black. Clear (⌘2) removes it and what was there returns.
+
+[paso]
+señalar: OverlayTextBox
+abrir: herramienta:TabOverlay
+titulo: Ticker: type it
+texto: It works alike: you type here and send it. But it shows as a strip at the bottom and doesn't replace what is shown. Good for «the car ABC 123 has its lights on».
+
+[paso]
+señalar: OverlayStyleRow
+abrir: herramienta:TabOverlay
+titulo: Its font and size
+texto: Choose the ticker's font and size, from 20 to 160 (the usual one is 54). What you choose is saved for next time.
+
+[paso]
+señalar: OverlayButtons
+abrir: herramienta:TabOverlay
+titulo: Show and Remove
+texto: «Show» (or Ctrl+Enter) puts up the strip, which stays until you click «Remove». If you change the text later, click «Show» again.
+texto-mac: «Show» (or ⌘+Enter) puts up the strip, which stays until you click «Remove». If you change the text later, click «Show» again.
+
+[paso]
+señalar: LiveView
+abrir: herramienta:TabOverlay
+titulo: How they differ
+texto: Quick text takes over the screen, with the songs' theme, and leaves with Clear. The ticker goes over everything, even with Black, with its own font and size; Clear doesn't remove it: click «Remove».
+
+[paso]
+señalar: LiveView
+abrir: herramienta:TabOverlay
+titulo: See how it looks
+texto: The LIVE box shows what is going out. The ticker also reaches the stage screen, in the «Cantantes» and «Predicador» layouts.
+
+[paso]
+señalar: OverlayStreamBox
+abrir: herramienta:TabOverlay
+titulo: And on the stream?
+texto: If you stream with OBS or vMix, tick «📡 Goes on the stream» so it shows there. Quick text has the same box on its tab. Both are unticked by default.

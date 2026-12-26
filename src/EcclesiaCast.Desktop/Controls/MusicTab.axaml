@@ -81,38 +81,38 @@
                 <StackPanel Name="AudioButtons" DockPanel.Dock="Right" Orientation="Horizontal">
                     <Button Classes="sign" Content="➕" FontSize="11" Padding="7,3" Theme="{StaticResource DarkButton}"
                             Command="{Binding ImportAudioCommand}"
-                            AutomationProperties.Name="Agregar audios"
-                            ToolTip.Tip="{controls:Keys 'Agregar audios (mp3, wav, m4a, ogg o flac). También se pueden arrastrar desde el Explorador.'}"/>
+                            AutomationProperties.Name="{t:T Audio.Agregar}"
+                            ToolTip.Tip="{t:T Musica.Pestana.AgregarAyuda}"/>
                     <Button Classes="sign" Content="↑" FontSize="11" Padding="8,3" Margin="4,0,0,0" Theme="{StaticResource DarkButton}"
                             Command="{Binding MoveAudioUpCommand}"
-                            AutomationProperties.Name="Subir el audio elegido"
-                            ToolTip.Tip="Subir el audio elegido en la lista"/>
+                            AutomationProperties.Name="{t:T Musica.Pestana.SubirNombre}"
+                            ToolTip.Tip="{t:T Musica.Pestana.SubirAyuda}"/>
                     <Button Classes="sign" Content="↓" FontSize="11" Padding="8,3" Margin="4,0,0,0" Theme="{StaticResource DarkButton}"
                             Command="{Binding MoveAudioDownCommand}"
-                            AutomationProperties.Name="Bajar el audio elegido"
-                            ToolTip.Tip="Bajar el audio elegido en la lista"/>
-                    <Button Content="A–Z" FontSize="11" Padding="7,3" Margin="4,0,0,0" Theme="{StaticResource DarkButton}"
+                            AutomationProperties.Name="{t:T Musica.Pestana.BajarNombre}"
+                            ToolTip.Tip="{t:T Musica.Pestana.BajarAyuda}"/>
+                    <Button Content="{t:T Musica.Pestana.AZ}" FontSize="11" Padding="7,3" Margin="4,0,0,0" Theme="{StaticResource DarkButton}"
                             Command="{Binding SortAudioByNameCommand}"
-                            ToolTip.Tip="Ordenar toda la lista por nombre"/>
+                            ToolTip.Tip="{t:T Musica.Pestana.OrdenarAyuda}"/>
                     <!-- Sin yt-dlp (la Mac, por ahora) no se puede guardar lo de YouTube -->
                     <Button Name="AudioSaveButton" FontSize="11" Padding="7,3" Margin="4,0,0,0" Theme="{StaticResource DarkButton}"
                             Command="{Binding SaveSelectedAudioCommand}"
                             IsVisible="{Binding HasYouTubeTools}"
-                            AutomationProperties.Name="Guardar el audio de YouTube elegido"
-                            ToolTip.Tip="Guardar en la computadora el audio de YouTube elegido (🌐), para que funcione sin internet">
+                            AutomationProperties.Name="{t:T Musica.Pestana.GuardarNombre}"
+                            ToolTip.Tip="{t:T Musica.Pestana.GuardarAyuda}">
                         <PathIcon Data="{StaticResource DiskSign}" Width="12" Height="12"/>
                     </Button>
                     <Button FontSize="11" Padding="7,3" Margin="4,0,0,0" Theme="{StaticResource DarkButton}"
                             Command="{Binding RemoveAudioCommand}"
-                            AutomationProperties.Name="Quitar el audio elegido"
-                            ToolTip.Tip="Quitar el audio elegido de la lista (el archivo no se borra)">
+                            AutomationProperties.Name="{t:T Musica.Pestana.QuitarNombre}"
+                            ToolTip.Tip="{t:T Musica.Pestana.QuitarAyuda}">
                         <PathIcon Data="{StaticResource TrashSign}" Width="12" Height="12"/>
                     </Button>
                 </StackPanel>
-                <TextBlock Name="AudioTitle" Text="▾  AUDIOS" Theme="{StaticResource PanelTitle}" Margin="0"
+                <TextBlock Name="AudioTitle" Text="{t:T Principal.Audios.Abierto}" Theme="{StaticResource PanelTitle}" Margin="0"
                            VerticalAlignment="Center" Cursor="Hand" Background="Transparent"
                            PointerReleased="AudioTitle_PointerReleased"
-                           ToolTip.Tip="Clic: achicar la lista de audios (o volver a agrandarla)"/>
+                           ToolTip.Tip="{t:T Musica.Pestana.AchicarAyuda}"/>
             </DockPanel>
 
             <!-- La lista: doble clic o Enter reproduce, Supr quita -->
@@ -124,8 +124,8 @@
                              Background="Transparent" BorderThickness="0" Padding="2"
                              MaxHeight="206"
                              ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-                             AutomationProperties.Name="Lista de audios"
-                             ToolTip.Tip="{controls:Keys 'Doble clic o Enter: reproducir · Supr: quitar de la lista'}">
+                             AutomationProperties.Name="{t:T Musica.Pestana.ListaNombre}"
+                             ToolTip.Tip="{t:T Musica.Pestana.ListaAyuda}">
                         <ListBox.ItemTemplate>
                             <DataTemplate x:DataType="vm:AudioTrackItem">
                                 <Border Classes="row">
@@ -139,7 +139,7 @@
                                         <PathIcon DockPanel.Dock="Right" Data="{StaticResource GlobeSign}" Width="10" Height="10"
                                                   Margin="6,0,0,0" VerticalAlignment="Center"
                                                   Foreground="{StaticResource MutedBrush}"
-                                                  ToolTip.Tip="De YouTube: suena por internet. Con 💾 queda guardado en la computadora."
+                                                  ToolTip.Tip="{t:T Musica.Pestana.YouTubeAyuda}"
                                                   IsVisible="{Binding IsYouTube}"/>
                                         <TextBlock Classes="trackname" Classes.current="{Binding IsCurrent}"
                                                    Text="{Binding Name}" FontSize="12"
@@ -153,7 +153,7 @@
                     <StackPanel Name="AudioEmptyText" Orientation="Horizontal" HorizontalAlignment="Center"
                                 VerticalAlignment="Center" IsHitTestVisible="False"
                                 IsVisible="{Binding !HasAudios}">
-                        <TextBlock Text="Arrastrá acá tus audios (mp3, wav, m4a, ogg, flac) o tocá " Theme="{StaticResource PlaceholderText}"/>
+                        <TextBlock Text="{t:T Musica.Pestana.Vacia}" Theme="{StaticResource PlaceholderText}"/>
                         <TextBlock Classes="sign" Text="➕" Theme="{StaticResource PlaceholderText}"/>
                     </StackPanel>
                 </Panel>
@@ -167,7 +167,7 @@
                             Theme="{StaticResource DarkButton}"
                             Classes.on="{Binding IsAudioRepeatOn}"
                             Command="{Binding CycleAudioRepeatCommand}"
-                            AutomationProperties.Name="Repetir"
+                            AutomationProperties.Name="{t:T Musica.Pestana.Repetir}"
                             ToolTip.Tip="{Binding AudioRepeatTip}">
                         <StackPanel Orientation="Horizontal">
                             <PathIcon Data="{StaticResource RepeatSign}" Width="12" Height="12"/>
@@ -186,42 +186,42 @@
                     <!-- Un clic lleva la manija al lugar (en WPF, IsMoveToPointEnabled; Avalonia lo hace solo) -->
                     <Slider Name="AudioPositionSlider" Minimum="0" Maximum="{Binding AudioDurationSeconds}"
                             Value="{Binding AudioPositionSeconds}" VerticalAlignment="Center"
-                            AutomationProperties.Name="Posición del audio"
-                            ToolTip.Tip="Arrastrá para moverte dentro del audio"/>
+                            AutomationProperties.Name="{t:T Musica.Pestana.PosicionNombre}"
+                            ToolTip.Tip="{t:T Musica.Pestana.PosicionAyuda}"/>
                 </DockPanel>
                 <DockPanel Margin="0,6,0,0">
                     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center"
-                                ToolTip.Tip="Volumen de los audios: no cambia el del video ni el de la computadora">
+                                ToolTip.Tip="{t:T Musica.Pestana.VolumenAyuda}">
                         <PathIcon Data="{StaticResource SpeakerSign}" Width="12" Height="12"
                                   Foreground="{StaticResource MutedBrush}"
                                   VerticalAlignment="Center" Margin="0,0,4,0"/>
                         <Slider Name="AudioVolumeSlider" Minimum="0" Maximum="100" Width="76" VerticalAlignment="Center"
                                 Value="{Binding AudioVolume}"
-                                AutomationProperties.Name="Volumen de los audios"/>
+                                AutomationProperties.Name="{t:T Musica.Pestana.VolumenNombre}"/>
                     </StackPanel>
                     <StackPanel Orientation="Horizontal">
                         <Button Classes="sign" Content="⏮" FontSize="12" Padding="8,4" Theme="{StaticResource DarkButton}"
                                 Command="{Binding PreviousAudioCommand}"
-                                AutomationProperties.Name="Audio anterior"
-                                ToolTip.Tip="Audio anterior (si ya pasaron unos segundos, vuelve al principio de éste)"/>
+                                AutomationProperties.Name="{t:T Musica.Pestana.AnteriorNombre}"
+                                ToolTip.Tip="{t:T Musica.Pestana.AnteriorAyuda}"/>
                         <Button Classes="sign" Content="⏪" FontSize="12" Padding="7,4" Margin="3,0,0,0" Theme="{StaticResource DarkButton}"
                                 Command="{Binding SkipAudioBackCommand}"
-                                AutomationProperties.Name="Atrasar 10 segundos"
-                                ToolTip.Tip="Atrasar 10 segundos"/>
+                                AutomationProperties.Name="{t:T Musica.Pestana.Atrasar}"
+                                ToolTip.Tip="{t:T Musica.Pestana.Atrasar}"/>
                         <Button Name="AudioPlayButton" Classes="sign playpause" Classes.playing="{Binding IsAudioPlaying}"
                                 FontSize="12" Padding="11,4" Margin="3,0,0,0"
                                 Theme="{StaticResource AccentButton}"
                                 Command="{Binding ToggleAudioPlayPauseCommand}"
-                                AutomationProperties.Name="Reproducir o pausar el audio"
-                                ToolTip.Tip="Reproducir o pausar"/>
+                                AutomationProperties.Name="{t:T Musica.Pestana.PausaNombre}"
+                                ToolTip.Tip="{t:T Musica.Sonando.Pausa}"/>
                         <Button Classes="sign" Content="⏩" FontSize="12" Padding="7,4" Margin="3,0,0,0" Theme="{StaticResource DarkButton}"
                                 Command="{Binding SkipAudioForwardCommand}"
-                                AutomationProperties.Name="Adelantar 10 segundos"
-                                ToolTip.Tip="Adelantar 10 segundos"/>
+                                AutomationProperties.Name="{t:T Video.Transporte.Adelante10}"
+                                ToolTip.Tip="{t:T Video.Transporte.Adelante10}"/>
                         <Button Classes="sign" Content="⏭" FontSize="12" Padding="8,4" Margin="3,0,0,0" Theme="{StaticResource DarkButton}"
                                 Command="{Binding NextAudioCommand}"
-                                AutomationProperties.Name="Audio siguiente"
-                                ToolTip.Tip="Audio siguiente"/>
+                                AutomationProperties.Name="{t:T Musica.Pestana.SiguienteNombre}"
+                                ToolTip.Tip="{t:T Musica.Pestana.SiguienteNombre}"/>
                     </StackPanel>
                 </DockPanel>
             </StackPanel>

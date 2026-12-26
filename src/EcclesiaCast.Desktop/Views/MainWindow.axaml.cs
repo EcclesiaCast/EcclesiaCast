@@ -13,6 +13,7 @@ using EcclesiaCast.Core.Ui;
 using EcclesiaCast.Desktop.Controls;
 using EcclesiaCast.Desktop.Services;
 using EcclesiaCast.Presentation.Services;
+using EcclesiaCast.Presentation.Strings;
 using EcclesiaCast.Presentation.ViewModels;
 
 namespace EcclesiaCast.Desktop.Views;
@@ -139,8 +140,7 @@ public sealed partial class MainWindow : Window
     public MacMenuBar? MacMenu { get; }
 
     /// <summary>The help of «Música» where the music of other programs can't be handled (the Mac).</summary>
-    internal const string MusicTabTipWithoutPlayer =
-        "Una lista de audios propia, con su reproductor, que suena en esta computadora";
+    internal static string MusicTabTipWithoutPlayer => Textos.Principal_Herramientas_AudiosAyuda;
 
     // ── Las teclas ───────────────────────────────────────────────
 

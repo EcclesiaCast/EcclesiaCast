@@ -7,6 +7,7 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Versión para Mac (en preparación)
 
+- En la interfaz nueva, el menú, la ventana principal con sus pestañas, el recorrido de bienvenida y los once tutoriales salen en portugués de Brasil, inglés e italiano. La cita de la Biblia se puede escribir también con coma («3,16»). Falta que lo revise una persona de cada idioma.
 - En la interfaz nueva, los temas, los diseñadores de canción, placa, escenario y transmisión, los logos, las
   propiedades de un medio, el control desde el celular y los carteles de la salida salen en portugués de Brasil,
   inglés e italiano. Falta que lo revise una persona de cada idioma.

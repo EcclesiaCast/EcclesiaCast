@@ -1,0 +1,47 @@
+# Translated from ../08-importar-canciones.txt. What is lit and opened («señalar», «abrir», «resaltar»,
+# «dibujo») must stay the same as there.
+titulo: Importar músicas de outro programa
+resumen: Traga suas músicas do ProPresenter, EasyWorship, Holyrics ou PowerPoint.
+icono: 📥
+orden: 8
+
+[paso]
+señalar: MenuSongs
+abrir: menu:MenuSongs
+titulo: Menu Músicas
+texto: Abra o menu Músicas e escolha «Trazer músicas de outro programa…». É o mesmo caminho do botão «➕ Adicionar» da aba Músicas.
+
+[paso]
+señalar: SongsAddButton
+abrir: agregar
+titulo: O botão ➕ Adicionar
+texto: Se preferir este botão, ele tem os mesmos caminhos: criar do zero, procurar na internet, «Trazer de outro programa…» ou importar um arquivo solto. Escolhemos «Trazer de outro programa…».
+
+[paso]
+abrir: ventana:importar
+resaltar: SourceChoices
+titulo: Escolha o programa
+texto: Esta é a janela. Em cima você escolhe ProPresenter, EasyWorship ou Holyrics. Cada opção diz quantas músicas achou, porque procura sozinha onde o programa está instalado. Depois importa todas.
+
+[paso]
+abrir: ventana:importar
+resaltar: BrowseButton
+titulo: Se estiverem em outro lugar
+texto: Com «Escolher pasta…» você indica onde estão: um disco externo ou uma cópia de outro computador. No EasyWorship é a pasta que tem Songs.db e SongWords.db.
+
+[paso]
+abrir: ventana:importar-holyrics
+resaltar: HolyricsFiles
+titulo: Holyrics: os arquivos
+texto: O Holyrics guarda as músicas cifradas. No Holyrics: Música → Exportar → Exportação em lote. Aqui, clique em «Abrir arquivos…» e escolha os .json (ou .txt) que você salvou.
+
+[paso]
+abrir: ventana:importar-powerpoint
+resaltar: PowerPointFiles
+titulo: Do PowerPoint
+texto: Com «Abrir arquivos…» você escolhe uma ou várias apresentações: cada uma é uma música e cada slide, um parágrafo. Na lista, o 👁 mostra como ficou cada uma e as caixas escolhem quais importar.
+
+[paso]
+señalar: SongsList
+titulo: Se a música já existe
+texto: Se uma música já está na sua biblioteca, o programa pergunta o que fazer, para não sobrescrever nem duplicar sem você decidir. As importadas aparecem nesta lista e funcionam sem internet.

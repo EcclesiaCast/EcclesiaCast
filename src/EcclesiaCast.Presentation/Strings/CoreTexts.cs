@@ -1,6 +1,7 @@
 using EcclesiaCast.Core.Media;
 using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Core.Stage;
+using EcclesiaCast.Core.Ui;
 
 namespace EcclesiaCast.Presentation.Strings;
 
@@ -10,6 +11,47 @@ namespace EcclesiaCast.Presentation.Strings;
 /// </summary>
 public static class CoreTexts
 {
+    /// <summary>
+    /// A step of the welcome tour in the language of the program. It is told
+    /// apart by the part it lights; the two that light nothing are the
+    /// greeting (the first) and the goodbye.
+    /// </summary>
+    public static TourStep WelcomeStep(TourStep step)
+    {
+        ArgumentNullException.ThrowIfNull(step);
+        return step.Target switch
+        {
+            WelcomeTour.Songs => step with { Title = Textos.Recorrido_Paso_CancionesTitulo, Text = Textos.Recorrido_Paso_CancionesTexto },
+            WelcomeTour.Bible => step with { Title = Textos.Recorrido_Paso_BibliaTitulo, Text = Textos.Recorrido_Paso_BibliaTexto, MacText = Textos.Recorrido_Paso_BibliaTextoMac },
+            WelcomeTour.Playlist => step with { Title = Textos.Recorrido_Paso_PlaylistTitulo, Text = Textos.Recorrido_Paso_PlaylistTexto },
+            WelcomeTour.Slides => step with { Title = Textos.Recorrido_Paso_DiapositivasTitulo, Text = Textos.Recorrido_Paso_DiapositivasTexto },
+            WelcomeTour.Media => step with { Title = Textos.Recorrido_Paso_MediosTitulo, Text = Textos.Recorrido_Paso_MediosTexto, MacText = Textos.Recorrido_Paso_MediosTextoMac },
+            WelcomeTour.Tools => step with { Title = Textos.Recorrido_Paso_HerramientasTitulo, Text = Textos.Recorrido_Paso_HerramientasTexto },
+            WelcomeTour.Output => step with { Title = Textos.Recorrido_Paso_SalidaTitulo, Text = Textos.Recorrido_Paso_SalidaTexto },
+            WelcomeTour.ScreenButtons => step with { Title = Textos.Recorrido_Paso_BotonesTitulo, Text = Textos.Recorrido_Paso_BotonesTexto },
+            WelcomeTour.GoLive => step with { Title = Textos.Recorrido_Paso_EnVivoTitulo, Text = Textos.Recorrido_Paso_EnVivoTexto },
+            null when step == WelcomeTour.Steps[0] => step with { Title = Textos.Recorrido_Paso_SaludoTitulo, Text = Textos.Recorrido_Paso_SaludoTexto },
+            null when step == WelcomeTour.Steps[^1] => step with { Title = Textos.Recorrido_Paso_FinTitulo, Text = Textos.Recorrido_Paso_FinTexto },
+            _ => step,
+        };
+    }
+
+    /// <summary><see cref="TourCard.Of"/> with its words in the language of the program.</summary>
+    public static TourCard TourCardOf(TourRun run, IReadOnlyList<TourStep> steps, int index, bool welcome)
+    {
+        var card = TourCard.Of(run, steps, index, welcome);
+        var first = run.IsFirst(index);
+        var last = run.IsLast(index);
+        return card with
+        {
+            Count = run.Count(steps, index) is { } count
+                ? string.Format(Textos.Recorrido_Tarjeta_Cuenta, count.Number, count.Total)
+                : null,
+            Next = welcome && first ? Textos.Recorrido_Tarjeta_Empezar : last ? Textos.Recorrido_Tarjeta_Terminar : Textos.Recorrido_Tarjeta_Siguiente,
+            Skip = welcome && first ? Textos.Recorrido_Tarjeta_AhoraNo : welcome ? Textos.Recorrido_Tarjeta_Saltar : Textos.Recorrido_Tarjeta_SalirTutorial,
+        };
+    }
+
     public static string CountdownEndName(CountdownEndAction action) => action switch
     {
         CountdownEndAction.Video => Textos.Cuenta_AlTerminar_Video,

@@ -1,0 +1,56 @@
+# Translated from ../09-proyectar-mas-cosas.txt. What is lit and opened («señalar», «abrir», «resaltar»,
+# «dibujo») must stay the same as there.
+titulo: Project YouTube, web, windows and more
+resumen: The buttons at the bottom right of the media bar.
+titulo-mac: YouTube, free backgrounds and a random one
+resumen-mac: The buttons at the bottom right of the media bar.
+icono: 🌐
+orden: 9
+
+[paso]
+señalar: MediaButtons
+titulo: More things to project
+texto: To the right of the media bar are buttons to project things that aren't your files: YouTube, a web page, images from the internet, another window on the computer. Let's see them one by one.
+texto-mac: To the right of the media bar are buttons to get more things: bring a YouTube video by its link, search free-to-use videos and photos, or put up a random background. Let's see them one by one.
+
+[paso]
+señalar: MediaYouTubeButton
+titulo: ▶ YouTube
+texto: Search videos (no account needed). Over the internet ads may show on screen, unless you have Premium: for the service choose «Download to use offline».
+
+[paso]
+señalar: MediaLinkButton
+titulo: 🔗 Paste a YouTube link
+texto: If you already have the link, click 🔗 and paste it: you also choose whether it plays over the internet or downloads. One left on the internet can be downloaded later with right-click → «Download for local use».
+texto-mac: If you have a YouTube video link, click 🔗 and paste it: the video downloads to the computer and works without internet.
+
+[paso]
+señalar: YouTubeMusicSearch
+abrir: herramienta:TabMusic
+titulo: 🎵 Just the YouTube music
+texto: In «Music» you can search YouTube and only the audio plays: the screen doesn't change. ▶ listens, ➕ adds to the list and 💾 saves it for offline use.
+
+[paso]
+señalar: MediaWebButton
+titulo: 🌐 A web page
+texto: It opens a web page in the middle box and you project it: as a photo of what is shown, or live so you can move around it.
+
+[paso]
+señalar: MediaImagesButton
+titulo: 🖼 Images from the internet
+texto: It searches images and GIFs on Google Images. With right-click → «Add to media», the image is saved in the current tab and works without internet.
+
+[paso]
+señalar: MediaPixabayButton
+titulo: 🎞 Free backgrounds
+texto: It searches Pixabay for free-to-use background videos and photos and downloads them into a tab. You also find them in the Backgrounds menu.
+
+[paso]
+señalar: MediaWindowButton
+titulo: 🖥 Another window
+texto: It projects another window on the computer (a PowerPoint, a player, a browser) live, as it looks. You choose the window from a list.
+
+[paso]
+señalar: MediaDiceButton
+titulo: 🎲 A random background
+texto: It puts up a random background from the current tab. None repeats until all have been used. Good for a change of mood without picking by hand.

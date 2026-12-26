@@ -1,0 +1,45 @@
+# Translated from ../06-celular.txt. What is lit and opened («señalar», «abrir», «resaltar»,
+# «dibujo») must stay the same as there.
+titulo: Control from your phone
+resumen: Move through the slides from your phone, no cables.
+icono: 📱
+orden: 6
+
+[paso]
+señalar: RemoteButton
+titulo: The phone button
+texto: Click 📱 in the top bar (or Projection → «Control from your phone…»). A window opens with a QR code, the address and a four-digit PIN.
+
+[paso]
+abrir: ventana:celular
+resaltar: QrImage
+titulo: Scan the QR
+texto: This is the QR code. Point your phone camera at it and the control opens in its browser. The phone must be on the same wifi network as this computer.
+
+[paso]
+abrir: ventana:celular
+resaltar: AddressBox
+titulo: Or type the address
+texto: If you can't scan, type this address into the phone's browser. It works without internet: the church wifi is enough.
+
+[paso]
+abrir: ventana:celular
+resaltar: PinText
+titulo: The PIN
+texto: The PIN keeps others from using it. You type it once on the phone, which remembers it. The first time, Windows may ask about the network: accept «private networks».
+texto-mac: The PIN keeps others from using it. You type it once on the phone, which remembers it. The first time, the Mac may ask if you allow connections: click «Allow».
+
+[paso]
+dibujo: celular-pin
+titulo: This is how it asks for the PIN
+texto: This screen appears on the phone. Type the four numbers of the PIN and tap «Enter».
+
+[paso]
+dibujo: celular-control
+titulo: This is how the control looks
+texto: Move slides with ◀ ▶, use Clear, Black and Logo, turn the output on or off, and tap any slide or playlist item. You can also search songs and verses.
+
+[paso]
+señalar: ScreenButtons
+titulo: Ready for the next service
+texto: Phone control stays on for next time. Turn it off from the same 📱 window.

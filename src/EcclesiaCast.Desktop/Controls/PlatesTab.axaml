@@ -42,75 +42,75 @@
     <ScrollViewer Name="PlatesScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
     <StackPanel>
         <TextBlock Theme="{StaticResource LearningHint}"
-                   Text="Una tarjeta con el nombre de quien habla o canta. Su estilo dice cómo se ve y dónde sale; queda guardada en la lista para la próxima."
+                   Text="{t:T Placas.Pestana.Intro}"
                    FontSize="11" Foreground="{StaticResource FaintBrush}"
                    TextWrapping="Wrap" Margin="12,0,12,8"/>
 
         <Grid Margin="12,0,12,0" ColumnDefinitions="Auto,*"
               RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
-            <TextBlock Text="Nombre" Classes="plate"/>
+            <TextBlock Text="{t:T Placas.Disenador.Nombre}" Classes="plate"/>
             <TextBox Name="PlateNameBox" Grid.Column="1" Text="{Binding NamePlateName}"
                      Padding="8,5" FontSize="14"
-                     AutomationProperties.Name="Nombre de la placa"
-                     ToolTip.Tip="Ej: «Pastor Juan Pérez» · Enter la muestra">
+                     AutomationProperties.Name="{t:T Placas.Pestana.NombreNombre}"
+                     ToolTip.Tip="{t:T Placas.Pestana.NombreAyuda}">
                 <TextBox.KeyBindings>
                     <KeyBinding Gesture="Enter" Command="{Binding ShowNamePlateCommand}"/>
                 </TextBox.KeyBindings>
             </TextBox>
 
-            <TextBlock Grid.Row="1" Text="Cargo" Classes="plate below"/>
+            <TextBlock Grid.Row="1" Text="{t:T Placas.Disenador.Cargo}" Classes="plate below"/>
             <TextBox Name="PlateRoleBox" Grid.Row="1" Grid.Column="1" Margin="0,8,0,0"
                      Text="{Binding NamePlateRole}"
                      Padding="8,5" FontSize="13"
-                     AutomationProperties.Name="Cargo de la placa"
-                     ToolTip.Tip="Opcional. Ej: «Predicación», «Alabanza», «Iglesia invitada» · Enter la muestra">
+                     AutomationProperties.Name="{t:T Placas.Pestana.CargoNombre}"
+                     ToolTip.Tip="{t:T Placas.Pestana.CargoAyuda}">
                 <TextBox.KeyBindings>
                     <KeyBinding Gesture="Enter" Command="{Binding ShowNamePlateCommand}"/>
                 </TextBox.KeyBindings>
             </TextBox>
 
             <!-- Imagen o video al costado del texto (opcional), y de qué lado -->
-            <TextBlock Grid.Row="2" Text="Imagen" Classes="plate below"/>
+            <TextBlock Grid.Row="2" Text="{t:T DisenoCancion.Figura.Imagen}" Classes="plate below"/>
             <DockPanel Grid.Row="2" Grid.Column="1" Margin="0,8,0,0">
                 <Button Name="PlateClearImageButton" DockPanel.Dock="Right" Classes="sign" Content="✕" FontSize="10" Padding="7,3" Margin="4,0,0,0"
                         Theme="{StaticResource DarkButton}"
                         Command="{Binding ClearNamePlateImageCommand}"
                         IsEnabled="{Binding NamePlateHasImage}"
-                        AutomationProperties.Name="Sacar la imagen de la placa"
-                        ToolTip.Tip="La placa queda sólo con el texto"/>
-                <Button Name="PlateImageButton" DockPanel.Dock="Right" Content="Elegir…" FontSize="11" Padding="9,3" Margin="4,0,0,0"
+                        AutomationProperties.Name="{t:T Placas.Pestana.SacarImagenNombre}"
+                        ToolTip.Tip="{t:T Placas.Pestana.SacarImagenAyuda}"/>
+                <Button Name="PlateImageButton" DockPanel.Dock="Right" Content="{t:T Cuenta.Ventana.Elegir}" FontSize="11" Padding="9,3" Margin="4,0,0,0"
                         Theme="{StaticResource DarkButton}"
                         Click="ChooseImage_Click"
                         IsEnabled="{Binding CanUseNamePlateImage}" ToolTip.ShowOnDisabled="True"
-                        AutomationProperties.Name="Elegir la imagen de la placa"
+                        AutomationProperties.Name="{t:T Placas.Pestana.ElegirImagenNombre}"
                         ToolTip.Tip="{t:T Placas.ElegirImagenAyuda}"/>
                 <Button Name="PlateSideButton" DockPanel.Dock="Right" Classes="sign" Content="{Binding NamePlateImageSideLabel}" FontSize="13" Padding="6,0" Margin="6,0,0,0"
                         Theme="{StaticResource DarkButton}"
                         Command="{Binding ToggleNamePlateImageSideCommand}"
                         IsEnabled="{Binding NamePlateHasImage}"
-                        AutomationProperties.Name="Lado de la imagen"
-                        ToolTip.Tip="De qué lado del texto va la imagen (◧ a la izquierda, ◨ a la derecha): un clic la cambia de lado"/>
+                        AutomationProperties.Name="{t:T Placas.Pestana.LadoNombre}"
+                        ToolTip.Tip="{t:T Placas.Pestana.LadoAyuda}"/>
                 <TextBlock Text="{Binding NamePlateImageLabel}" FontSize="12" Foreground="White"
                            VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
             </DockPanel>
 
             <!-- El estilo: colores, tamaño, lugar, entrada y salida, y si va sólo a OBS -->
-            <TextBlock Grid.Row="3" Text="Estilo" Classes="plate below"/>
+            <TextBlock Grid.Row="3" Text="{t:T Cuenta.Pestana.Estilo}" Classes="plate below"/>
             <DockPanel Grid.Row="3" Grid.Column="1" Margin="0,8,0,0">
                 <Button Name="PlateDesignButton" DockPanel.Dock="Right" FontSize="11" Padding="9,3" Margin="6,0,0,0"
                         Theme="{StaticResource DarkButton}"
                         Command="{Binding DesignNamePlateStylesCommand}"
-                        AutomationProperties.Name="Diseñar los estilos de placa"
+                        AutomationProperties.Name="{t:T Placas.Pestana.DisenarNombre}"
                         ToolTip.Tip="{t:T Placas.DisenarAyuda}">
                     <StackPanel Orientation="Horizontal">
                         <PathIcon Data="{StaticResource PencilSign}" Width="11" Height="11" Margin="0,0,4,0"/>
-                        <TextBlock Text="Diseñar…" VerticalAlignment="Center"/>
+                        <TextBlock Text="{t:T Placas.Pestana.Disenar}" VerticalAlignment="Center"/>
                     </StackPanel>
                 </Button>
                 <ComboBox Name="PlateStyleBox" FontSize="12" HorizontalAlignment="Stretch"
                           ItemsSource="{Binding NamePlateStyleNames}"
                           SelectedItem="{Binding NamePlateStyleName, Mode=TwoWay}"
-                          AutomationProperties.Name="Estilo de la placa"
+                          AutomationProperties.Name="{t:T Placas.Pestana.EstiloNombre}"
                           ToolTip.Tip="{t:T Placas.EstiloAyuda}"/>
             </DockPanel>
 
@@ -133,15 +133,15 @@
                      IsEnabled="{Binding CanUseNamePlateLink}" ToolTip.ShowOnDisabled="True"
                      ToolTip.Tip="{t:T Placas.EnlaceAyuda}"/>
 
-            <TextBlock Grid.Row="6" Text="Dura" Classes="plate below"/>
+            <TextBlock Grid.Row="6" Text="{t:T Placas.Pestana.Dura}" Classes="plate below"/>
             <ComboBox Name="PlateTimeBox" Grid.Row="6" Grid.Column="1" Margin="0,8,0,0" FontSize="12" HorizontalAlignment="Stretch"
                       SelectedIndex="{Binding NamePlateAutoHide, Mode=TwoWay}"
-                      AutomationProperties.Name="Cuánto dura la placa"
-                      ToolTip.Tip="Cuánto queda la placa en pantalla">
-                <ComboBoxItem Content="Hasta quitarla"/>
-                <ComboBoxItem Content="Se va sola a los 5 s"/>
-                <ComboBoxItem Content="Se va sola a los 10 s"/>
-                <ComboBoxItem Content="Se va sola a los 15 s"/>
+                      AutomationProperties.Name="{t:T Placas.Pestana.DuraNombre}"
+                      ToolTip.Tip="{t:T Placas.Pestana.DuraAyuda}">
+                <ComboBoxItem Content="{t:T Placas.Pestana.HastaQuitarla}"/>
+                <ComboBoxItem Content="{t:T Placas.Pestana.Sola5}"/>
+                <ComboBoxItem Content="{t:T Placas.Pestana.Sola10}"/>
+                <ComboBoxItem Content="{t:T Placas.Pestana.Sola15}"/>
             </ComboBox>
 
             <!-- Dónde sale esta placa -->
@@ -160,18 +160,18 @@
 
             <!-- Mostrar, Guardar y Quitar, anchos y a la par -->
             <UniformGrid Grid.Row="8" Grid.ColumnSpan="2" Rows="1" Columns="3" Margin="0,10,0,0">
-                <Button Name="PlateShowButton" Content="Mostrar" Command="{Binding ShowNamePlateCommand}" Padding="14,8" Margin="0,0,4,0"
+                <Button Name="PlateShowButton" Content="{t:T Placas.Menu.Mostrar}" Command="{Binding ShowNamePlateCommand}" Padding="14,8" Margin="0,0,4,0"
                         Theme="{StaticResource DarkButton}" Classes.lit="{Binding IsNamePlateActive}"
                         HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
-                        ToolTip.Tip="Pone la placa en pantalla (Enter en el nombre hace lo mismo)"/>
-                <Button Name="PlateSaveButton" Content="Guardar" Theme="{StaticResource DarkButton}" Padding="14,8" Margin="4,0,4,0"
+                        ToolTip.Tip="{t:T Placas.Pestana.MostrarAyuda}"/>
+                <Button Name="PlateSaveButton" Content="{t:T Musica.YouTube.Guardar}" Theme="{StaticResource DarkButton}" Padding="14,8" Margin="4,0,4,0"
                         Command="{Binding SaveNamePlateCommand}"
                         HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
-                        ToolTip.Tip="Guarda la placa en la lista sin mostrarla y deja los campos limpios para la próxima"/>
-                <Button Name="PlateHideButton" Content="Quitar" Theme="{StaticResource DarkButton}" Padding="14,8" Margin="4,0,0,0"
+                        ToolTip.Tip="{t:T Placas.Pestana.GuardarAyuda}"/>
+                <Button Name="PlateHideButton" Content="{t:T Principal.Herramientas.Quitar}" Theme="{StaticResource DarkButton}" Padding="14,8" Margin="4,0,0,0"
                         Command="{Binding HideNamePlateCommand}"
                         HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
-                        ToolTip.Tip="Saca la placa de la pantalla"/>
+                        ToolTip.Tip="{t:T Placas.Pestana.QuitarAyuda}"/>
             </UniformGrid>
 
         </Grid>
@@ -197,7 +197,7 @@
                     ToolTip.Tip="{t:T Placas.TamanoAyuda}"/>
         </DockPanel>
 
-        <TextBlock Text="Guardadas · doble clic para mostrar" Foreground="{StaticResource MutedBrush}"
+        <TextBlock Text="{t:T Placas.Pestana.Guardadas}" Foreground="{StaticResource MutedBrush}"
                    FontSize="11" Margin="12,14,12,4"
                    ToolTip.Tip="{t:T Placas.Lista.Ayuda}"/>
         <CheckBox Name="AllStreamOnlyCheck" Content="{t:T Placas.Casilla.Todas}" FontSize="12"
@@ -209,7 +209,7 @@
                      Background="Transparent" BorderThickness="0" Padding="0"
                      ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                      ScrollViewer.VerticalScrollBarVisibility="Disabled"
-                     AutomationProperties.Name="Placas guardadas">
+                     AutomationProperties.Name="{t:T Placas.Pestana.ListaNombre}">
                 <!-- All the rows at once: the one scroll is of the whole tab -->
                 <ListBox.ItemsPanel>
                     <ItemsPanelTemplate>
@@ -223,8 +223,8 @@
                                     Theme="{StaticResource DarkButton}"
                                     Command="{Binding $parent[ListBox].((vm:MainViewModel)DataContext).RemoveSavedNamePlateCommand}"
                                     CommandParameter="{Binding}"
-                                    AutomationProperties.Name="Borrar de la lista"
-                                    ToolTip.Tip="Borrar esta placa de la lista">
+                                    AutomationProperties.Name="{t:T Placas.Pestana.BorrarNombre}"
+                                    ToolTip.Tip="{t:T Placas.Pestana.BorrarAyuda}">
                                 <PathIcon Data="{StaticResource TrashSign}" Width="10" Height="11"/>
                             </Button>
                             <Button DockPanel.Dock="Right" Padding="5,1" Margin="0,0,4,0" Classes="edit"
@@ -249,7 +249,7 @@
                     </DataTemplate>
                 </ListBox.ItemTemplate>
             </ListBox>
-            <TextBlock Name="NoPlatesText" Text="Las placas que muestres quedan acá." IsHitTestVisible="False"
+            <TextBlock Name="NoPlatesText" Text="{t:T Placas.Pestana.Vacia}" IsHitTestVisible="False"
                        Theme="{StaticResource PlaceholderText}"
                        IsVisible="{Binding !SavedNamePlates.Count}"/>
         </Panel>

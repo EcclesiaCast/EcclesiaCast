@@ -5,6 +5,7 @@
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:t="using:EcclesiaCast.Desktop.Texts"
              x:Class="EcclesiaCast.Desktop.Controls.WelcomeTourOverlay"
              Focusable="True" FocusAdorner="{x:Null}">
     <!-- The see-through background catches the clicks: while the tour is on
@@ -34,13 +35,13 @@
                 <TextBlock Name="BodyText" FontSize="13.5" Foreground="#D6DAE3" TextWrapping="Wrap"
                            LineHeight="20" Margin="0,8,0,0"/>
                 <DockPanel Margin="0,18,0,0" LastChildFill="False">
-                    <Button Name="SkipButton" DockPanel.Dock="Left" Content="Saltar el recorrido"
+                    <Button Name="SkipButton" DockPanel.Dock="Left" Content="{t:T Recorrido.Tarjeta.Saltar}"
                             Theme="{StaticResource DarkButton}" Padding="10,6" FontSize="12"
                             Foreground="{StaticResource MutedBrush}" Click="Skip_Click"/>
-                    <Button Name="NextButton" DockPanel.Dock="Right" Content="Siguiente"
+                    <Button Name="NextButton" DockPanel.Dock="Right" Content="{t:T Recorrido.Tarjeta.Siguiente}"
                             Theme="{StaticResource AccentButton}" Padding="16,6" Margin="6,0,0,0"
                             Click="Next_Click"/>
-                    <Button Name="BackButton" DockPanel.Dock="Right" Content="Atrás"
+                    <Button Name="BackButton" DockPanel.Dock="Right" Content="{t:T Web.Panel.Atras}"
                             Theme="{StaticResource DarkButton}" Padding="12,6"
                             Click="Back_Click"/>
                 </DockPanel>

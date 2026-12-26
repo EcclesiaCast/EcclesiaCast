@@ -1,0 +1,45 @@
+# Translated from ../06-celular.txt. What is lit and opened («señalar», «abrir», «resaltar»,
+# «dibujo») must stay the same as there.
+titulo: Controle pelo celular
+resumen: Passe os slides pelo telefone, sem cabos.
+icono: 📱
+orden: 6
+
+[paso]
+señalar: RemoteButton
+titulo: O botão do celular
+texto: Clique em 📱 na barra de cima (ou Projeção → «Controlar pelo celular…»). Abre uma janela com um código QR, o endereço e um PIN de quatro dígitos.
+
+[paso]
+abrir: ventana:celular
+resaltar: QrImage
+titulo: Escaneie o QR
+texto: Este é o código QR. Aponte a câmera do celular e o controle abre no navegador dele. O celular precisa estar na mesma rede wifi deste computador.
+
+[paso]
+abrir: ventana:celular
+resaltar: AddressBox
+titulo: Ou digite o endereço
+texto: Se não der para escanear, digite este endereço no navegador do celular. Funciona sem internet: basta a rede wifi da igreja.
+
+[paso]
+abrir: ventana:celular
+resaltar: PinText
+titulo: O PIN
+texto: O PIN impede que outra pessoa use. Digita-se uma vez só no celular, que lembra depois. Na primeira vez, o Windows pode perguntar sobre a rede: aceite «redes privadas».
+texto-mac: O PIN impede que outra pessoa use. Digita-se uma vez só no celular, que lembra depois. Na primeira vez, o Mac pode perguntar se você permite conexões: clique em «Permitir».
+
+[paso]
+dibujo: celular-pin
+titulo: Assim pede o PIN
+texto: No celular aparece esta tela. Digite os quatro números do PIN e clique em «Entrar».
+
+[paso]
+dibujo: celular-control
+titulo: Assim fica o controle
+texto: Você passa os slides com ◀ ▶, usa Clear, Black e Logo, liga ou desliga a saída e toca em qualquer slide ou item da playlist. Também procura músicas e versículos.
+
+[paso]
+señalar: ScreenButtons
+titulo: Fica pronto para o próximo culto
+texto: O controle pelo celular fica ligado para a próxima vez. Desliga-se na mesma janela do 📱.

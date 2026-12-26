@@ -11871,4 +11871,1288 @@ Detalle: {0}</value>
     <value>Se desconectó la pantalla del escenario</value>
     <comment>Aviso de pantalla del escenario desconectada. {0}: nombre de la pantalla.</comment>
   </data>
+  <data name="Menu.Archivo.Titulo" xml:space="preserve">
+    <value>_Archivo</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Archivo.GuardarCopia" xml:space="preserve">
+    <value>Guardar una copia de la biblioteca…</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Archivo.Restaurar" xml:space="preserve">
+    <value>Restaurar desde una copia…</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Archivo.Ajustes" xml:space="preserve">
+    <value>Ajustes…</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Archivo.AjustesAyuda" xml:space="preserve">
+    <value>Pantallas, sonido, transiciones, celular, rendimiento, actualizaciones y aspecto, todo en una ventana.</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Archivo.Salir" xml:space="preserve">
+    <value>Salir</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Edicion.Titulo" xml:space="preserve">
+    <value>_Edición</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Edicion.EditarCancion" xml:space="preserve">
+    <value>Editar la canción elegida</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Edicion.Temas" xml:space="preserve">
+    <value>Temas…</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Edicion.Logos" xml:space="preserve">
+    <value>Logos…</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Edicion.Papelera" xml:space="preserve">
+    <value>Papelera…</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Edicion.BuscarTodo" xml:space="preserve">
+    <value>Buscar en todo</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Canciones.Titulo" xml:space="preserve">
+    <value>_Canciones</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Canciones.DesdeCero" xml:space="preserve">
+    <value>Crear canción desde cero…</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Canciones.DesdeCeroAyuda" xml:space="preserve">
+    <value>Una canción nueva en blanco, para escribir o pegar la letra</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Canciones.Internet" xml:space="preserve">
+    <value>Buscar canciones en internet…</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Canciones.OtroPrograma" xml:space="preserve">
+    <value>Traer canciones de otro programa…</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Canciones.Importar" xml:space="preserve">
+    <value>Importar canciones (.txt, .pro)…</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Biblias.Titulo" xml:space="preserve">
+    <value>_Biblias</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Biblias.ComoPrepararAyuda" xml:space="preserve">
+    <value>Los formatos que se leen, un ejemplo de cada uno y unas instrucciones para pedirle a una IA que convierta tu archivo.</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Biblias.ExportarPaquete" xml:space="preserve">
+    <value>Exportar paquete de Biblias…</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Biblias.ExportarPaqueteAyuda" xml:space="preserve">
+    <value>Guarda varias versiones en un solo archivo (.ecbiblias) para llevarlas a otra computadora tuya.</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Biblias.ImportarPaquete" xml:space="preserve">
+    <value>Importar paquete de Biblias…</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Fondos.Titulo" xml:space="preserve">
+    <value>_Fondos</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Fondos.Agregar" xml:space="preserve">
+    <value>Agregar imágenes, videos, PDF o PowerPoint…</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Fondos.Bajar" xml:space="preserve">
+    <value>Bajar más fondos de internet…</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Fondos.Pixabay" xml:space="preserve">
+    <value>Buscar fondos en Pixabay…</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Fondos.PixabayAyuda" xml:space="preserve">
+    <value>Videos y fotos de fondo que se pueden usar gratis, para bajar a una pestaña de medios</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Ver.Titulo" xml:space="preserve">
+    <value>_Ver</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Ver.CancionesDerecha" xml:space="preserve">
+    <value>Canciones y playlist a la derecha</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Ver.PlaylistArriba" xml:space="preserve">
+    <value>Playlist arriba de las canciones</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Ver.MediosArriba" xml:space="preserve">
+    <value>Medios arriba de las diapositivas</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Ver.SepararPreview" xml:space="preserve">
+    <value>Separar el PREVIEW del LIVE</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Ver.SepararPreviewAyuda" xml:space="preserve">
+    <value>Por defecto, LIVE, PREVIEW y ESCENARIO son pestañas de un solo recuadro. Tildado, vuelven a ser dos recuadros, uno arriba del otro.</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Ver.PreviewArriba" xml:space="preserve">
+    <value>Preview arriba del Live</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Ver.AchicarCanciones" xml:space="preserve">
+    <value>Achicar canciones y Biblia</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Ver.AchicarPlaylist" xml:space="preserve">
+    <value>Achicar la playlist</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Ver.AchicarMedios" xml:space="preserve">
+    <value>Achicar la barra de medios</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Ver.AchicarMediosAyuda" xml:space="preserve">
+    <value>Deja sólo la cabecera de la barra de medios (con sus botones) y le da el lugar a las diapositivas.</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Ver.AchicarHerramientas" xml:space="preserve">
+    <value>Achicar las herramientas de texto</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Ver.AchicarHerramientasAyuda" xml:space="preserve">
+    <value>Texto rápido, aviso al pie, resaltar, notas, música y tiempos quedan como una tira de íconos.</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Ver.AchicarAudios" xml:space="preserve">
+    <value>Achicar la lista de audios</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Ver.AchicarAudiosAyuda" xml:space="preserve">
+    <value>En la pestaña Música, esconde la lista de audios y su reproductor (la música sigue sonando).</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Ver.Iconos" xml:space="preserve">
+    <value>Canciones y playlist como íconos</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Ver.IconosAyuda" xml:space="preserve">
+    <value>Achica canciones, Biblia y playlist a una columna angosta de íconos.</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Ver.Original" xml:space="preserve">
+    <value>Volver al diseño original</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Proyeccion.Titulo" xml:space="preserve">
+    <value>_Proyección</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Proyeccion.PonerEnVivo" xml:space="preserve">
+    <value>Poner en vivo / apagar la salida</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Proyeccion.Black" xml:space="preserve">
+    <value>Black</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Proyeccion.Clear" xml:space="preserve">
+    <value>Clear</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Proyeccion.Logo" xml:space="preserve">
+    <value>Logo</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Proyeccion.PantallaEscenario" xml:space="preserve">
+    <value>Pantalla de escenario</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Proyeccion.EditarEscenarios" xml:space="preserve">
+    <value>Editar los escenarios…</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Proyeccion.CronometroCero" xml:space="preserve">
+    <value>Poner el cronómetro del escenario en cero</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Proyeccion.Transiciones" xml:space="preserve">
+    <value>Transiciones…</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Proyeccion.Seguir" xml:space="preserve">
+    <value>Seguir la canción por lo que se escucha (beta)…</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Proyeccion.SeguirAyuda" xml:space="preserve">
+    <value>El programa escucha el micrófono o la entrada de línea y sugiere o pasa las diapositivas de la canción abierta. Está en prueba.</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Transmision.Titulo" xml:space="preserve">
+    <value>_Transmisión</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Transmision.Salida" xml:space="preserve">
+    <value>Salida para OBS o vMix…</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Transmision.SalidaAyuda" xml:space="preserve">
+    <value>Las direcciones para pegar en OBS o vMix: la Biblia, las canciones y los anuncios, cada uno en su capa.</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Transmision.Estilos" xml:space="preserve">
+    <value>Estilos de la transmisión…</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Transmision.EstilosAyuda" xml:space="preserve">
+    <value>El diseño de cada capa de la transmisión (dónde va la letra, la placa, los colores y el fondo) y sus transiciones: cómo entra, cambia y se va la letra en OBS o vMix, aparte de las del proyector.</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Ayuda.Titulo" xml:space="preserve">
+    <value>A_yuda</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Ayuda.Recorrido" xml:space="preserve">
+    <value>Recorrido del programa</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Ayuda.RecorridoAyuda" xml:space="preserve">
+    <value>Muestra de nuevo, parte por parte, dónde está cada cosa de la ventana.</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Ayuda.Tutoriales" xml:space="preserve">
+    <value>Tutoriales</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Ayuda.Guia" xml:space="preserve">
+    <value>Guía de uso (en internet)</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Ayuda.Buscar" xml:space="preserve">
+    <value>Buscar actualizaciones…</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Ayuda.Colaborar" xml:space="preserve">
+    <value>Colaborar con EcclesiaCast…</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Ayuda.Comentarios" xml:space="preserve">
+    <value>Enviar comentarios…</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Menu.Ayuda.ComentariosAyuda" xml:space="preserve">
+    <value>Contanos qué anduvo bien, qué falló o qué te faltó. No se manda nada hasta que apretás «Enviar».</value>
+    <comment>Menú principal.</comment>
+  </data>
+  <data name="Principal.Ventana.Titulo" xml:space="preserve">
+    <value>EcclesiaCast — Operador</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.EnPantalla.LiveAyuda" xml:space="preserve">
+    <value>Lo que se está proyectando ahora</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.EnPantalla.Live" xml:space="preserve">
+    <value>LIVE</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.EnPantalla.Preview" xml:space="preserve">
+    <value>PREVIEW</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.EnPantalla.PreviewAyuda" xml:space="preserve">
+    <value>La diapositiva que va a salir después</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.EnPantalla.EscenarioAyuda" xml:space="preserve">
+    <value>Lo que ven los músicos y quien predica en la pantalla de escenario, aunque no esté prendida</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Video.PrincipioNombre" xml:space="preserve">
+    <value>Volver al principio</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Video.PrincipioAyuda" xml:space="preserve">
+    <value>Volver al principio del video</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Video.PausaAyuda" xml:space="preserve">
+    <value>Reproducir o pausar el video que está en pantalla</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Video.ConSonidoNombre" xml:space="preserve">
+    <value>Dar sonido al video</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Video.ConSonidoAyuda" xml:space="preserve">
+    <value>Este video está silenciado. Clic: que suene.</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Video.SilenciarNombre" xml:space="preserve">
+    <value>Silenciar el video</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Video.SilenciarAyuda" xml:space="preserve">
+    <value>Este video suena. Clic: silenciarlo.</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Video.Volumen" xml:space="preserve">
+    <value>Volumen</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Video.BarraAyuda" xml:space="preserve">
+    <value>Arrastrá para moverte dentro del video</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Pantalla.BlackAyuda" xml:space="preserve">
+    <value>Pantalla en negro (tecla F1): tapa todo (letra y fondo) sin apagar la salida.</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Pantalla.ClearAyuda" xml:space="preserve">
+    <value>Saca la letra de la pantalla y deja el fondo (imagen o video) a la vista (tecla F2). Se vuelve a apretar para traer la letra de nuevo.</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Pantalla.ElegirLogo" xml:space="preserve">
+    <value>Elegir logo</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Pantalla.ElegirLogoAyuda" xml:space="preserve">
+    <value>Elegir qué logo se muestra (general, jóvenes, mujeres…)</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Pantalla.LogoFondo" xml:space="preserve">
+    <value>Logo de fondo</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Pantalla.LogoFondoAyuda" xml:space="preserve">
+    <value>Poner el logo de fondo, detrás de la letra, con el desenfoque que tenga configurado</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Pantalla.SinFondoAyuda" xml:space="preserve">
+    <value>Quita la imagen o el video de fondo y deja la letra sola sobre el fondo del tema (tecla F4)</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Pantalla.TemasAyuda" xml:space="preserve">
+    <value>Tipografía, colores, márgenes y fondos</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Pantalla.EscenarioAyuda" xml:space="preserve">
+    <value>Prende la pantalla de escenario para los músicos y quien predica, con el escenario elegido en el ▾</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Pantalla.EscenarioAjustes" xml:space="preserve">
+    <value>Ajustes del escenario</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Pantalla.EscenarioAjustesAyuda" xml:space="preserve">
+    <value>Cambiar de escenario (cantantes, predicador…), editarlos y elegir en qué pantalla va</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Pantalla.CelularAyuda" xml:space="preserve">
+    <value>Controlar la proyección desde el celular, por la red de la iglesia</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Pantalla.BuscarNombre" xml:space="preserve">
+    <value>Buscar en canciones, versículos y medios</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Pantalla.BuscarAyuda" xml:space="preserve">
+    <value>Buscar en canciones, versículos y medios a la vez (Ctrl+K)</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Salida.Rotulo" xml:space="preserve">
+    <value>Salida:</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Salida.ListaAyuda" xml:space="preserve">
+    <value>Monitor o proyector donde sale la imagen; también «En una ventana» (para compartirla por Discord o con una sola pantalla) o sólo la transmisión</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Salida.Actualizar" xml:space="preserve">
+    <value>Actualizar pantallas</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Salida.PonerAyuda" xml:space="preserve">
+    <value>Prende o apaga la ventana de salida en la pantalla elegida. Con la salida prendida, Esc también la apaga.</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Biblioteca.AchicarNombre" xml:space="preserve">
+    <value>Achicar o agrandar canciones y Biblia</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Biblioteca.AchicarAyuda" xml:space="preserve">
+    <value>Achicar este panel para darle lugar a la playlist (o volver a agrandarlo)</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Biblioteca.IconosNombre" xml:space="preserve">
+    <value>Achicar canciones y playlist a una columna de íconos</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Biblioteca.IconosAyuda" xml:space="preserve">
+    <value>Achicar canciones, Biblia y playlist a una columna de íconos, para darle lugar a las diapositivas</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Playlist.Renombrar" xml:space="preserve">
+    <value>Renombrar</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Playlist.DuplicarNombre" xml:space="preserve">
+    <value>Duplicar playlist</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Playlist.DuplicarAyuda" xml:space="preserve">
+    <value>Duplicar (ej. el domingo pasado)</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Playlist.EliminarNombre" xml:space="preserve">
+    <value>Eliminar playlist</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Playlist.AchicarAyuda" xml:space="preserve">
+    <value>Clic: achicar la playlist (o volver a agrandarla)</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Riel.CancionesAyuda" xml:space="preserve">
+    <value>Canciones: sacar el panel del riel y ver la lista</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Riel.BibliaAyuda" xml:space="preserve">
+    <value>Biblia: sacar el panel del riel y buscar un versículo</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Riel.PlaylistAyuda" xml:space="preserve">
+    <value>Playlist: sacar el panel del riel y ver el orden de la reunión</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Riel.MostrarNombre" xml:space="preserve">
+    <value>Volver a mostrar canciones y playlist</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Riel.MostrarAyuda" xml:space="preserve">
+    <value>Volver a mostrar canciones, Biblia y playlist</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Medios.Divisor" xml:space="preserve">
+    <value>Arrastrá para agrandar o achicar la barra de medios</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.EnPantalla.Siguiente" xml:space="preserve">
+    <value>Siguiente</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.EnPantalla.LiveProyectado" xml:space="preserve">
+    <value>LIVE · PROYECTADO</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.EnPantalla.ResaltarAyuda" xml:space="preserve">
+    <value>Clic en una palabra: se resalta esa en la pantalla · Arrastrá sobre varias: se resalta la frase · Shift: suma otra marca sin sacar las anteriores · Clic otra vez sobre lo resaltado: se quita</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Herramientas.AchicarNombre" xml:space="preserve">
+    <value>Achicar o agrandar las herramientas de texto</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Herramientas.AchicarAyuda" xml:space="preserve">
+    <value>Achicar las herramientas de texto a una tira de íconos (o volver a agrandarlas)</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Herramientas.TextoRapidoAyuda" xml:space="preserve">
+    <value>Un anuncio a pantalla completa, con el tema de las canciones</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Herramientas.AvisoAyuda" xml:space="preserve">
+    <value>Una franja al pie de la pantalla, encima de todo lo demás</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Herramientas.PlacasNombre" xml:space="preserve">
+    <value>Placas de nombre</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Herramientas.PlacasAyuda" xml:space="preserve">
+    <value>Placas de nombre («lower third»): quién predica o canta, en una tarjeta abajo a la izquierda, en el proyector y en la transmisión</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Herramientas.Resaltar" xml:space="preserve">
+    <value>Resaltar</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Herramientas.ResaltarAyuda" xml:space="preserve">
+    <value>Pinta una palabra como con marcador sobre lo que está proyectado</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Herramientas.Notas" xml:space="preserve">
+    <value>Notas</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Herramientas.NotasAyuda" xml:space="preserve">
+    <value>Notas para quien predica: se ven sólo en la pantalla de escenario</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Herramientas.MusicaAyuda" xml:space="preserve">
+    <value>Pasar, pausar y bajar o subir la música del Spotify (o el reproductor) que esté abierto en esta computadora</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Herramientas.Tiempos" xml:space="preserve">
+    <value>Tiempos</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Herramientas.TiemposAyuda" xml:space="preserve">
+    <value>Cuánto dura cada parte de la reunión (alabanza, anuncios, prédica) y un cronómetro; el escenario muestra lo que queda</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Medios.AgregarAyuda" xml:space="preserve">
+    <value>Agregar imágenes o videos a la pestaña actual</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Medios.YouTubeAyuda" xml:space="preserve">
+    <value>Buscar en YouTube e iniciar sesión con tu cuenta (Premium: sin anuncios)</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Medios.YouTube" xml:space="preserve">
+    <value> YouTube</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Medios.WebAyuda" xml:space="preserve">
+    <value>Abrir una página web en el cuadro central y proyectarla: como foto o en vivo</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Medios.Web" xml:space="preserve">
+    <value> Web</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Medios.ImagenesAyuda" xml:space="preserve">
+    <value>Buscar imágenes y GIF en Google Imágenes y agregarlos a la pestaña actual con clic derecho → Agregar a medios</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Medios.Imagenes" xml:space="preserve">
+    <value> Imágenes</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Medios.FondosAyuda" xml:space="preserve">
+    <value>Buscar videos y fotos de fondo en Pixabay, que se pueden usar gratis, y bajarlos a una pestaña</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Medios.Fondos" xml:space="preserve">
+    <value> Fondos</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Medios.VentanaAyuda" xml:space="preserve">
+    <value>Proyectar otra ventana de esta computadora (un PowerPoint, un reproductor, un navegador) en vivo, tal como se ve</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Medios.Ventana" xml:space="preserve">
+    <value> Ventana</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Medios.LinkAyuda" xml:space="preserve">
+    <value>Agregar un video de YouTube pegando el link</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Medios.AzarNombre" xml:space="preserve">
+    <value>Fondo al azar</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Medios.AzarAyuda" xml:space="preserve">
+    <value>Poner un fondo al azar de esta pestaña. No repite ninguno hasta haberlos usado a todos.</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Medios.AchicarAyuda" xml:space="preserve">
+    <value>Clic: achicar la barra de medios a esta línea (o volver a agrandarla)</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Medios.NuevaPestanaNombre" xml:space="preserve">
+    <value>Nueva pestaña de medios</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Medios.NuevaPestanaAyuda" xml:space="preserve">
+    <value>Nueva pestaña (categoría)</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Medios.ContinuaAyuda" xml:space="preserve">
+    <value>En esta pestaña, al terminar un video arranca el siguiente, y al final vuelve al primero. Sirve para dejar un bucle de avisos antes de la reunión.</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Medios.Continua" xml:space="preserve">
+    <value> continua</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Medios.AzarCancionAyuda" xml:space="preserve">
+    <value>Cada canción que proyectás se lleva un fondo distinto de esta pestaña, sin repetir hasta usarlos todos. Si elegís un fondo a mano, se respeta: el sorteo sólo elige cuando no hay fondo o cuando el que está salió sorteado.</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Medios.AzarCancion" xml:space="preserve">
+    <value> al azar por canción</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Salida.SoloTransmision" xml:space="preserve">
+    <value> EN VIVO SÓLO EN LA TRANSMISIÓN · sin ventana de salida</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Principal.Herramientas.AudiosAyuda" xml:space="preserve">
+    <value>Una lista de audios propia, con su reproductor, que suena en esta computadora</value>
+    <comment>Ventana principal.</comment>
+  </data>
+  <data name="Medios.Barra.DesenfoqueAyuda" xml:space="preserve">
+    <value>Difumina el fondo en vivo para que la letra se lea. 0 = nítido.</value>
+    <comment>Barra de medios.</comment>
+  </data>
+  <data name="Medios.Barra.Nitido" xml:space="preserve">
+    <value>Volver el fondo nítido</value>
+    <comment>Barra de medios.</comment>
+  </data>
+  <data name="Medios.Barra.SinSonidoAyuda" xml:space="preserve">
+    <value>Este video se proyecta sin sonido. Clic: que suene (queda guardado en sus Propiedades).</value>
+    <comment>Barra de medios.</comment>
+  </data>
+  <data name="Medios.Barra.SinSonido" xml:space="preserve">
+    <value> Sin sonido</value>
+    <comment>Barra de medios.</comment>
+  </data>
+  <data name="Medios.Barra.ConSonidoAyuda" xml:space="preserve">
+    <value>Este video suena. Clic: silenciarlo (queda guardado en sus Propiedades).</value>
+    <comment>Barra de medios.</comment>
+  </data>
+  <data name="Medios.Barra.ConSonido" xml:space="preserve">
+    <value> Con sonido</value>
+    <comment>Barra de medios.</comment>
+  </data>
+  <data name="Medios.Barra.FondoEnPantalla" xml:space="preserve">
+    <value>FONDO EN PANTALLA</value>
+    <comment>Barra de medios.</comment>
+  </data>
+  <data name="Medios.Barra.Tamano" xml:space="preserve">
+    <value>Tamaño de los medios</value>
+    <comment>Barra de medios.</comment>
+  </data>
+  <data name="Medios.Barra.TamanoAyuda" xml:space="preserve">
+    <value>Tamaño de las tarjetas de medios. También: Ctrl + rueda del mouse sobre la barra.</value>
+    <comment>Barra de medios.</comment>
+  </data>
+  <data name="Medios.Barra.PestanaSilenciada" xml:space="preserve">
+    <value>Esta pestaña está silenciada</value>
+    <comment>Barra de medios.</comment>
+  </data>
+  <data name="Medios.Barra.VacioAntes" xml:space="preserve">
+    <value>Agregá imágenes o videos con </value>
+    <comment>Barra de medios.</comment>
+  </data>
+  <data name="Medios.Barra.VacioDespues" xml:space="preserve">
+    <value> y aplicalos con un clic.</value>
+    <comment>Barra de medios.</comment>
+  </data>
+  <data name="Medios.Barra.InternetAyuda" xml:space="preserve">
+    <value>Se reproduce por internet. Clic derecho → Descargar para uso local, para no depender de la conexión.</value>
+    <comment>Barra de medios.</comment>
+  </data>
+  <data name="Medios.Barra.Internet" xml:space="preserve">
+    <value> internet</value>
+    <comment>Barra de medios.</comment>
+  </data>
+  <data name="Medios.Barra.PaginaAyuda" xml:space="preserve">
+    <value>Una página web. Un clic la abre en el panel web; se proyecta con sus botones.</value>
+    <comment>Barra de medios.</comment>
+  </data>
+  <data name="Medios.Barra.Pagina" xml:space="preserve">
+    <value> página</value>
+    <comment>Barra de medios.</comment>
+  </data>
+  <data name="Medios.Barra.VentanaAyuda" xml:space="preserve">
+    <value>Una ventana de otro programa. Un clic la proyecta en vivo, si el programa está abierto.</value>
+    <comment>Barra de medios.</comment>
+  </data>
+  <data name="Medios.Barra.Ventana" xml:space="preserve">
+    <value> ventana</value>
+    <comment>Barra de medios.</comment>
+  </data>
+  <data name="Placas.Pestana.Intro" xml:space="preserve">
+    <value>Una tarjeta con el nombre de quien habla o canta. Su estilo dice cómo se ve y dónde sale; queda guardada en la lista para la próxima.</value>
+    <comment>Pestaña de placas de nombre.</comment>
+  </data>
+  <data name="Placas.Pestana.NombreNombre" xml:space="preserve">
+    <value>Nombre de la placa</value>
+    <comment>Pestaña de placas de nombre.</comment>
+  </data>
+  <data name="Placas.Pestana.NombreAyuda" xml:space="preserve">
+    <value>Ej: «Pastor Juan Pérez» · Enter la muestra</value>
+    <comment>Pestaña de placas de nombre.</comment>
+  </data>
+  <data name="Placas.Pestana.CargoNombre" xml:space="preserve">
+    <value>Cargo de la placa</value>
+    <comment>Pestaña de placas de nombre.</comment>
+  </data>
+  <data name="Placas.Pestana.CargoAyuda" xml:space="preserve">
+    <value>Opcional. Ej: «Predicación», «Alabanza», «Iglesia invitada» · Enter la muestra</value>
+    <comment>Pestaña de placas de nombre.</comment>
+  </data>
+  <data name="Placas.Pestana.SacarImagenNombre" xml:space="preserve">
+    <value>Sacar la imagen de la placa</value>
+    <comment>Pestaña de placas de nombre.</comment>
+  </data>
+  <data name="Placas.Pestana.SacarImagenAyuda" xml:space="preserve">
+    <value>La placa queda sólo con el texto</value>
+    <comment>Pestaña de placas de nombre.</comment>
+  </data>
+  <data name="Placas.Pestana.ElegirImagenNombre" xml:space="preserve">
+    <value>Elegir la imagen de la placa</value>
+    <comment>Pestaña de placas de nombre.</comment>
+  </data>
+  <data name="Placas.Pestana.LadoNombre" xml:space="preserve">
+    <value>Lado de la imagen</value>
+    <comment>Pestaña de placas de nombre.</comment>
+  </data>
+  <data name="Placas.Pestana.LadoAyuda" xml:space="preserve">
+    <value>De qué lado del texto va la imagen (◧ a la izquierda, ◨ a la derecha): un clic la cambia de lado</value>
+    <comment>Pestaña de placas de nombre.</comment>
+  </data>
+  <data name="Placas.Pestana.DisenarNombre" xml:space="preserve">
+    <value>Diseñar los estilos de placa</value>
+    <comment>Pestaña de placas de nombre.</comment>
+  </data>
+  <data name="Placas.Pestana.Disenar" xml:space="preserve">
+    <value>Diseñar…</value>
+    <comment>Pestaña de placas de nombre.</comment>
+  </data>
+  <data name="Placas.Pestana.EstiloNombre" xml:space="preserve">
+    <value>Estilo de la placa</value>
+    <comment>Pestaña de placas de nombre.</comment>
+  </data>
+  <data name="Placas.Pestana.Dura" xml:space="preserve">
+    <value>Dura</value>
+    <comment>Pestaña de placas de nombre.</comment>
+  </data>
+  <data name="Placas.Pestana.DuraNombre" xml:space="preserve">
+    <value>Cuánto dura la placa</value>
+    <comment>Pestaña de placas de nombre.</comment>
+  </data>
+  <data name="Placas.Pestana.DuraAyuda" xml:space="preserve">
+    <value>Cuánto queda la placa en pantalla</value>
+    <comment>Pestaña de placas de nombre.</comment>
+  </data>
+  <data name="Placas.Pestana.HastaQuitarla" xml:space="preserve">
+    <value>Hasta quitarla</value>
+    <comment>Pestaña de placas de nombre.</comment>
+  </data>
+  <data name="Placas.Pestana.Sola5" xml:space="preserve">
+    <value>Se va sola a los 5 s</value>
+    <comment>Pestaña de placas de nombre.</comment>
+  </data>
+  <data name="Placas.Pestana.Sola10" xml:space="preserve">
+    <value>Se va sola a los 10 s</value>
+    <comment>Pestaña de placas de nombre.</comment>
+  </data>
+  <data name="Placas.Pestana.Sola15" xml:space="preserve">
+    <value>Se va sola a los 15 s</value>
+    <comment>Pestaña de placas de nombre.</comment>
+  </data>
+  <data name="Placas.Pestana.MostrarAyuda" xml:space="preserve">
+    <value>Pone la placa en pantalla (Enter en el nombre hace lo mismo)</value>
+    <comment>Pestaña de placas de nombre.</comment>
+  </data>
+  <data name="Placas.Pestana.GuardarAyuda" xml:space="preserve">
+    <value>Guarda la placa en la lista sin mostrarla y deja los campos limpios para la próxima</value>
+    <comment>Pestaña de placas de nombre.</comment>
+  </data>
+  <data name="Placas.Pestana.QuitarAyuda" xml:space="preserve">
+    <value>Saca la placa de la pantalla</value>
+    <comment>Pestaña de placas de nombre.</comment>
+  </data>
+  <data name="Placas.Pestana.Guardadas" xml:space="preserve">
+    <value>Guardadas · doble clic para mostrar</value>
+    <comment>Pestaña de placas de nombre.</comment>
+  </data>
+  <data name="Placas.Pestana.ListaNombre" xml:space="preserve">
+    <value>Placas guardadas</value>
+    <comment>Pestaña de placas de nombre.</comment>
+  </data>
+  <data name="Placas.Pestana.BorrarNombre" xml:space="preserve">
+    <value>Borrar de la lista</value>
+    <comment>Pestaña de placas de nombre.</comment>
+  </data>
+  <data name="Placas.Pestana.BorrarAyuda" xml:space="preserve">
+    <value>Borrar esta placa de la lista</value>
+    <comment>Pestaña de placas de nombre.</comment>
+  </data>
+  <data name="Placas.Pestana.Vacia" xml:space="preserve">
+    <value>Las placas que muestres quedan acá.</value>
+    <comment>Pestaña de placas de nombre.</comment>
+  </data>
+  <data name="Musica.Pestana.AgregarAyuda" xml:space="preserve">
+    <value>Agregar audios (mp3, wav, m4a, ogg o flac). También se pueden arrastrar desde el Explorador.</value>
+    <comment>Pestaña de música.</comment>
+  </data>
+  <data name="Musica.Pestana.SubirNombre" xml:space="preserve">
+    <value>Subir el audio elegido</value>
+    <comment>Pestaña de música.</comment>
+  </data>
+  <data name="Musica.Pestana.SubirAyuda" xml:space="preserve">
+    <value>Subir el audio elegido en la lista</value>
+    <comment>Pestaña de música.</comment>
+  </data>
+  <data name="Musica.Pestana.BajarNombre" xml:space="preserve">
+    <value>Bajar el audio elegido</value>
+    <comment>Pestaña de música.</comment>
+  </data>
+  <data name="Musica.Pestana.BajarAyuda" xml:space="preserve">
+    <value>Bajar el audio elegido en la lista</value>
+    <comment>Pestaña de música.</comment>
+  </data>
+  <data name="Musica.Pestana.AZ" xml:space="preserve">
+    <value>A–Z</value>
+    <comment>Pestaña de música.</comment>
+  </data>
+  <data name="Musica.Pestana.OrdenarAyuda" xml:space="preserve">
+    <value>Ordenar toda la lista por nombre</value>
+    <comment>Pestaña de música.</comment>
+  </data>
+  <data name="Musica.Pestana.GuardarNombre" xml:space="preserve">
+    <value>Guardar el audio de YouTube elegido</value>
+    <comment>Pestaña de música.</comment>
+  </data>
+  <data name="Musica.Pestana.GuardarAyuda" xml:space="preserve">
+    <value>Guardar en la computadora el audio de YouTube elegido (🌐), para que funcione sin internet</value>
+    <comment>Pestaña de música.</comment>
+  </data>
+  <data name="Musica.Pestana.QuitarNombre" xml:space="preserve">
+    <value>Quitar el audio elegido</value>
+    <comment>Pestaña de música.</comment>
+  </data>
+  <data name="Musica.Pestana.QuitarAyuda" xml:space="preserve">
+    <value>Quitar el audio elegido de la lista (el archivo no se borra)</value>
+    <comment>Pestaña de música.</comment>
+  </data>
+  <data name="Musica.Pestana.AchicarAyuda" xml:space="preserve">
+    <value>Clic: achicar la lista de audios (o volver a agrandarla)</value>
+    <comment>Pestaña de música.</comment>
+  </data>
+  <data name="Musica.Pestana.ListaNombre" xml:space="preserve">
+    <value>Lista de audios</value>
+    <comment>Pestaña de música.</comment>
+  </data>
+  <data name="Musica.Pestana.ListaAyuda" xml:space="preserve">
+    <value>Doble clic o Enter: reproducir · Supr: quitar de la lista</value>
+    <comment>Pestaña de música.</comment>
+  </data>
+  <data name="Musica.Pestana.YouTubeAyuda" xml:space="preserve">
+    <value>De YouTube: suena por internet. Con 💾 queda guardado en la computadora.</value>
+    <comment>Pestaña de música.</comment>
+  </data>
+  <data name="Musica.Pestana.Vacia" xml:space="preserve">
+    <value>Arrastrá acá tus audios (mp3, wav, m4a, ogg, flac) o tocá </value>
+    <comment>Pestaña de música.</comment>
+  </data>
+  <data name="Musica.Pestana.Repetir" xml:space="preserve">
+    <value>Repetir</value>
+    <comment>Pestaña de música.</comment>
+  </data>
+  <data name="Musica.Pestana.PosicionNombre" xml:space="preserve">
+    <value>Posición del audio</value>
+    <comment>Pestaña de música.</comment>
+  </data>
+  <data name="Musica.Pestana.PosicionAyuda" xml:space="preserve">
+    <value>Arrastrá para moverte dentro del audio</value>
+    <comment>Pestaña de música.</comment>
+  </data>
+  <data name="Musica.Pestana.VolumenAyuda" xml:space="preserve">
+    <value>Volumen de los audios: no cambia el del video ni el de la computadora</value>
+    <comment>Pestaña de música.</comment>
+  </data>
+  <data name="Musica.Pestana.VolumenNombre" xml:space="preserve">
+    <value>Volumen de los audios</value>
+    <comment>Pestaña de música.</comment>
+  </data>
+  <data name="Musica.Pestana.AnteriorNombre" xml:space="preserve">
+    <value>Audio anterior</value>
+    <comment>Pestaña de música.</comment>
+  </data>
+  <data name="Musica.Pestana.AnteriorAyuda" xml:space="preserve">
+    <value>Audio anterior (si ya pasaron unos segundos, vuelve al principio de éste)</value>
+    <comment>Pestaña de música.</comment>
+  </data>
+  <data name="Musica.Pestana.Atrasar" xml:space="preserve">
+    <value>Atrasar 10 segundos</value>
+    <comment>Pestaña de música.</comment>
+  </data>
+  <data name="Musica.Pestana.PausaNombre" xml:space="preserve">
+    <value>Reproducir o pausar el audio</value>
+    <comment>Pestaña de música.</comment>
+  </data>
+  <data name="Musica.Pestana.SiguienteNombre" xml:space="preserve">
+    <value>Audio siguiente</value>
+    <comment>Pestaña de música.</comment>
+  </data>
+  <data name="Tiempos.Pestana.QuedaNombre" xml:space="preserve">
+    <value>Tiempo que queda de la sección</value>
+    <comment>Pestaña de tiempos.</comment>
+  </data>
+  <data name="Tiempos.Pestana.Iniciar" xml:space="preserve">
+    <value> Iniciar</value>
+    <comment>Pestaña de tiempos.</comment>
+  </data>
+  <data name="Tiempos.Pestana.Pausar" xml:space="preserve">
+    <value> Pausar</value>
+    <comment>Pestaña de tiempos.</comment>
+  </data>
+  <data name="Tiempos.Pestana.CeroNombre" xml:space="preserve">
+    <value>Volver a cero</value>
+    <comment>Pestaña de tiempos.</comment>
+  </data>
+  <data name="Tiempos.Pestana.CeroAyuda" xml:space="preserve">
+    <value>Volver al tiempo completo de la sección, detenido</value>
+    <comment>Pestaña de tiempos.</comment>
+  </data>
+  <data name="Tiempos.Pestana.Restar" xml:space="preserve">
+    <value>−1 min</value>
+    <comment>Pestaña de tiempos.</comment>
+  </data>
+  <data name="Tiempos.Pestana.RestarAyuda" xml:space="preserve">
+    <value>Quitar un minuto a lo que queda</value>
+    <comment>Pestaña de tiempos.</comment>
+  </data>
+  <data name="Tiempos.Pestana.SumarAyuda" xml:space="preserve">
+    <value>Darle un minuto más</value>
+    <comment>Pestaña de tiempos.</comment>
+  </data>
+  <data name="Tiempos.Pestana.SiguienteAyuda" xml:space="preserve">
+    <value>Pasar a la sección que sigue (si estaba corriendo, sigue corriendo)</value>
+    <comment>Pestaña de tiempos.</comment>
+  </data>
+  <data name="Tiempos.Pestana.Siguiente" xml:space="preserve">
+    <value>Siguiente </value>
+    <comment>Pestaña de tiempos.</comment>
+  </data>
+  <data name="Tiempos.Pestana.Secciones" xml:space="preserve">
+    <value>SECCIONES DE LA REUNIÓN</value>
+    <comment>Pestaña de tiempos.</comment>
+  </data>
+  <data name="Tiempos.Pestana.SeccionesAyuda" xml:space="preserve">
+    <value>Tocá el círculo para elegir con cuál se trabaja. Cambiá el nombre o los minutos escribiendo.</value>
+    <comment>Pestaña de tiempos.</comment>
+  </data>
+  <data name="Tiempos.Pestana.UsarNombre" xml:space="preserve">
+    <value>Usar esta sección</value>
+    <comment>Pestaña de tiempos.</comment>
+  </data>
+  <data name="Tiempos.Pestana.UsarAyuda" xml:space="preserve">
+    <value>Trabajar con esta sección</value>
+    <comment>Pestaña de tiempos.</comment>
+  </data>
+  <data name="Tiempos.Pestana.Quitar" xml:space="preserve">
+    <value>Quitar la sección</value>
+    <comment>Pestaña de tiempos.</comment>
+  </data>
+  <data name="Tiempos.Pestana.MinutosNombre" xml:space="preserve">
+    <value>Minutos de la sección</value>
+    <comment>Pestaña de tiempos.</comment>
+  </data>
+  <data name="Tiempos.Pestana.MinutosAyuda" xml:space="preserve">
+    <value>Minutos de esta sección</value>
+    <comment>Pestaña de tiempos.</comment>
+  </data>
+  <data name="Tiempos.Pestana.Min" xml:space="preserve">
+    <value>min</value>
+    <comment>Pestaña de tiempos.</comment>
+  </data>
+  <data name="Tiempos.Pestana.NombreNombre" xml:space="preserve">
+    <value>Nombre de la sección</value>
+    <comment>Pestaña de tiempos.</comment>
+  </data>
+  <data name="Tiempos.Pestana.Agregar" xml:space="preserve">
+    <value>＋ Sección</value>
+    <comment>Pestaña de tiempos.</comment>
+  </data>
+  <data name="Tiempos.Pestana.Cronometro" xml:space="preserve">
+    <value>CRONÓMETRO</value>
+    <comment>Pestaña de tiempos.</comment>
+  </data>
+  <data name="Tiempos.Pestana.CronometroAyuda" xml:space="preserve">
+    <value>Cuánto lleva el servicio. Es el mismo que muestra el recuadro «Cronómetro» del escenario.</value>
+    <comment>Pestaña de tiempos.</comment>
+  </data>
+  <data name="Tiempos.Pestana.CronoCeroNombre" xml:space="preserve">
+    <value>Poner el cronómetro en cero</value>
+    <comment>Pestaña de tiempos.</comment>
+  </data>
+  <data name="Tiempos.Pestana.CronoCeroAyuda" xml:space="preserve">
+    <value>Poner el cronómetro en cero (queda detenido)</value>
+    <comment>Pestaña de tiempos.</comment>
+  </data>
+  <data name="Aviso.Pestana.Intro" xml:space="preserve">
+    <value>Aparece en una franja abajo, por encima de todo — incluso con Black puesto.</value>
+    <comment>Pestaña de aviso al pie.</comment>
+  </data>
+  <data name="Aviso.Pestana.FuenteAyuda" xml:space="preserve">
+    <value>Letra del aviso. Vacía: Segoe UI.</value>
+    <comment>Pestaña de aviso al pie.</comment>
+  </data>
+  <data name="Aviso.Pestana.TamanoAyuda" xml:space="preserve">
+    <value>Tamaño de la letra del aviso, de 20 a 160. El de siempre es 54.</value>
+    <comment>Pestaña de aviso al pie.</comment>
+  </data>
+  <data name="Aviso.Pestana.MostrarAyuda" xml:space="preserve">
+    <value>Pone la franja en pantalla</value>
+    <comment>Pestaña de aviso al pie.</comment>
+  </data>
+  <data name="Aviso.Pestana.QuitarAyuda" xml:space="preserve">
+    <value>Saca la franja del aviso</value>
+    <comment>Pestaña de aviso al pie.</comment>
+  </data>
+  <data name="Aviso.Pestana.Ejemplo" xml:space="preserve">
+    <value>Ej: «el auto ABC 123 está con las luces prendidas»</value>
+    <comment>Pestaña de aviso al pie.</comment>
+  </data>
+  <data name="Notas.Pestana.Intro" xml:space="preserve">
+    <value>Sólo se ven en la pantalla de escenario: el guion del predicador, un aviso para la banda. La congregación nunca las ve.</value>
+    <comment>Pestaña de notas.</comment>
+  </data>
+  <data name="Notas.Pestana.MostrarAyuda" xml:space="preserve">
+    <value>Manda las notas a la pantalla de escenario</value>
+    <comment>Pestaña de notas.</comment>
+  </data>
+  <data name="Notas.Pestana.QuitarAyuda" xml:space="preserve">
+    <value>Saca las notas del escenario</value>
+    <comment>Pestaña de notas.</comment>
+  </data>
+  <data name="Notas.Pestana.Ejemplo" xml:space="preserve">
+    <value>Ej: los puntos del mensaje, o «cantamos el coro dos veces»</value>
+    <comment>Pestaña de notas.</comment>
+  </data>
+  <data name="TextoRapido.Pestana.ProyectarAyuda" xml:space="preserve">
+    <value>Manda lo escrito a la pantalla, con el tema de las canciones (teclas Ctrl+Enter)</value>
+    <comment>Pestaña de texto rápido.</comment>
+  </data>
+  <data name="TextoRapido.Pestana.FuenteAyuda" xml:space="preserve">
+    <value>Letra del texto rápido. Vacía: la del tema de las canciones.</value>
+    <comment>Pestaña de texto rápido.</comment>
+  </data>
+  <data name="TextoRapido.Pestana.Ejemplo" xml:space="preserve">
+    <value>Escribí un aviso y proyectalo al instante · Enter hace un renglón nuevo, Ctrl+Enter proyecta</value>
+    <comment>Pestaña de texto rápido.</comment>
+  </data>
+  <data name="Resaltar.Pestana.Intro" xml:space="preserve">
+    <value>Escribí una o varias palabras o frases separadas por ; («gracia; fe») y se pintan al instante en todas las veces que aparecen. También podés marcar con el mouse sobre el LIVE: ahí se resalta sólo esa vez, y con Shift se suman más.</value>
+    <comment>Pestaña de resaltar.</comment>
+  </data>
+  <data name="Resaltar.Pestana.Quitar" xml:space="preserve">
+    <value>Quitar el resaltado</value>
+    <comment>Pestaña de resaltar.</comment>
+  </data>
+  <data name="Resaltar.Pestana.QuitarAyuda" xml:space="preserve">
+    <value>Saca todo el resaltado amarillo del texto proyectado, el escrito acá y el marcado en el LIVE</value>
+    <comment>Pestaña de resaltar.</comment>
+  </data>
+  <data name="Recorrido.Tarjeta.Saltar" xml:space="preserve">
+    <value>Saltar el recorrido</value>
+    <comment>Tarjeta del recorrido.</comment>
+  </data>
+  <data name="Recorrido.Tarjeta.Siguiente" xml:space="preserve">
+    <value>Siguiente</value>
+    <comment>Tarjeta del recorrido.</comment>
+  </data>
+  <data name="Tutorial.Dibujo.EscribiPin" xml:space="preserve">
+    <value>Escribí el PIN</value>
+    <comment>Dibujo del celular en un tutorial.</comment>
+  </data>
+  <data name="Tutorial.Dibujo.Santo" xml:space="preserve">
+    <value>Santo, santo</value>
+    <comment>Dibujo del celular en un tutorial.</comment>
+  </data>
+  <data name="Tutorial.Dibujo.SantoVerso" xml:space="preserve">
+    <value>Santo, santo, santo es el Señor</value>
+    <comment>Dibujo del celular en un tutorial.</comment>
+  </data>
+  <data name="Tutorial.Dibujo.Salida" xml:space="preserve">
+    <value>Salida</value>
+    <comment>Dibujo del celular en un tutorial.</comment>
+  </data>
+  <data name="Recorrido.Paso.SaludoTitulo" xml:space="preserve">
+    <value>Te damos la bienvenida a EcclesiaCast</value>
+    <comment>Recorrido de bienvenida.</comment>
+  </data>
+  <data name="Recorrido.Paso.SaludoTexto" xml:space="preserve">
+    <value>En un minuto te mostramos dónde está cada cosa. Podés saltar el recorrido cuando quieras.</value>
+    <comment>Recorrido de bienvenida.</comment>
+  </data>
+  <data name="Recorrido.Paso.CancionesTitulo" xml:space="preserve">
+    <value>Canciones</value>
+    <comment>Recorrido de bienvenida.</comment>
+  </data>
+  <data name="Recorrido.Paso.CancionesTexto" xml:space="preserve">
+    <value>Buscá por el título o por un pedazo de la letra. Doble clic la proyecta. Con «➕ Agregar» creás una, la buscás en internet o traés las de otro programa.</value>
+    <comment>Recorrido de bienvenida.</comment>
+  </data>
+  <data name="Recorrido.Paso.BibliaTitulo" xml:space="preserve">
+    <value>Biblia</value>
+    <comment>Recorrido de bienvenida.</comment>
+  </data>
+  <data name="Recorrido.Paso.BibliaTexto" xml:space="preserve">
+    <value>Escribí «juan 3:16» o «sal 23» y Enter. Clic en una versión la elige; Ctrl+clic suma una segunda, que sale debajo. Con 📥 Biblias bajás más versiones.</value>
+    <comment>Recorrido de bienvenida.</comment>
+  </data>
+  <data name="Recorrido.Paso.BibliaTextoMac" xml:space="preserve">
+    <value>Escribí «juan 3:16» o «sal 23» y Enter. Clic en una versión la elige; ⌘+clic suma una segunda, que sale debajo. Con 📥 Biblias bajás más versiones.</value>
+    <comment>Recorrido de bienvenida.</comment>
+  </data>
+  <data name="Recorrido.Paso.PlaylistTitulo" xml:space="preserve">
+    <value>La playlist del culto</value>
+    <comment>Recorrido de bienvenida.</comment>
+  </data>
+  <data name="Recorrido.Paso.PlaylistTexto" xml:space="preserve">
+    <value>Arrastrá acá canciones, pasajes y medios en el orden de la reunión. Con las flechas pasás de uno al siguiente sin buscar nada.</value>
+    <comment>Recorrido de bienvenida.</comment>
+  </data>
+  <data name="Recorrido.Paso.DiapositivasTitulo" xml:space="preserve">
+    <value>Diapositivas</value>
+    <comment>Recorrido de bienvenida.</comment>
+  </data>
+  <data name="Recorrido.Paso.DiapositivasTexto" xml:space="preserve">
+    <value>Las partes de lo que elegiste. Un clic pone una en pantalla, y las flechas avanzan y retroceden.</value>
+    <comment>Recorrido de bienvenida.</comment>
+  </data>
+  <data name="Recorrido.Paso.MediosTitulo" xml:space="preserve">
+    <value>Medios</value>
+    <comment>Recorrido de bienvenida.</comment>
+  </data>
+  <data name="Recorrido.Paso.MediosTexto" xml:space="preserve">
+    <value>Imágenes, videos, PDF y PowerPoint, ordenados en pestañas. Van de fondo detrás de la letra o solos en pantalla. Arrastrá archivos acá para sumarlos.</value>
+    <comment>Recorrido de bienvenida.</comment>
+  </data>
+  <data name="Recorrido.Paso.MediosTextoMac" xml:space="preserve">
+    <value>Imágenes, videos y PDF, ordenados en pestañas. Van de fondo detrás de la letra o solos en pantalla. Arrastrá archivos acá para sumarlos.</value>
+    <comment>Recorrido de bienvenida.</comment>
+  </data>
+  <data name="Recorrido.Paso.HerramientasTitulo" xml:space="preserve">
+    <value>Herramientas</value>
+    <comment>Recorrido de bienvenida.</comment>
+  </data>
+  <data name="Recorrido.Paso.HerramientasTexto" xml:space="preserve">
+    <value>Texto rápido para escribir algo al momento, aviso al pie, resaltar palabras, notas para quien predica, música y los tiempos de la reunión.</value>
+    <comment>Recorrido de bienvenida.</comment>
+  </data>
+  <data name="Recorrido.Paso.SalidaTitulo" xml:space="preserve">
+    <value>LIVE y PREVIEW</value>
+    <comment>Recorrido de bienvenida.</comment>
+  </data>
+  <data name="Recorrido.Paso.SalidaTexto" xml:space="preserve">
+    <value>LIVE es lo que ve la congregación ahora. PREVIEW muestra lo que viene, y ESCENARIO lo que ven los músicos.</value>
+    <comment>Recorrido de bienvenida.</comment>
+  </data>
+  <data name="Recorrido.Paso.BotonesTitulo" xml:space="preserve">
+    <value>Botones de pantalla</value>
+    <comment>Recorrido de bienvenida.</comment>
+  </data>
+  <data name="Recorrido.Paso.BotonesTexto" xml:space="preserve">
+    <value>Black tapa todo, Clear saca la letra y deja el fondo, Logo muestra el logo. 🎨 Temas cambia el diseño, 🎭 Escenario prende la pantalla de los músicos y 📱 lo manejás desde el celular.</value>
+    <comment>Recorrido de bienvenida.</comment>
+  </data>
+  <data name="Recorrido.Paso.EnVivoTitulo" xml:space="preserve">
+    <value>Salir en vivo</value>
+    <comment>Recorrido de bienvenida.</comment>
+  </data>
+  <data name="Recorrido.Paso.EnVivoTexto" xml:space="preserve">
+    <value>Elegí en «Salida» el proyector o la pantalla, y apretá «Poner en vivo». Apretar Esc apaga la salida.</value>
+    <comment>Recorrido de bienvenida.</comment>
+  </data>
+  <data name="Recorrido.Paso.FinTitulo" xml:space="preserve">
+    <value>¡Listo!</value>
+    <comment>Recorrido de bienvenida.</comment>
+  </data>
+  <data name="Recorrido.Paso.FinTexto" xml:space="preserve">
+    <value>Lo podés volver a ver cuando quieras en Ayuda → «Recorrido del programa». ¡Que sea de bendición!</value>
+    <comment>Recorrido de bienvenida.</comment>
+  </data>
+  <data name="Recorrido.Tarjeta.Cuenta" xml:space="preserve">
+    <value>{0} de {1}</value>
+    <comment>Recorrido de bienvenida.</comment>
+  </data>
+  <data name="Recorrido.Tarjeta.Empezar" xml:space="preserve">
+    <value>Empezar el recorrido</value>
+    <comment>Recorrido de bienvenida.</comment>
+  </data>
+  <data name="Recorrido.Tarjeta.Terminar" xml:space="preserve">
+    <value>Terminar</value>
+    <comment>Recorrido de bienvenida.</comment>
+  </data>
+  <data name="Recorrido.Tarjeta.AhoraNo" xml:space="preserve">
+    <value>Ahora no</value>
+    <comment>Recorrido de bienvenida.</comment>
+  </data>
+  <data name="Recorrido.Tarjeta.SalirTutorial" xml:space="preserve">
+    <value>Salir del tutorial</value>
+    <comment>Recorrido de bienvenida.</comment>
+  </data>
+  <data name="Biblia.Panel.VistaLista" xml:space="preserve">
+    <value>Vista: Lista. Tocá para pasar a Grilla (los libros como fichas de colores). Escribir una cita («jn 3 16») + Enter funciona en las dos.</value>
+    <comment>Textos puestos por un estilo.</comment>
+  </data>
+  <data name="Biblia.Panel.VistaGrilla" xml:space="preserve">
+    <value>Vista: Grilla. Tocá para pasar a Lista. Escribir una cita («jn 3 16») + Enter funciona en las dos.</value>
+    <comment>Textos puestos por un estilo.</comment>
+  </data>
+  <data name="Biblia.Panel.FichasCortas" xml:space="preserve">
+    <value>Fichas: Gn</value>
+    <comment>Textos puestos por un estilo.</comment>
+  </data>
+  <data name="Biblia.Panel.FichasAmbas" xml:space="preserve">
+    <value>Fichas: Gn + nombre</value>
+    <comment>Textos puestos por un estilo.</comment>
+  </data>
+  <data name="Biblia.Panel.FichasNombre" xml:space="preserve">
+    <value>Fichas: Nombre</value>
+    <comment>Textos puestos por un estilo.</comment>
+  </data>
+  <data name="Biblia.Panel.OcultarCapitulos" xml:space="preserve">
+    <value>▾ Ocultar capítulos</value>
+    <comment>Textos puestos por un estilo.</comment>
+  </data>
+  <data name="Biblia.Panel.MostrarCapitulos" xml:space="preserve">
+    <value>▴ Mostrar capítulos</value>
+    <comment>Textos puestos por un estilo.</comment>
+  </data>
+  <data name="Menu.Proyeccion.Cuenta" xml:space="preserve">
+    <value>Cuenta regresiva…</value>
+    <comment>Textos puestos por un estilo.</comment>
+  </data>
+  <data name="Menu.Proyeccion.CuentaEnMarcha" xml:space="preserve">
+    <value>✔ Cuenta regresiva en marcha… (detener o cambiar)</value>
+    <comment>Textos puestos por un estilo.</comment>
+  </data>
+  <data name="Principal.Salida.Poner" xml:space="preserve">
+    <value>Poner en vivo</value>
+    <comment>Textos puestos por un estilo.</comment>
+  </data>
+  <data name="Principal.Salida.PonerTransmision" xml:space="preserve">
+    <value>Salir al aire en la transmisión</value>
+    <comment>Textos puestos por un estilo.</comment>
+  </data>
+  <data name="Principal.Salida.Apagar" xml:space="preserve">
+    <value>Apagar salida</value>
+    <comment>Textos puestos por un estilo.</comment>
+  </data>
+  <data name="Principal.Salida.ApagarTransmision" xml:space="preserve">
+    <value>Apagar la transmisión</value>
+    <comment>Textos puestos por un estilo.</comment>
+  </data>
+  <data name="Principal.Salida.SoloTransmisionItem" xml:space="preserve">
+    <value>📡 Sólo la transmisión (sin ventana)</value>
+    <comment>Textos puestos por un estilo.</comment>
+  </data>
+  <data name="Principal.Herramientas.Quitar" xml:space="preserve">
+    <value>Quitar</value>
+    <comment>Botón de las pestañas de abajo a la derecha.</comment>
+  </data>
+  <data name="Principal.Salida.EnVentana" xml:space="preserve">
+    <value>⧉ En una ventana</value>
+    <comment>Lista de salidas.</comment>
+  </data>
 </root>

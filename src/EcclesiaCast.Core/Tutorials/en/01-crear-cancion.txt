@@ -1,0 +1,58 @@
+# Translated from ../01-crear-cancion.txt. What is lit and opened («señalar», «abrir», «resaltar»,
+# «dibujo») must stay the same as there.
+titulo: Create a new song
+resumen: Write or paste the lyrics, or bring them from the internet, and project them.
+icono: 🎵
+orden: 1
+
+[paso]
+señalar: LibraryPanel
+abrir: pestana:canciones
+titulo: Start with the songs
+texto: All your songs live here, on the «Songs» tab. Before creating one, try searching for it above: it may already be there.
+
+[paso]
+señalar: SongsAddButton
+abrir: agregar
+titulo: The ➕ Add button
+texto: It opens this menu with four ways: create from scratch, search online, bring from another program or import a file. First, «Create from scratch».
+
+[paso]
+abrir: ventana:editor
+resaltar: TitleBox
+titulo: Give it a title
+texto: The song editor opens, empty. You type the title at the top; the artist and the rights are optional. Doubtful words are underlined in red.
+
+[paso]
+abrir: ventana:editor
+resaltar: LyricsBox
+titulo: Write or paste the lyrics
+texto: This is the lyrics box. Paste them here: each paragraph, separated by a blank line, is one slide. With Chorus, Verse or Bridge, above, a line like [Coro] is written. It is not projected.
+
+[paso]
+señalar: SongsAddButton
+abrir: agregar
+titulo: Or bring it from the internet
+texto: If you don't want to type it, «Search the internet…» finds it by title, artist or a line of the lyrics, and brings it ready to use.
+
+[paso]
+abrir: ventana:buscar
+resaltar: QueryBox
+titulo: Search by title or by a phrase
+texto: Type the title, the artist or a bit of the lyrics you remember, and search. The song you import is saved and works without internet.
+
+[paso]
+abrir: ventana:buscar
+resaltar: ResultsList
+titulo: Choose and check the lyrics
+texto: One click on a result shows its lyrics on the right to review and fix them. When it is right, «Import to library» adds it to your list.
+
+[paso]
+señalar: SongsList
+titulo: It's on your list now
+texto: The new song appears here. One click loads it; double-click projects it from the first slide. With right-click you edit, duplicate or delete it.
+
+[paso]
+señalar: SlidesPanel
+titulo: Look at the slides
+texto: The parts of the song show here. One click puts one on screen, and with the ← → arrows you move forward and back live.

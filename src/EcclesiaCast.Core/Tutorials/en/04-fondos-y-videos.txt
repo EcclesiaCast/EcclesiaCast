@@ -1,0 +1,60 @@
+# Translated from ../04-fondos-y-videos.txt. What is lit and opened («señalar», «abrir», «resaltar»,
+# «dibujo») must stay the same as there.
+titulo: Add backgrounds and videos
+resumen: Background images and videos, folders without sound, continuous and random mode.
+icono: 🖼
+orden: 4
+
+[paso]
+señalar: MediaPanel
+titulo: The media bar
+texto: Your images, videos, PDF and PowerPoint are here, organized in tabs («folders»). They go behind the lyrics or alone on screen.
+texto-mac: Your images, videos and PDF are here, organized in tabs («folders»). They go behind the lyrics or alone on screen.
+
+[paso]
+señalar: MediaAddButton
+titulo: Add your files
+texto: «📥 Add» adds images or videos to the current tab. You can also drag files from File Explorer to this bar and drop them.
+texto-mac: «📥 Add» adds images or videos to the current tab. You can also drag files from the Finder to this bar and drop them.
+
+[paso]
+señalar: MenuBackgrounds
+abrir: menu:MenuBackgrounds
+titulo: More backgrounds, free
+texto: The Backgrounds menu adds your files, downloads background packs and searches Pixabay for free-to-use videos and photos. Once downloaded, they work without internet.
+
+[paso]
+señalar: MediaNewTabButton
+titulo: Organize them in tabs
+texto: With ＋ you create a tab per category: worship backgrounds, announcements, readings. That way you find things fast in the middle of the service.
+
+[paso]
+señalar: MediaTabsList
+titulo: Mute a folder of backgrounds
+texto: If a folder's videos have sound, right-click its tab and «🔇 Mute the tab»: its videos play silently and don't cover the music or the voice. Click again to bring the sound back.
+
+[paso]
+señalar: MediaContinuousCheck
+titulo: Continuous mode
+texto: With «▶▶ continuous», when a video on the tab ends the next one starts, and at the end it goes back to the first. Good for a loop of announcements or backgrounds before the service.
+
+[paso]
+señalar: MediaRandomCheck
+titulo: Random mode
+texto: With «🎲 random per song», each song you project takes a different background from this tab, with no repeats until all have been used. If you pick one by hand, it is kept.
+
+[paso]
+señalar: SongsList
+titulo: A background for a song
+texto: Load a song and, in the media bar, right-click a background and «Use as song background». It is saved for that song.
+
+[paso]
+señalar: ScreenButtons
+titulo: Remove it when needed
+texto: «No background» (F4) removes the background. Clear removes the lyrics and keeps the background; Black covers everything; Logo shows the logo. Use them live with F1, F2 and F3.
+texto-mac: «No background» (⌘4) removes the background. Clear removes the lyrics and keeps the background; Black covers everything; Logo shows the logo. Use them live with ⌘1, ⌘2 and ⌘3.
+
+[paso]
+señalar: PreviewFirstCheck
+titulo: Try a background before using it
+texto: With «Preview before projecting» ticked, one click on a background shows it in PREVIEW behind the marked slide, without changing the screen. Double-click or Enter sets it; so does projecting the slide.

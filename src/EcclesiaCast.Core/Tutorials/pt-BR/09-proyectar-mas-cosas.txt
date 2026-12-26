@@ -1,0 +1,56 @@
+# Translated from ../09-proyectar-mas-cosas.txt. What is lit and opened («señalar», «abrir», «resaltar»,
+# «dibujo») must stay the same as there.
+titulo: Projetar YouTube, web, janelas e mais
+resumen: Os botões embaixo à direita da barra de mídia.
+titulo-mac: YouTube, fundos grátis e um fundo aleatório
+resumen-mac: Os botões embaixo à direita da barra de mídia.
+icono: 🌐
+orden: 9
+
+[paso]
+señalar: MediaButtons
+titulo: Mais coisas para projetar
+texto: À direita da barra de mídia há botões para projetar o que não é um arquivo seu: YouTube, uma página web, imagens da internet, outra janela do computador. Vamos ver um por um.
+texto-mac: À direita da barra de mídia há botões para conseguir mais coisas: trazer um vídeo do YouTube pelo link, procurar vídeos e fotos de uso gratuito ou colocar um fundo aleatório. Vamos ver um por um.
+
+[paso]
+señalar: MediaYouTubeButton
+titulo: ▶ YouTube
+texto: Procure vídeos (não precisa de conta). Pela internet podem aparecer anúncios na tela, salvo com Premium: para o culto escolha «Baixar para usar sem internet».
+
+[paso]
+señalar: MediaLinkButton
+titulo: 🔗 Colar um link do YouTube
+texto: Se você já tem o link, clique em 🔗 e cole: também escolhe se vai pela internet ou é baixado. O que ficou pela internet é baixado depois com clique direito → «Baixar para uso local».
+texto-mac: Se você tem o link de um vídeo do YouTube, clique em 🔗 e cole: o vídeo é baixado no computador e funciona sem internet.
+
+[paso]
+señalar: YouTubeMusicSearch
+abrir: herramienta:TabMusic
+titulo: 🎵 Só a música do YouTube
+texto: Em «Música» você procura no YouTube e toca só o áudio: a tela não muda. ▶ ouve, ➕ adiciona à lista e 💾 salva para usar sem internet.
+
+[paso]
+señalar: MediaWebButton
+titulo: 🌐 Uma página web
+texto: Abre uma página web no quadro central e você projeta: como uma foto do que se vê, ou ao vivo para poder navegar nela.
+
+[paso]
+señalar: MediaImagesButton
+titulo: 🖼 Imagens da internet
+texto: Procura imagens e GIF no Google Imagens. Com clique direito → «Adicionar à mídia», a imagem fica salva na aba atual e funciona sem internet.
+
+[paso]
+señalar: MediaPixabayButton
+titulo: 🎞 Fundos grátis
+texto: Procura no Pixabay vídeos e fotos de fundo de uso gratuito e baixa em uma aba. Você também os encontra no menu Fundos.
+
+[paso]
+señalar: MediaWindowButton
+titulo: 🖥 Outra janela
+texto: Projeta outra janela do computador (um PowerPoint, um player, um navegador) ao vivo, como é vista. Você escolhe a janela em uma lista.
+
+[paso]
+señalar: MediaDiceButton
+titulo: 🎲 Um fundo aleatório
+texto: Coloca um fundo aleatório da aba atual. Não repete nenhum até usar todos. Serve para mudar o ar sem escolher à mão.

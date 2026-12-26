@@ -1,0 +1,51 @@
+# Translated from ../05-obs-vmix.txt. What is lit and opened («señalar», «abrir», «resaltar»,
+# «dibujo») must stay the same as there.
+titulo: Connect to OBS or vMix
+resumen: Send the lyrics to your stream, with a transparent background.
+icono: 📡
+orden: 5
+
+[paso]
+señalar: MenuBroadcast
+abrir: menu:MenuBroadcast
+titulo: Stream menu
+texto: Everything for the stream is here. «Output for OBS or vMix…» gives you the addresses, and «Stream styles…» changes how the lyrics look on video, with their transitions.
+
+[paso]
+abrir: ventana:obs
+resaltar: BroadcastBox
+titulo: Copy the address
+texto: This is the «Output for OBS or vMix…» window. Copy the address: it is a page with just the projected lyrics on a transparent background. No capture card needed.
+
+[paso]
+abrir: ventana:obs
+resaltar: BroadcastBox
+titulo: In OBS
+texto: In OBS add a «Browser» source (Browser Source), paste the address into URL and set your stream size, for example 1920×1080. The lyrics sit on top of the camera.
+
+[paso]
+abrir: ventana:obs
+resaltar: BroadcastBox
+titulo: In vMix
+texto: In vMix click Add Input → Web Browser, paste the address and adjust the size. If your program doesn't handle transparency, add &fondo=negro at the end of the address.
+
+[paso]
+señalar: OutputCombo
+titulo: For the stream only
+texto: If you have no projector, in «Output» choose «📡 Stream only (no window)». No window opens: the lyrics go only to OBS or vMix, and the button becomes «Go on air on the stream».
+
+[paso]
+señalar: ScreenButtons
+titulo: Black, Clear and Logo
+texto: The stream follows what you project: with Clear, Black or Logo the lyrics disappear from the video just like on the projector.
+
+[paso]
+señalar: MediaStreamCheck
+titulo: Choose which announcements go out
+texto: At first no announcement goes out. Tick «📡» on each media tab you want to see in OBS. Quick text and the ticker have theirs where you type them; the countdown, under «Where it goes» in its window.
+texto-mac: At first no announcement goes out. Tick «📡» on each media tab you want to see in OBS. Quick text and the ticker have theirs where you type them; the countdown, under «Where it goes» in its tab.
+
+[paso]
+señalar: LivePanel
+titulo: Test it before the service
+texto: Project a song and check in OBS or vMix that the lyrics appear. LIVE is the projector; the STREAM tab next to it shows the same thing OBS sees.

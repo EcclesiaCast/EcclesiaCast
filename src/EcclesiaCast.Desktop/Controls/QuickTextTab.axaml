@@ -13,24 +13,24 @@
              x:DataType="vm:MainViewModel">
     <DockPanel>
         <Button Name="QuickTextButton" DockPanel.Dock="Bottom"
-                Content="Proyectar ▶" controls:ShortcutHint.Text="{controls:Keys 'Ctrl+Enter'}"
+                Content="{t:T Medios.Ventana.Proyectar}" controls:ShortcutHint.Text="{controls:Keys 'Ctrl+Enter'}"
                 Theme="{StaticResource AccentButton}"
                 Command="{Binding GoLiveCommand}"
                 HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
                 Margin="12,8,12,12" Padding="10,8"
-                ToolTip.Tip="{controls:Keys 'Manda lo escrito a la pantalla, con el tema de las canciones (teclas Ctrl+Enter)'}"/>
+                ToolTip.Tip="{t:T TextoRapido.Pestana.ProyectarAyuda}"/>
         <CheckBox Name="QuickTextStreamBox" DockPanel.Dock="Bottom"
                   Content="{t:T Transmision.Casilla}"
                   IsChecked="{Binding StreamQuickText}"
                   FontSize="12" Margin="12,8,12,0"
                   ToolTip.Tip="{t:T Transmision.Casilla.TextoRapido}"/>
         <StackPanel DockPanel.Dock="Top" Margin="12,0,12,10">
-            <TextBlock Text="Tipografía" Foreground="{StaticResource MutedBrush}"
+            <TextBlock Text="{t:T Temas.Editor.Tipografia}" Foreground="{StaticResource MutedBrush}"
                        FontSize="11" Margin="0,0,0,4"/>
             <ComboBox Name="QuickTextFontBox" IsEditable="True" FontSize="12" HorizontalAlignment="Stretch"
                       ItemsSource="{Binding SystemFonts}"
                       Text="{Binding QuickTextFont, Mode=TwoWay}"
-                      ToolTip.Tip="Letra del texto rápido. Vacía: la del tema de las canciones."/>
+                      ToolTip.Tip="{t:T TextoRapido.Pestana.FuenteAyuda}"/>
         </StackPanel>
         <TextBox Name="QuickTextBox" AcceptsReturn="True" TextWrapping="Wrap"
                  ScrollViewer.VerticalScrollBarVisibility="Auto"
@@ -39,7 +39,7 @@
                  VerticalContentAlignment="Top"
                  Margin="12,0,12,0"
                  Padding="8,6" FontSize="14"
-                 ToolTip.Tip="{controls:Keys 'Escribí un aviso y proyectalo al instante · Enter hace un renglón nuevo, Ctrl+Enter proyecta'}">
+                 ToolTip.Tip="{t:T TextoRapido.Pestana.Ejemplo}">
             <TextBox.KeyBindings>
                 <KeyBinding Gesture="{OnPlatform Ctrl+Enter, macOS=Meta+Enter}" Command="{Binding GoLiveCommand}"/>
             </TextBox.KeyBindings>

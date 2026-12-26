@@ -1,0 +1,66 @@
+# Translated from ../11-durante-la-reunion.txt. What is lit and opened («señalar», «abrir», «resaltar»,
+# «dibujo») must stay the same as there.
+titulo: During the service
+resumen: Highlighting words, notes for the stage and timing control.
+icono: ⏱
+orden: 11
+
+[paso]
+señalar: ToolsTabs
+titulo: Three helpers for the service
+texto: «Highlight» marks words in what is projected. «Notes» and «Times» help those up front. All three are at the bottom right; let's see them one by one.
+
+[paso]
+señalar: HighlightBox
+abrir: herramienta:TabHighlight
+titulo: Highlight a word
+texto: With something already projected, type a word or phrase: it is painted instantly everywhere it appears. For several, separate with ; («grace; faith»).
+
+[paso]
+señalar: LiveView
+abrir: herramienta:TabHighlight
+titulo: Or mark with the mouse
+texto: On LIVE, click a word or drag over a phrase: only that one is highlighted. With Shift you add another mark. Clicking a marked one removes it.
+
+[paso]
+señalar: HighlightClearButton
+abrir: herramienta:TabHighlight
+titulo: Remove the highlight
+texto: «Remove highlight» clears all marks. They also clear by themselves when you move to another slide.
+
+[paso]
+señalar: StageNotesBox
+abrir: herramienta:TabNotes
+titulo: Notes
+texto: Write the points of the message or a note for the band. They show only on the stage screen: the congregation never sees them.
+
+[paso]
+señalar: StageNotesButtons
+abrir: herramienta:TabNotes
+titulo: Send them to the stage
+texto: «Show» (or Ctrl+Enter) sends them; if you change them, click it again. «Remove» takes them off. They show in a stage layout with notes, like «Predicador».
+texto-mac: «Show» (or ⌘+Enter) sends them; if you change them, click it again. «Remove» takes them off. They show in a stage layout with notes, like «Predicador».
+
+[paso]
+señalar: StageButton
+abrir: herramienta:TabNotes
+titulo: The stage screen
+texto: «🎭 Stage» turns it on. With the ▾ next to it you choose the layout («Predicador», for example), the screen it goes to, and you can edit the stages.
+
+[paso]
+señalar: SectionsList
+abrir: herramienta:TabTimes
+titulo: Times: the parts
+texto: Give each part a name and minutes. The circle picks which one you work with, ▲ and ▼ move it, ✕ removes it and «＋ Section» adds another.
+
+[paso]
+señalar: SectionTimerButtons
+abrir: herramienta:TabTimes
+titulo: Run the clock
+texto: ▶ starts or pauses, ⟲ resets to the total, ±1 min adjusts and «Next ⏭» changes part. Past the time it turns red. To see it on stage, add the «Timer» box.
+
+[paso]
+señalar: StopwatchRow
+abrir: herramienta:TabTimes
+titulo: The stopwatch
+texto: It counts since you opened the program: reset it with ⟲ when the service starts and click «▶ Start». The «Predicador» stage shows it.

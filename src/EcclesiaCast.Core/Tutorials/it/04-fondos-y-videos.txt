@@ -1,0 +1,60 @@
+# Translated from ../04-fondos-y-videos.txt. What is lit and opened («señalar», «abrir», «resaltar»,
+# «dibujo») must stay the same as there.
+titulo: Mettere sfondi e video
+resumen: Immagini e video di sfondo, cartelle senza audio, modalità continua e casuale.
+icono: 🖼
+orden: 4
+
+[paso]
+señalar: MediaPanel
+titulo: La barra dei media
+texto: Qui ci sono le tue immagini, i video, PDF e PowerPoint, ordinati in schede («cartelle»). Vanno di sfondo dietro il testo o da soli sullo schermo.
+texto-mac: Qui ci sono le tue immagini, i video e i PDF, ordinati in schede («cartelle»). Vanno di sfondo dietro il testo o da soli sullo schermo.
+
+[paso]
+señalar: MediaAddButton
+titulo: Aggiungi i tuoi file
+texto: «📥 Aggiungi» porta immagini o video nella scheda attuale. Puoi anche trascinare i file da Esplora file a questa barra e rilasciarli.
+texto-mac: «📥 Aggiungi» porta immagini o video nella scheda attuale. Puoi anche trascinare i file dal Finder a questa barra e rilasciarli.
+
+[paso]
+señalar: MenuBackgrounds
+abrir: menu:MenuBackgrounds
+titulo: Altri sfondi, gratis
+texto: Il menu Sfondi aggiunge i tuoi file, scarica pacchetti di sfondi da internet e cerca su Pixabay video e foto utilizzabili senza pagare. Una volta scaricati, funzionano senza internet.
+
+[paso]
+señalar: MediaNewTabButton
+titulo: Ordinali in schede
+texto: Con ＋ crei una scheda per categoria: sfondi per la lode, annunci, letture. Così trovi tutto in fretta a metà culto.
+
+[paso]
+señalar: MediaTabsList
+titulo: Silenziare una cartella di sfondi
+texto: Se i video di una cartella hanno l'audio, clic destro sulla scheda e «🔇 Silenzia la scheda»: i suoi video vanno muti e non coprono la musica né la voce. Un altro clic e l'audio torna.
+
+[paso]
+señalar: MediaContinuousCheck
+titulo: Modalità continua
+texto: Con «▶▶ continua», quando un video della scheda finisce parte il successivo, e alla fine torna al primo. Serve per un ciclo di annunci o sfondi prima del culto.
+
+[paso]
+señalar: MediaRandomCheck
+titulo: Modalità casuale
+texto: Con «🎲 casuale per canto», ogni canto proiettato prende uno sfondo diverso di questa scheda, senza ripetere finché non li ha usati tutti. Se ne scegli uno a mano, viene rispettato.
+
+[paso]
+señalar: SongsList
+titulo: Uno sfondo per un canto
+texto: Carica un canto e, nella barra dei media, clic destro su uno sfondo e «Usa come sfondo del canto». Resta salvato per quel canto.
+
+[paso]
+señalar: ScreenButtons
+titulo: Toglilo quando serve
+texto: «Senza sfondo» (F4) toglie lo sfondo. Clear toglie il testo e lascia lo sfondo; Black copre tutto; Logo mostra il logo. Si usano in diretta con F1, F2 e F3.
+texto-mac: «Senza sfondo» (⌘4) toglie lo sfondo. Clear toglie il testo e lascia lo sfondo; Black copre tutto; Logo mostra il logo. Si usano in diretta con ⌘1, ⌘2 e ⌘3.
+
+[paso]
+señalar: PreviewFirstCheck
+titulo: Prova uno sfondo prima di metterlo
+texto: Con «Anteprima prima di proiettare» spuntato, un clic su uno sfondo lo mostra in PREVIEW dietro la diapositiva segnata, senza cambiare lo schermo. Doppio clic o Invio lo mette; anche proiettare la diapositiva.

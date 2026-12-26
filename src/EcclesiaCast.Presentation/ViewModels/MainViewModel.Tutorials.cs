@@ -1,6 +1,7 @@
 using EcclesiaCast.Core.Ui;
 using EcclesiaCast.Presentation.Remote;
 using EcclesiaCast.Presentation.Services;
+using EcclesiaCast.Presentation.Strings;
 
 namespace EcclesiaCast.Presentation.ViewModels;
 
@@ -13,10 +14,10 @@ public sealed partial class MainViewModel
 {
     /// <summary>The tutorials that ship with the program plus any <c>.txt</c> in «Tutoriales» inside the data folder.</summary>
     public IReadOnlyList<Tutorial> LoadTutorials() =>
-        TutorialFile.LoadAll(Path.Combine(_paths.DataFolder, "Tutoriales"));
+        TutorialFile.LoadAll(Path.Combine(_paths.DataFolder, "Tutoriales"), UiLanguage.Current);
 
     /// <summary>The welcome tour as this system reads it (see <see cref="TourParts.ForSystem"/>).</summary>
-    public IReadOnlyList<TourStep> WelcomeStepsHere() => TourParts.ForSystem(WelcomeTour.Steps, _platformInfo.System);
+    public IReadOnlyList<TourStep> WelcomeStepsHere() => TourParts.ForSystem([.. WelcomeTour.Steps.Select(CoreTexts.WelcomeStep)], _platformInfo.System);
 
     /// <summary>The title and summary of a tutorial for its row in Ayuda.</summary>
     public (string Title, string Summary) CardOfTutorial(Tutorial tutorial) => TourParts.CardOf(tutorial, _platformInfo.System);
