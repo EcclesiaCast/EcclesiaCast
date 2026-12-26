@@ -8046,4 +8046,300 @@ Las direcciones de OBS y vMix no se tocan: tienen su propio PIN.</value>
     <value>Nueva diapositiva después de esta…</value>
     <comment>Menú de clic derecho de una diapositiva.</comment>
   </data>
+  <data name="DisenoCancion.LetraDeLaCancion" xml:space="preserve">
+    <value>Letra de la canción</value>
+    <comment>Editor de diseño de una canción.</comment>
+  </data>
+  <data name="DisenoCancion.CuadroNumero" xml:space="preserve">
+    <value>Cuadro {0}</value>
+    <comment>Editor de diseño de una canción. {0}: index + 1.</comment>
+  </data>
+  <data name="Canciones.Editor.TemaPrincipal" xml:space="preserve">
+    <value>(Tema principal)</value>
+    <comment>Editor de canciones.</comment>
+  </data>
+  <data name="Canciones.Editor.TemaPropio" xml:space="preserve">
+    <value>(Tema propio de esta canción)</value>
+    <comment>Editor de canciones.</comment>
+  </data>
+  <data name="Canciones.Editor.TituloEditar" xml:space="preserve">
+    <value>Editar canción</value>
+    <comment>Editor de canciones.</comment>
+  </data>
+  <data name="Canciones.Editor.TituloNueva" xml:space="preserve">
+    <value>Nueva canción</value>
+    <comment>Editor de canciones.</comment>
+  </data>
+  <data name="Canciones.Editor.FaltaTitulo" xml:space="preserve">
+    <value>La canción necesita un título.</value>
+    <comment>Editor de canciones.</comment>
+  </data>
+  <data name="Canciones.Editor.LetraVacia" xml:space="preserve">
+    <value>La letra está vacía.</value>
+    <comment>Editor de canciones.</comment>
+  </data>
+  <data name="Canciones.Traer.BibliotecaSinDescargar" xml:space="preserve">
+    <value>{0}  ·  {1} canción(es)  ·  ☁ {2} sin descargar</value>
+    <comment>Traer canciones de otro programa. {0}: title. {1}: songCount. {2}: cloudOnlyCount.</comment>
+  </data>
+  <data name="Canciones.Traer.Biblioteca" xml:space="preserve">
+    <value>{0}  ·  {1} canción(es)</value>
+    <comment>Traer canciones de otro programa. {0}: title. {1}: songCount.</comment>
+  </data>
+  <data name="Canciones.Traer.Finder" xml:space="preserve">
+    <value>el Finder</value>
+    <comment>Traer canciones de otro programa. Entra en «Abrir la carpeta en {0}».</comment>
+  </data>
+  <data name="Canciones.Traer.Explorador" xml:space="preserve">
+    <value>el Explorador</value>
+    <comment>Traer canciones de otro programa. Entra en «Abrir la carpeta en {0}».</comment>
+  </data>
+  <data name="Canciones.Traer.CancionesEncontradas" xml:space="preserve">
+    <value>CANCIONES ENCONTRADAS</value>
+    <comment>Traer canciones de otro programa.</comment>
+  </data>
+  <data name="Canciones.Traer.BibliotecasEncontradas" xml:space="preserve">
+    <value>BIBLIOTECAS ENCONTRADAS</value>
+    <comment>Traer canciones de otro programa.</comment>
+  </data>
+  <data name="Canciones.Traer.Ilegible" xml:space="preserve">
+    <value>(canción ilegible)</value>
+    <comment>Traer canciones de otro programa.</comment>
+  </data>
+  <data name="Canciones.Traer.NoEncontre" xml:space="preserve">
+    <value>No encontré {0} en esta computadora.</value>
+    <comment>Traer canciones de otro programa. {0}: SourceName.</comment>
+  </data>
+  <data name="Canciones.Traer.OtraCarpetaPro" xml:space="preserve">
+    <value>Si tus canciones están en otra carpeta (un disco externo, una copia de otra máquina), buscala con «Elegir carpeta…». Sirve tanto la carpeta ProPresenter entera como una biblioteca suelta llena de archivos .pro.</value>
+    <comment>Traer canciones de otro programa.</comment>
+  </data>
+  <data name="Canciones.Traer.OtraCarpetaEasy" xml:space="preserve">
+    <value>Si tus canciones están en otra carpeta (una copia, otra computadora), buscala con «Elegir carpeta…»: la que tiene los archivos Songs.db y SongWords.db (en EasyWorship es «Databases\Data»).</value>
+    <comment>Traer canciones de otro programa.</comment>
+  </data>
+  <data name="Canciones.Traer.Encontre" xml:space="preserve">
+    <value>Encontré {0} canción(es) en {1} biblioteca(s) de {2}. ¿Las importo todas?</value>
+    <comment>Traer canciones de otro programa. {0}: total. {1}: Rows.Count. {2}: SourceName.</comment>
+  </data>
+  <data name="Canciones.Traer.Vacias" xml:space="preserve">
+    <value>Encontré {0}, pero sus bibliotecas están vacías.</value>
+    <comment>Traer canciones de otro programa. {0}: SourceName.</comment>
+  </data>
+  <data name="Canciones.Traer.OtroLadoPro" xml:space="preserve">
+    <value>Si tus canciones están en otro lado (un disco externo, una copia), elegí la carpeta a mano</value>
+    <comment>Traer canciones de otro programa.</comment>
+  </data>
+  <data name="Canciones.Traer.OtroLadoEasy" xml:space="preserve">
+    <value>Si tus canciones están en otro lado (una copia, otra computadora), elegí la carpeta que tiene Songs.db y SongWords.db</value>
+    <comment>Traer canciones de otro programa.</comment>
+  </data>
+  <data name="Canciones.Traer.HolyricsEncontre" xml:space="preserve">
+    <value>Encontré {0} canción(es) en Holyrics. Marcá las que querés importar.</value>
+    <comment>Traer canciones de otro programa. {0}: total.</comment>
+  </data>
+  <data name="Canciones.Traer.HolyricsSinCanciones" xml:space="preserve">
+    <value>Ese archivo no tiene canciones.</value>
+    <comment>Traer canciones de otro programa.</comment>
+  </data>
+  <data name="Canciones.Traer.HolyricsElegi" xml:space="preserve">
+    <value>Elegí los archivos que guardaste desde Holyrics.</value>
+    <comment>Traer canciones de otro programa.</comment>
+  </data>
+  <data name="Canciones.Traer.HolyricsPasos" xml:space="preserve">
+    <value>Holyrics guarda sus canciones cifradas, así que se traen desde un archivo que Holyrics mismo guarda:
+1. En Holyrics, entrá en Canción → Exportar → «Exportación en lote…».
+2. Elegí las canciones (la flecha → las pasa a la derecha), tipo JSON, y tocá Guardar.
+3. Acá abajo tocá «Abrir archivos…» y elegí ese archivo.
+También sirven los .json y .txt de una sola canción (Archivo → Guardar → Canción).</value>
+    <comment>Traer canciones de otro programa.</comment>
+  </data>
+  <data name="Canciones.Traer.HolyricsTitulo" xml:space="preserve">
+    <value>Canciones guardadas desde Holyrics</value>
+    <comment>Traer canciones de otro programa. Título del selector de archivos.</comment>
+  </data>
+  <data name="Canciones.Traer.HolyricsFiltro" xml:space="preserve">
+    <value>Canciones de Holyrics (*.json;*.txt)</value>
+    <comment>Traer canciones de otro programa.</comment>
+  </data>
+  <data name="Canciones.Traer.HolyricsNada" xml:space="preserve">
+    <value>No encontré canciones en ese archivo. Tiene que ser un .json o .txt guardado desde Holyrics.</value>
+    <comment>Traer canciones de otro programa.</comment>
+  </data>
+  <data name="Canciones.Traer.HolyricsUnArchivo" xml:space="preserve">
+    <value>Archivo de Holyrics: {0}</value>
+    <comment>Traer canciones de otro programa. {0}: Path.GetFileName(paths[0]).</comment>
+  </data>
+  <data name="Canciones.Traer.HolyricsVarios" xml:space="preserve">
+    <value>{0} archivos de Holyrics</value>
+    <comment>Traer canciones de otro programa. {0}: paths.Count.</comment>
+  </data>
+  <data name="Canciones.Traer.NoSeLeyo" xml:space="preserve">
+    <value>  ·  no se pudo leer: {0}</value>
+    <comment>Traer canciones de otro programa. {0}: string.Join(", ", failed).</comment>
+  </data>
+  <data name="Canciones.Traer.CarpetaPro" xml:space="preserve">
+    <value>Carpeta de ProPresenter (o una biblioteca suelta)</value>
+    <comment>Traer canciones de otro programa.</comment>
+  </data>
+  <data name="Canciones.Traer.CarpetaEasy" xml:space="preserve">
+    <value>Carpeta de EasyWorship con Songs.db y SongWords.db (Databases\Data)</value>
+    <comment>Traer canciones de otro programa.</comment>
+  </data>
+  <data name="Canciones.Traer.NubeAlgunas" xml:space="preserve">
+    <value>{0} de esas canciones están en OneDrive y todavía no bajaron a esta computadora. Así como están no se pueden leer.
+
+Abrí la carpeta en {1}, hacé clic derecho sobre ella y elegí «Conservar siempre en este dispositivo». Esperá a que termine de bajar (el ícono pasa de nube ☁ a tilde verde ✓) y volvé a intentar.</value>
+    <comment>Traer canciones de otro programa. {0}: cloudOnly. {1}: FileBrowser.</comment>
+  </data>
+  <data name="Canciones.Traer.ImportarTodas" xml:space="preserve">
+    <value>{0} canción(es) en {1} biblioteca(s). ¿Las importo todas?</value>
+    <comment>Traer canciones de otro programa. {0}: Total(Source). {1}: Rows.Count.</comment>
+  </data>
+  <data name="Canciones.Traer.SinPro" xml:space="preserve">
+    <value>En esa carpeta no hay archivos .pro de ProPresenter.</value>
+    <comment>Traer canciones de otro programa.</comment>
+  </data>
+  <data name="Canciones.Traer.SinEasy" xml:space="preserve">
+    <value>En esa carpeta no están los archivos Songs.db y SongWords.db de EasyWorship.</value>
+    <comment>Traer canciones de otro programa.</comment>
+  </data>
+  <data name="Canciones.Traer.MarcaCancion" xml:space="preserve">
+    <value>Marcá al menos una canción.</value>
+    <comment>Traer canciones de otro programa.</comment>
+  </data>
+  <data name="Canciones.Traer.MarcaBiblioteca" xml:space="preserve">
+    <value>Marcá al menos una biblioteca.</value>
+    <comment>Traer canciones de otro programa.</comment>
+  </data>
+  <data name="Canciones.Traer.Leyendo" xml:space="preserve">
+    <value>Leyendo las bibliotecas de {0}…</value>
+    <comment>Traer canciones de otro programa. {0}: SourceName.</comment>
+  </data>
+  <data name="Canciones.Traer.Importando" xml:space="preserve">
+    <value>Importando {0} de {1}: {2}</value>
+    <comment>Traer canciones de otro programa. {0}: i + 1. {1}: items.Count. {2}: item.Label.</comment>
+  </data>
+  <data name="Canciones.Traer.Importadas" xml:space="preserve">
+    <value>{0} canciones importadas de {1}</value>
+    <comment>Traer canciones de otro programa. {0}: imported. {1}: SourceName.</comment>
+  </data>
+  <data name="Canciones.Traer.ConError" xml:space="preserve">
+    <value>{0} con error (ver el log)</value>
+    <comment>Traer canciones de otro programa. {0}: failed.</comment>
+  </data>
+  <data name="Canciones.Traer.NubeTodas" xml:space="preserve">
+    <value>Las {0} canciones están en OneDrive y todavía no bajaron a esta computadora.
+
+Abrí la carpeta en {1}, clic derecho sobre ella → «Conservar siempre en este dispositivo», esperá a que termine de bajar y volvé a intentar.</value>
+    <comment>Traer canciones de otro programa. {0}: cloudOnly. {1}: FileBrowser.</comment>
+  </data>
+  <data name="Canciones.Traer.TodasRepetidas" xml:space="preserve">
+    <value>Todas ya estaban en tu biblioteca y las descartaste.</value>
+    <comment>Traer canciones de otro programa.</comment>
+  </data>
+  <data name="Canciones.Traer.NingunaLegible" xml:space="preserve">
+    <value>No se pudo leer ninguna. El detalle está en el registro de la aplicación.</value>
+    <comment>Traer canciones de otro programa.</comment>
+  </data>
+  <data name="Canciones.Traer.NingunaImportada" xml:space="preserve">
+    <value>No se importó ninguna canción</value>
+    <comment>Traer canciones de otro programa.</comment>
+  </data>
+  <data name="Canciones.Importar.AbrirCarpeta" xml:space="preserve">
+    <value>Abrir la carpeta en {0}</value>
+    <comment>Traer canciones de otro programa.</comment>
+  </data>
+  <data name="Escenario.Disenador.EnUsoMarca" xml:space="preserve">
+    <value>{0}  ·  en uso</value>
+    <comment>Diseñador de la pantalla de escenario. {0}: layout.Name.</comment>
+  </data>
+  <data name="Escenario.Disenador.SeUsa" xml:space="preserve">
+    <value>En la pantalla de escenario se usa: «{0}». Se cambia también desde el ▾ junto al botón Escenario.</value>
+    <comment>Diseñador de la pantalla de escenario. {0}: InUse.Name.</comment>
+  </data>
+  <data name="Escenario.Disenador.Nuevo" xml:space="preserve">
+    <value>Nuevo escenario</value>
+    <comment>Diseñador de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Disenador.Nombre" xml:space="preserve">
+    <value>Nombre del escenario</value>
+    <comment>Diseñador de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Disenador.AlMenosUno" xml:space="preserve">
+    <value>Tiene que quedar al menos un escenario.</value>
+    <comment>Diseñador de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Disenador.Eliminar" xml:space="preserve">
+    <value>¿Eliminar el escenario «{0}»?</value>
+    <comment>Diseñador de la pantalla de escenario. {0}: Current.Name.</comment>
+  </data>
+  <data name="Escenario.Cuadro.Palabras" xml:space="preserve">
+    <value>Las palabras que están en pantalla ahora. Durante una cuenta regresiva muestra la cuenta.</value>
+    <comment>Diseñador de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Cuadro.Siguiente" xml:space="preserve">
+    <value>La diapositiva que sigue, para que los cantantes se preparen.</value>
+    <comment>Diseñador de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Cuadro.Hora" xml:space="preserve">
+    <value>La hora de la computadora.</value>
+    <comment>Diseñador de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Cuadro.Servicio" xml:space="preserve">
+    <value>Cuánto lleva el servicio. Se maneja desde la pestaña Tiempos o el menú Proyección.</value>
+    <comment>Diseñador de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Cuadro.Cuenta" xml:space="preserve">
+    <value>Lo que falta de la cuenta regresiva que se proyecta antes de empezar. Queda vacío si no hay ninguna corriendo.</value>
+    <comment>Diseñador de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Cuadro.Seccion" xml:space="preserve">
+    <value>Lo que le queda a la sección en marcha (pestaña Tiempos). Pasado el tiempo sigue contando en negativo y se pone en rojo.</value>
+    <comment>Diseñador de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Cuadro.Notas" xml:space="preserve">
+    <value>Las notas que escribís en la pestaña Notas. La congregación nunca las ve.</value>
+    <comment>Diseñador de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Cuadro.Nombre" xml:space="preserve">
+    <value>El nombre de lo que está en vivo: «Coro», «Juan 3:16».</value>
+    <comment>Diseñador de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Cuadro.TextoFijo" xml:space="preserve">
+    <value>Un texto que no cambia: un título o un recordatorio.</value>
+    <comment>Diseñador de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Cuadro.Aviso" xml:space="preserve">
+    <value>El aviso al pie, el mismo que ve la congregación. Sólo aparece mientras hay uno.</value>
+    <comment>Diseñador de la pantalla de escenario.</comment>
+  </data>
+  <data name="Escenario.Cuadro.Proyectado" xml:space="preserve">
+    <value>Exactamente lo que se proyecta, con su fondo. El tamaño de letra no cuenta acá.</value>
+    <comment>Diseñador de la pantalla de escenario.</comment>
+  </data>
+  <data name="Papelera.Cancion" xml:space="preserve">
+    <value>Canción: </value>
+    <comment>Papelera. Comienzo de una entrada que es una canción; sigue el título (el espacio va incluido).</comment>
+  </data>
+  <data name="Papelera.Tema" xml:space="preserve">
+    <value>Tema: </value>
+    <comment>Papelera. Comienzo de una entrada que es un tema; sigue el nombre.</comment>
+  </data>
+  <data name="Papelera.BorradaEl" xml:space="preserve">
+    <value>Borrada el {0:dd/MM/yyyy HH:mm} · </value>
+    <comment>Papelera. {0}: fecha y hora.</comment>
+  </data>
+  <data name="Papelera.Hoy" xml:space="preserve">
+    <value>se borra del todo hoy</value>
+    <comment>Papelera.</comment>
+  </data>
+  <data name="Papelera.UnDia" xml:space="preserve">
+    <value>queda 1 día</value>
+    <comment>Papelera.</comment>
+  </data>
+  <data name="Papelera.Dias" xml:space="preserve">
+    <value>quedan {0} días</value>
+    <comment>Papelera.</comment>
+  </data>
 </root>

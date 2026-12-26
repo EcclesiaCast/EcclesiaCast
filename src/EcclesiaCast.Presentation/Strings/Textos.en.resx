@@ -6563,4 +6563,228 @@ The OBS and vMix addresses aren't touched: they have their own PIN.</value>
   <data name="Diapositivas.Menu.NuevaDespues" xml:space="preserve">
     <value>New slide after this one…</value>
   </data>
+  <data name="DisenoCancion.LetraDeLaCancion" xml:space="preserve">
+    <value>Song lyrics</value>
+  </data>
+  <data name="DisenoCancion.CuadroNumero" xml:space="preserve">
+    <value>Box {0}</value>
+  </data>
+  <data name="Canciones.Editor.TemaPrincipal" xml:space="preserve">
+    <value>(Main theme)</value>
+  </data>
+  <data name="Canciones.Editor.TemaPropio" xml:space="preserve">
+    <value>(This song's own theme)</value>
+  </data>
+  <data name="Canciones.Editor.TituloEditar" xml:space="preserve">
+    <value>Edit song</value>
+  </data>
+  <data name="Canciones.Editor.TituloNueva" xml:space="preserve">
+    <value>New song</value>
+  </data>
+  <data name="Canciones.Editor.FaltaTitulo" xml:space="preserve">
+    <value>The song needs a title.</value>
+  </data>
+  <data name="Canciones.Editor.LetraVacia" xml:space="preserve">
+    <value>The lyrics are empty.</value>
+  </data>
+  <data name="Canciones.Traer.BibliotecaSinDescargar" xml:space="preserve">
+    <value>{0}  ·  {1} song(s)  ·  ☁ {2} not downloaded</value>
+  </data>
+  <data name="Canciones.Traer.Biblioteca" xml:space="preserve">
+    <value>{0}  ·  {1} song(s)</value>
+  </data>
+  <data name="Canciones.Traer.Finder" xml:space="preserve">
+    <value>Finder</value>
+  </data>
+  <data name="Canciones.Traer.Explorador" xml:space="preserve">
+    <value>File Explorer</value>
+  </data>
+  <data name="Canciones.Traer.CancionesEncontradas" xml:space="preserve">
+    <value>SONGS FOUND</value>
+  </data>
+  <data name="Canciones.Traer.BibliotecasEncontradas" xml:space="preserve">
+    <value>LIBRARIES FOUND</value>
+  </data>
+  <data name="Canciones.Traer.Ilegible" xml:space="preserve">
+    <value>(unreadable song)</value>
+  </data>
+  <data name="Canciones.Traer.NoEncontre" xml:space="preserve">
+    <value>I didn't find {0} on this computer.</value>
+  </data>
+  <data name="Canciones.Traer.OtraCarpetaPro" xml:space="preserve">
+    <value>If your songs are in another folder (an external drive, a copy from another machine), find it with “Choose folder…”. Either the whole ProPresenter folder or a single library full of .pro files works.</value>
+  </data>
+  <data name="Canciones.Traer.OtraCarpetaEasy" xml:space="preserve">
+    <value>If your songs are in another folder (a copy, another computer), find it with “Choose folder…”: the one with the Songs.db and SongWords.db files (in EasyWorship it's “Databases\\Data”).</value>
+  </data>
+  <data name="Canciones.Traer.Encontre" xml:space="preserve">
+    <value>I found {0} song(s) in {1} library(ies) from {2}. Import them all?</value>
+  </data>
+  <data name="Canciones.Traer.Vacias" xml:space="preserve">
+    <value>I found {0}, but its libraries are empty.</value>
+  </data>
+  <data name="Canciones.Traer.OtroLadoPro" xml:space="preserve">
+    <value>If your songs are somewhere else (an external drive, a copy), choose the folder by hand</value>
+  </data>
+  <data name="Canciones.Traer.OtroLadoEasy" xml:space="preserve">
+    <value>If your songs are somewhere else (a copy, another computer), choose the folder that has Songs.db and SongWords.db</value>
+  </data>
+  <data name="Canciones.Traer.HolyricsEncontre" xml:space="preserve">
+    <value>I found {0} song(s) in Holyrics. Tick the ones you want to import.</value>
+  </data>
+  <data name="Canciones.Traer.HolyricsSinCanciones" xml:space="preserve">
+    <value>That file has no songs.</value>
+  </data>
+  <data name="Canciones.Traer.HolyricsElegi" xml:space="preserve">
+    <value>Choose the files you saved from Holyrics.</value>
+  </data>
+  <data name="Canciones.Traer.HolyricsPasos" xml:space="preserve">
+    <value>Holyrics saves its songs encrypted, so they're brought in from a file that Holyrics itself saves:
+1. In Holyrics, go to Song → Export → “Batch export…”.
+2. Choose the songs (the → arrow moves them to the right), JSON type, and click Save.
+3. Down here, click “Open files…” and choose that file.
+.json and .txt files of a single song also work (File → Save → Song).</value>
+  </data>
+  <data name="Canciones.Traer.HolyricsTitulo" xml:space="preserve">
+    <value>Songs saved from Holyrics</value>
+  </data>
+  <data name="Canciones.Traer.HolyricsFiltro" xml:space="preserve">
+    <value>Holyrics songs (*.json;*.txt)</value>
+  </data>
+  <data name="Canciones.Traer.HolyricsNada" xml:space="preserve">
+    <value>I didn't find songs in that file. It has to be a .json or .txt saved from Holyrics.</value>
+  </data>
+  <data name="Canciones.Traer.HolyricsUnArchivo" xml:space="preserve">
+    <value>Holyrics file: {0}</value>
+  </data>
+  <data name="Canciones.Traer.HolyricsVarios" xml:space="preserve">
+    <value>{0} Holyrics files</value>
+  </data>
+  <data name="Canciones.Traer.NoSeLeyo" xml:space="preserve">
+    <value>  ·  couldn't read: {0}</value>
+  </data>
+  <data name="Canciones.Traer.CarpetaPro" xml:space="preserve">
+    <value>ProPresenter folder (or a single library)</value>
+  </data>
+  <data name="Canciones.Traer.CarpetaEasy" xml:space="preserve">
+    <value>EasyWorship folder with Songs.db and SongWords.db (Databases\\Data)</value>
+  </data>
+  <data name="Canciones.Traer.NubeAlgunas" xml:space="preserve">
+    <value>{0} of those songs are on OneDrive and haven't downloaded to this computer yet. As they are, they can't be read.
+
+Open the folder in {1}, right-click it and choose “Always keep on this device”. Wait for it to finish downloading (the icon changes from a cloud ☁ to a green check ✓) and try again.</value>
+  </data>
+  <data name="Canciones.Traer.ImportarTodas" xml:space="preserve">
+    <value>{0} song(s) in {1} library(ies). Import them all?</value>
+  </data>
+  <data name="Canciones.Traer.SinPro" xml:space="preserve">
+    <value>There are no ProPresenter .pro files in that folder.</value>
+  </data>
+  <data name="Canciones.Traer.SinEasy" xml:space="preserve">
+    <value>The EasyWorship files Songs.db and SongWords.db aren't in that folder.</value>
+  </data>
+  <data name="Canciones.Traer.MarcaCancion" xml:space="preserve">
+    <value>Tick at least one song.</value>
+  </data>
+  <data name="Canciones.Traer.MarcaBiblioteca" xml:space="preserve">
+    <value>Tick at least one library.</value>
+  </data>
+  <data name="Canciones.Traer.Leyendo" xml:space="preserve">
+    <value>Reading the libraries of {0}…</value>
+  </data>
+  <data name="Canciones.Traer.Importando" xml:space="preserve">
+    <value>Importing {0} of {1}: {2}</value>
+  </data>
+  <data name="Canciones.Traer.Importadas" xml:space="preserve">
+    <value>{0} songs imported from {1}</value>
+  </data>
+  <data name="Canciones.Traer.ConError" xml:space="preserve">
+    <value>{0} with errors (see the log)</value>
+  </data>
+  <data name="Canciones.Traer.NubeTodas" xml:space="preserve">
+    <value>The {0} songs are on OneDrive and haven't downloaded to this computer yet.
+
+Open the folder in {1}, right-click it → “Always keep on this device”, wait for it to finish downloading and try again.</value>
+  </data>
+  <data name="Canciones.Traer.TodasRepetidas" xml:space="preserve">
+    <value>They were all already in your library and you skipped them.</value>
+  </data>
+  <data name="Canciones.Traer.NingunaLegible" xml:space="preserve">
+    <value>None could be read. The details are in the application log.</value>
+  </data>
+  <data name="Canciones.Traer.NingunaImportada" xml:space="preserve">
+    <value>No songs were imported</value>
+  </data>
+  <data name="Canciones.Importar.AbrirCarpeta" xml:space="preserve">
+    <value>Open the folder in {0}</value>
+  </data>
+  <data name="Escenario.Disenador.EnUsoMarca" xml:space="preserve">
+    <value>{0}  ·  in use</value>
+  </data>
+  <data name="Escenario.Disenador.SeUsa" xml:space="preserve">
+    <value>The stage screen is using: “{0}”. You can also change it from the ▾ next to the Stage button.</value>
+  </data>
+  <data name="Escenario.Disenador.Nuevo" xml:space="preserve">
+    <value>New stage layout</value>
+  </data>
+  <data name="Escenario.Disenador.Nombre" xml:space="preserve">
+    <value>Stage layout name</value>
+  </data>
+  <data name="Escenario.Disenador.AlMenosUno" xml:space="preserve">
+    <value>At least one stage layout has to remain.</value>
+  </data>
+  <data name="Escenario.Disenador.Eliminar" xml:space="preserve">
+    <value>Delete the stage layout “{0}”?</value>
+  </data>
+  <data name="Escenario.Cuadro.Palabras" xml:space="preserve">
+    <value>The words on screen right now. During a countdown it shows the count.</value>
+  </data>
+  <data name="Escenario.Cuadro.Siguiente" xml:space="preserve">
+    <value>The next slide, so the singers can get ready.</value>
+  </data>
+  <data name="Escenario.Cuadro.Hora" xml:space="preserve">
+    <value>The computer's time.</value>
+  </data>
+  <data name="Escenario.Cuadro.Servicio" xml:space="preserve">
+    <value>How long the service has been going. Controlled from the Times tab or the Projection menu.</value>
+  </data>
+  <data name="Escenario.Cuadro.Cuenta" xml:space="preserve">
+    <value>What's left of the countdown projected before starting. It stays empty if none is running.</value>
+  </data>
+  <data name="Escenario.Cuadro.Seccion" xml:space="preserve">
+    <value>What's left of the running section (Times tab). After the time it keeps counting in negative and turns red.</value>
+  </data>
+  <data name="Escenario.Cuadro.Notas" xml:space="preserve">
+    <value>The notes you write in the Notes tab. The congregation never sees them.</value>
+  </data>
+  <data name="Escenario.Cuadro.Nombre" xml:space="preserve">
+    <value>The name of what's live: “Chorus”, “John 3:16”.</value>
+  </data>
+  <data name="Escenario.Cuadro.TextoFijo" xml:space="preserve">
+    <value>A text that doesn't change: a title or a reminder.</value>
+  </data>
+  <data name="Escenario.Cuadro.Aviso" xml:space="preserve">
+    <value>The ticker, the same one the congregation sees. It only appears while there is one.</value>
+  </data>
+  <data name="Escenario.Cuadro.Proyectado" xml:space="preserve">
+    <value>Exactly what is projected, with its background. The text size doesn't count here.</value>
+  </data>
+  <data name="Papelera.Cancion" xml:space="preserve">
+    <value>Song: </value>
+  </data>
+  <data name="Papelera.Tema" xml:space="preserve">
+    <value>Theme: </value>
+  </data>
+  <data name="Papelera.BorradaEl" xml:space="preserve">
+    <value>Deleted on {0:dd/MM/yyyy HH:mm} · </value>
+  </data>
+  <data name="Papelera.Hoy" xml:space="preserve">
+    <value>permanently deleted today</value>
+  </data>
+  <data name="Papelera.UnDia" xml:space="preserve">
+    <value>1 day left</value>
+  </data>
+  <data name="Papelera.Dias" xml:space="preserve">
+    <value>{0} days left</value>
+  </data>
 </root>

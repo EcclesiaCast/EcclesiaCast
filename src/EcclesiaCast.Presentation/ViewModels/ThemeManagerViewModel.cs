@@ -670,7 +670,7 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
     private SlideTheme BuildTheme(int id) => new()
     {
         Id = id,
-        Name = string.IsNullOrWhiteSpace(ThemeName) ? "Tema sin nombre" : ThemeName.Trim(),
+        Name = string.IsNullOrWhiteSpace(ThemeName) ? "Tema sin nombre" : ThemeName.Trim(), // no se traduce (se guarda)
         Kind = KindIndex == 1 ? ThemeKind.Bible : ThemeKind.Song,
         FontFamily = string.IsNullOrWhiteSpace(FontFamily) ? "Segoe UI" : FontFamily.Trim(),
         MaxFontSize = MaxFontSize,
@@ -750,12 +750,12 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
         var isBible = theme.Kind == ThemeKind.Bible;
 
         // «Señor» goes between asterisks, so the «Letra para destacar» shows.
-        const string SongFirst = "Santo, santo, santo, *Señor* omnipotente,\nsiempre el labio mío loores te dará.";
-        const string SongNext = "Santo, santo, santo, te adoro reverente,\nDios en tres personas, bendita Trinidad.";
-        const string VerseFirst = "Porque de tal manera amó Dios al mundo, que ha dado á su Hijo unigénito";
-        const string VerseNext = "para que todo aquel que en él cree, no se pierda, mas tenga vida eterna";
-        const string SecondFirst = "Porque tanto amó Dios al mundo, que dio a su Hijo unigénito";
-        const string SecondNext = "para que todo el que crea en él no perezca, sino que tenga vida eterna";
+        const string SongFirst = "Santo, santo, santo, *Señor* omnipotente,\nsiempre el labio mío loores te dará."; // no se traduce (letra y versículos de muestra)
+        const string SongNext = "Santo, santo, santo, te adoro reverente,\nDios en tres personas, bendita Trinidad."; // no se traduce (letra y versículos de muestra)
+        const string VerseFirst = "Porque de tal manera amó Dios al mundo, que ha dado á su Hijo unigénito"; // no se traduce (letra y versículos de muestra)
+        const string VerseNext = "para que todo aquel que en él cree, no se pierda, mas tenga vida eterna"; // no se traduce (letra y versículos de muestra)
+        const string SecondFirst = "Porque tanto amó Dios al mundo, que dio a su Hijo unigénito"; // no se traduce (letra y versículos de muestra)
+        const string SecondNext = "para que todo el que crea en él no perezca, sino que tenga vida eterna"; // no se traduce (letra y versículos de muestra)
 
         var text = (isBible, longText, next) switch
         {
@@ -768,7 +768,7 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
         };
 
         if (!isBible)
-            return SlideContent.FromMarked(text, "Santo, santo, santo — Reginald Heber", null, theme);
+            return SlideContent.FromMarked(text, "Santo, santo, santo — Reginald Heber", null, theme); // no se traduce
 
         if (theme.ShowVerseNumbers)
             text = "16 " + text;
@@ -776,7 +776,7 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
         // A Bible theme shows a second version too, so its style is visible;
         // with two versions each text carries its abbreviation inline.
         var secondary = longText ? $"{SecondFirst}, {SecondNext}." : next ? SecondNext : SecondFirst;
-        return new SlideContent($"[RV1909] {text}", "Juan 3:16", $"[BLM] {secondary}", theme);
+        return new SlideContent($"[RV1909] {text}", "Juan 3:16", $"[BLM] {secondary}", theme); // no se traduce
     }
 
     /// <summary>Marks in the list which theme the songs and the Bible use by default.</summary>
@@ -1072,7 +1072,7 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
         if (!ResolveUnsaved())
             return;
 
-        var created = _themes.Save(new SlideTheme { Name = "Nuevo tema", Kind = ThemeKind.Song, TransparentBackground = true });
+        var created = _themes.Save(new SlideTheme { Name = "Nuevo tema", Kind = ThemeKind.Song, TransparentBackground = true }); // no se traduce (se guarda)
         ChangesMade = true;
         LoadThemes(created.Id);
         StatusText = "Tema nuevo: elegí una plantilla y retocala.";

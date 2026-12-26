@@ -59,11 +59,11 @@ public sealed class StageDesignerViewModel
 
     /// <summary>The line of the picker for an arrangement.</summary>
     public string LayoutText(StageLayout layout) =>
-        ReferenceEquals(layout, InUse) ? $"{layout.Name}  ·  en uso" : layout.Name;
+        ReferenceEquals(layout, InUse) ? string.Format(Textos.Escenario_Disenador_EnUsoMarca, layout.Name) : layout.Name;
 
     /// <summary>What the window says about the arrangement the stage uses.</summary>
     public string InUseText =>
-        $"En la pantalla de escenario se usa: «{InUse.Name}». Se cambia también desde el ▾ junto al botón Escenario.";
+        string.Format(Textos.Escenario_Disenador_SeUsa, InUse.Name);
 
     /// <summary>Whether «Usar este» does anything: the open arrangement is not the one in use.</summary>
     public bool CanUseCurrent => !ReferenceEquals(Current, InUse);
@@ -79,7 +79,7 @@ public sealed class StageDesignerViewModel
     /// <summary>Asks for a name and adds a new arrangement with one live-text box. False when cancelled.</summary>
     public bool NewLayout()
     {
-        if (_ask("Nuevo escenario", "Nombre del escenario", "Escenario") is not { Length: > 0 } name)
+        if (_ask(Textos.Escenario_Disenador_Nuevo, Textos.Escenario_Disenador_Nombre, "Escenario") is not { Length: > 0 } name)
             return false;
 
         var layout = new StageLayout
@@ -109,7 +109,7 @@ public sealed class StageDesignerViewModel
     /// <summary>Asks for a new name for the open arrangement. False when cancelled.</summary>
     public bool RenameLayout()
     {
-        if (_ask("Cambiar el nombre", "Nombre del escenario", Current.Name) is not { Length: > 0 } name)
+        if (_ask(Textos.Sermones_Renombrar_Titulo, Textos.Escenario_Disenador_Nombre, Current.Name) is not { Length: > 0 } name)
             return false;
 
         Current.Name = StageLayoutStore.UniqueName(
@@ -125,11 +125,11 @@ public sealed class StageDesignerViewModel
     {
         if (_layouts.Count <= 1)
         {
-            Notice.Show("Tiene que quedar al menos un escenario.");
+            Notice.Show(Textos.Escenario_Disenador_AlMenosUno);
             return false;
         }
 
-        if (!Notice.Confirm($"¿Eliminar el escenario «{Current.Name}»?", "Eliminar", destructive: true))
+        if (!Notice.Confirm(string.Format(Textos.Escenario_Disenador_Eliminar, Current.Name), Textos.Biblioteca_Sermones_MenuEliminar, destructive: true))
             return false;
 
         var index = _layouts.IndexOf(Current);
@@ -180,7 +180,7 @@ public sealed class StageDesignerViewModel
             FontSize = size,
             Align = kind is StageBoxKind.Notes ? StageAlign.Left : StageAlign.Center,
             Bold = kind is StageBoxKind.LiveText,
-            Text = kind == StageBoxKind.FixedText ? "Texto" : string.Empty,
+            Text = kind == StageBoxKind.FixedText ? Textos.Cuenta_Ventana_Texto : string.Empty,
         };
     }
 
@@ -514,17 +514,17 @@ public sealed class StageDesignerViewModel
     /// <summary>What a kind of box shows, for the hint under the kind box.</summary>
     public static string KindHint(StageBoxKind kind) => kind switch
     {
-        StageBoxKind.LiveText => "Las palabras que están en pantalla ahora. Durante una cuenta regresiva muestra la cuenta.",
-        StageBoxKind.NextSlide => "La diapositiva que sigue, para que los cantantes se preparen.",
-        StageBoxKind.Clock => "La hora de la computadora.",
-        StageBoxKind.Timer => "Cuánto lleva el servicio. Se maneja desde la pestaña Tiempos o el menú Proyección.",
-        StageBoxKind.Countdown => "Lo que falta de la cuenta regresiva que se proyecta antes de empezar. Queda vacío si no hay ninguna corriendo.",
-        StageBoxKind.SectionTimer => "Lo que le queda a la sección en marcha (pestaña Tiempos). Pasado el tiempo sigue contando en negativo y se pone en rojo.",
-        StageBoxKind.Notes => "Las notas que escribís en la pestaña Notas. La congregación nunca las ve.",
-        StageBoxKind.LiveName => "El nombre de lo que está en vivo: «Coro», «Juan 3:16».",
-        StageBoxKind.FixedText => "Un texto que no cambia: un título o un recordatorio.",
-        StageBoxKind.Overlay => "El aviso al pie, el mismo que ve la congregación. Sólo aparece mientras hay uno.",
-        StageBoxKind.Mirror => "Exactamente lo que se proyecta, con su fondo. El tamaño de letra no cuenta acá.",
+        StageBoxKind.LiveText => Textos.Escenario_Cuadro_Palabras,
+        StageBoxKind.NextSlide => Textos.Escenario_Cuadro_Siguiente,
+        StageBoxKind.Clock => Textos.Escenario_Cuadro_Hora,
+        StageBoxKind.Timer => Textos.Escenario_Cuadro_Servicio,
+        StageBoxKind.Countdown => Textos.Escenario_Cuadro_Cuenta,
+        StageBoxKind.SectionTimer => Textos.Escenario_Cuadro_Seccion,
+        StageBoxKind.Notes => Textos.Escenario_Cuadro_Notas,
+        StageBoxKind.LiveName => Textos.Escenario_Cuadro_Nombre,
+        StageBoxKind.FixedText => Textos.Escenario_Cuadro_TextoFijo,
+        StageBoxKind.Overlay => Textos.Escenario_Cuadro_Aviso,
+        StageBoxKind.Mirror => Textos.Escenario_Cuadro_Proyectado,
         _ => string.Empty,
     };
 }

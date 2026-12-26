@@ -6563,4 +6563,228 @@ Os endereços do OBS e do vMix não mudam: eles têm o próprio PIN.</value>
   <data name="Diapositivas.Menu.NuevaDespues" xml:space="preserve">
     <value>Novo slide depois deste…</value>
   </data>
+  <data name="DisenoCancion.LetraDeLaCancion" xml:space="preserve">
+    <value>Letra da música</value>
+  </data>
+  <data name="DisenoCancion.CuadroNumero" xml:space="preserve">
+    <value>Caixa {0}</value>
+  </data>
+  <data name="Canciones.Editor.TemaPrincipal" xml:space="preserve">
+    <value>(Tema principal)</value>
+  </data>
+  <data name="Canciones.Editor.TemaPropio" xml:space="preserve">
+    <value>(Tema próprio desta música)</value>
+  </data>
+  <data name="Canciones.Editor.TituloEditar" xml:space="preserve">
+    <value>Editar música</value>
+  </data>
+  <data name="Canciones.Editor.TituloNueva" xml:space="preserve">
+    <value>Nova música</value>
+  </data>
+  <data name="Canciones.Editor.FaltaTitulo" xml:space="preserve">
+    <value>A música precisa de um título.</value>
+  </data>
+  <data name="Canciones.Editor.LetraVacia" xml:space="preserve">
+    <value>A letra está vazia.</value>
+  </data>
+  <data name="Canciones.Traer.BibliotecaSinDescargar" xml:space="preserve">
+    <value>{0}  ·  {1} música(s)  ·  ☁ {2} não baixadas</value>
+  </data>
+  <data name="Canciones.Traer.Biblioteca" xml:space="preserve">
+    <value>{0}  ·  {1} música(s)</value>
+  </data>
+  <data name="Canciones.Traer.Finder" xml:space="preserve">
+    <value>Finder</value>
+  </data>
+  <data name="Canciones.Traer.Explorador" xml:space="preserve">
+    <value>Explorador de Arquivos</value>
+  </data>
+  <data name="Canciones.Traer.CancionesEncontradas" xml:space="preserve">
+    <value>MÚSICAS ENCONTRADAS</value>
+  </data>
+  <data name="Canciones.Traer.BibliotecasEncontradas" xml:space="preserve">
+    <value>BIBLIOTECAS ENCONTRADAS</value>
+  </data>
+  <data name="Canciones.Traer.Ilegible" xml:space="preserve">
+    <value>(música ilegível)</value>
+  </data>
+  <data name="Canciones.Traer.NoEncontre" xml:space="preserve">
+    <value>Não encontrei {0} neste computador.</value>
+  </data>
+  <data name="Canciones.Traer.OtraCarpetaPro" xml:space="preserve">
+    <value>Se as suas músicas estão em outra pasta (um disco externo, uma cópia de outra máquina), procure-a com «Escolher pasta…». Serve tanto a pasta ProPresenter inteira como uma biblioteca solta cheia de arquivos .pro.</value>
+  </data>
+  <data name="Canciones.Traer.OtraCarpetaEasy" xml:space="preserve">
+    <value>Se as suas músicas estão em outra pasta (uma cópia, outro computador), procure-a com «Escolher pasta…»: a que tem os arquivos Songs.db e SongWords.db (no EasyWorship é «Databases\\Data»).</value>
+  </data>
+  <data name="Canciones.Traer.Encontre" xml:space="preserve">
+    <value>Encontrei {0} música(s) em {1} biblioteca(s) do {2}. Importo todas?</value>
+  </data>
+  <data name="Canciones.Traer.Vacias" xml:space="preserve">
+    <value>Encontrei o {0}, mas as bibliotecas dele estão vazias.</value>
+  </data>
+  <data name="Canciones.Traer.OtroLadoPro" xml:space="preserve">
+    <value>Se as suas músicas estão em outro lugar (um disco externo, uma cópia), escolha a pasta à mão</value>
+  </data>
+  <data name="Canciones.Traer.OtroLadoEasy" xml:space="preserve">
+    <value>Se as suas músicas estão em outro lugar (uma cópia, outro computador), escolha a pasta que tem Songs.db e SongWords.db</value>
+  </data>
+  <data name="Canciones.Traer.HolyricsEncontre" xml:space="preserve">
+    <value>Encontrei {0} música(s) no Holyrics. Marque as que você quer importar.</value>
+  </data>
+  <data name="Canciones.Traer.HolyricsSinCanciones" xml:space="preserve">
+    <value>Esse arquivo não tem músicas.</value>
+  </data>
+  <data name="Canciones.Traer.HolyricsElegi" xml:space="preserve">
+    <value>Escolha os arquivos que você salvou do Holyrics.</value>
+  </data>
+  <data name="Canciones.Traer.HolyricsPasos" xml:space="preserve">
+    <value>O Holyrics guarda as músicas criptografadas, então elas vêm de um arquivo que o próprio Holyrics salva:
+1. No Holyrics, entre em Música → Exportar → «Exportação em lote…».
+2. Escolha as músicas (a seta → passa para a direita), tipo JSON, e clique em Salvar.
+3. Aqui embaixo, clique em «Abrir arquivos…» e escolha esse arquivo.
+Também servem os .json e .txt de uma única música (Arquivo → Salvar → Música).</value>
+  </data>
+  <data name="Canciones.Traer.HolyricsTitulo" xml:space="preserve">
+    <value>Músicas salvas do Holyrics</value>
+  </data>
+  <data name="Canciones.Traer.HolyricsFiltro" xml:space="preserve">
+    <value>Músicas do Holyrics (*.json;*.txt)</value>
+  </data>
+  <data name="Canciones.Traer.HolyricsNada" xml:space="preserve">
+    <value>Não encontrei músicas nesse arquivo. Precisa ser um .json ou .txt salvo do Holyrics.</value>
+  </data>
+  <data name="Canciones.Traer.HolyricsUnArchivo" xml:space="preserve">
+    <value>Arquivo do Holyrics: {0}</value>
+  </data>
+  <data name="Canciones.Traer.HolyricsVarios" xml:space="preserve">
+    <value>{0} arquivos do Holyrics</value>
+  </data>
+  <data name="Canciones.Traer.NoSeLeyo" xml:space="preserve">
+    <value>  ·  não foi possível ler: {0}</value>
+  </data>
+  <data name="Canciones.Traer.CarpetaPro" xml:space="preserve">
+    <value>Pasta do ProPresenter (ou uma biblioteca solta)</value>
+  </data>
+  <data name="Canciones.Traer.CarpetaEasy" xml:space="preserve">
+    <value>Pasta do EasyWorship com Songs.db e SongWords.db (Databases\\Data)</value>
+  </data>
+  <data name="Canciones.Traer.NubeAlgunas" xml:space="preserve">
+    <value>{0} dessas músicas estão no OneDrive e ainda não foram baixadas para este computador. Assim como estão, não dá para ler.
+
+Abra a pasta no {1}, clique direito nela e escolha «Sempre manter neste dispositivo». Espere terminar de baixar (o ícone passa de nuvem ☁ para visto verde ✓) e tente de novo.</value>
+  </data>
+  <data name="Canciones.Traer.ImportarTodas" xml:space="preserve">
+    <value>{0} música(s) em {1} biblioteca(s). Importo todas?</value>
+  </data>
+  <data name="Canciones.Traer.SinPro" xml:space="preserve">
+    <value>Não há arquivos .pro do ProPresenter nessa pasta.</value>
+  </data>
+  <data name="Canciones.Traer.SinEasy" xml:space="preserve">
+    <value>Os arquivos Songs.db e SongWords.db do EasyWorship não estão nessa pasta.</value>
+  </data>
+  <data name="Canciones.Traer.MarcaCancion" xml:space="preserve">
+    <value>Marque pelo menos uma música.</value>
+  </data>
+  <data name="Canciones.Traer.MarcaBiblioteca" xml:space="preserve">
+    <value>Marque pelo menos uma biblioteca.</value>
+  </data>
+  <data name="Canciones.Traer.Leyendo" xml:space="preserve">
+    <value>Lendo as bibliotecas do {0}…</value>
+  </data>
+  <data name="Canciones.Traer.Importando" xml:space="preserve">
+    <value>Importando {0} de {1}: {2}</value>
+  </data>
+  <data name="Canciones.Traer.Importadas" xml:space="preserve">
+    <value>{0} músicas importadas de {1}</value>
+  </data>
+  <data name="Canciones.Traer.ConError" xml:space="preserve">
+    <value>{0} com erro (ver o registro)</value>
+  </data>
+  <data name="Canciones.Traer.NubeTodas" xml:space="preserve">
+    <value>As {0} músicas estão no OneDrive e ainda não foram baixadas para este computador.
+
+Abra a pasta no {1}, clique direito nela → «Sempre manter neste dispositivo», espere terminar de baixar e tente de novo.</value>
+  </data>
+  <data name="Canciones.Traer.TodasRepetidas" xml:space="preserve">
+    <value>Todas já estavam na sua biblioteca e você as descartou.</value>
+  </data>
+  <data name="Canciones.Traer.NingunaLegible" xml:space="preserve">
+    <value>Não foi possível ler nenhuma. O detalhe está no registro do aplicativo.</value>
+  </data>
+  <data name="Canciones.Traer.NingunaImportada" xml:space="preserve">
+    <value>Nenhuma música foi importada</value>
+  </data>
+  <data name="Canciones.Importar.AbrirCarpeta" xml:space="preserve">
+    <value>Abrir a pasta no {0}</value>
+  </data>
+  <data name="Escenario.Disenador.EnUsoMarca" xml:space="preserve">
+    <value>{0}  ·  em uso</value>
+  </data>
+  <data name="Escenario.Disenador.SeUsa" xml:space="preserve">
+    <value>Na tela do palco se usa: «{0}». Muda-se também pelo ▾ ao lado do botão Palco.</value>
+  </data>
+  <data name="Escenario.Disenador.Nuevo" xml:space="preserve">
+    <value>Novo palco</value>
+  </data>
+  <data name="Escenario.Disenador.Nombre" xml:space="preserve">
+    <value>Nome do palco</value>
+  </data>
+  <data name="Escenario.Disenador.AlMenosUno" xml:space="preserve">
+    <value>Precisa sobrar pelo menos um palco.</value>
+  </data>
+  <data name="Escenario.Disenador.Eliminar" xml:space="preserve">
+    <value>Excluir o palco «{0}»?</value>
+  </data>
+  <data name="Escenario.Cuadro.Palabras" xml:space="preserve">
+    <value>As palavras que estão na tela agora. Durante uma contagem regressiva mostra a contagem.</value>
+  </data>
+  <data name="Escenario.Cuadro.Siguiente" xml:space="preserve">
+    <value>O próximo slide, para os cantores se prepararem.</value>
+  </data>
+  <data name="Escenario.Cuadro.Hora" xml:space="preserve">
+    <value>A hora do computador.</value>
+  </data>
+  <data name="Escenario.Cuadro.Servicio" xml:space="preserve">
+    <value>Há quanto tempo dura o culto. Controla-se pela aba Tempos ou pelo menu Projeção.</value>
+  </data>
+  <data name="Escenario.Cuadro.Cuenta" xml:space="preserve">
+    <value>O que falta da contagem regressiva projetada antes de começar. Fica vazio se não houver nenhuma rodando.</value>
+  </data>
+  <data name="Escenario.Cuadro.Seccion" xml:space="preserve">
+    <value>O que resta da seção em andamento (aba Tempos). Passado o tempo continua contando no negativo e fica vermelho.</value>
+  </data>
+  <data name="Escenario.Cuadro.Notas" xml:space="preserve">
+    <value>As notas que você escreve na aba Notas. A congregação nunca as vê.</value>
+  </data>
+  <data name="Escenario.Cuadro.Nombre" xml:space="preserve">
+    <value>O nome do que está ao vivo: «Coro», «João 3:16».</value>
+  </data>
+  <data name="Escenario.Cuadro.TextoFijo" xml:space="preserve">
+    <value>Um texto que não muda: um título ou um lembrete.</value>
+  </data>
+  <data name="Escenario.Cuadro.Aviso" xml:space="preserve">
+    <value>O aviso no rodapé, o mesmo que a congregação vê. Só aparece enquanto há um.</value>
+  </data>
+  <data name="Escenario.Cuadro.Proyectado" xml:space="preserve">
+    <value>Exatamente o que é projetado, com o fundo. O tamanho da letra não conta aqui.</value>
+  </data>
+  <data name="Papelera.Cancion" xml:space="preserve">
+    <value>Música: </value>
+  </data>
+  <data name="Papelera.Tema" xml:space="preserve">
+    <value>Tema: </value>
+  </data>
+  <data name="Papelera.BorradaEl" xml:space="preserve">
+    <value>Excluída em {0:dd/MM/yyyy HH:mm} · </value>
+  </data>
+  <data name="Papelera.Hoy" xml:space="preserve">
+    <value>será apagado de vez hoje</value>
+  </data>
+  <data name="Papelera.UnDia" xml:space="preserve">
+    <value>falta 1 dia</value>
+  </data>
+  <data name="Papelera.Dias" xml:space="preserve">
+    <value>faltam {0} dias</value>
+  </data>
 </root>

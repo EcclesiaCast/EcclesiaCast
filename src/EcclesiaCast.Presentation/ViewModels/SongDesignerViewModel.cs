@@ -3,6 +3,7 @@ using EcclesiaCast.Core.Songs;
 using EcclesiaCast.Core.Themes;
 using EcclesiaCast.Presentation.Platform;
 using EcclesiaCast.Presentation.Services;
+using EcclesiaCast.Presentation.Strings;
 
 namespace EcclesiaCast.Presentation.ViewModels;
 
@@ -468,7 +469,7 @@ public sealed partial class SongDesignerViewModel
         var here = slide >= 0 ? _overrides[slide] : null;
         var names = new List<string>
         {
-            SermonVerses.VersionNameOf(here, -1) ?? (IsSermon ? Textos.DisenoCancion_TextoPrincipal : "Letra de la canción"),
+            SermonVerses.VersionNameOf(here, -1) ?? (IsSermon ? Textos.DisenoCancion_TextoPrincipal : Textos.DisenoCancion_LetraDeLaCancion),
         };
         var count = here?.TextBoxes.Count ?? 0;
         for (var i = 0; i < count; i++)
@@ -483,7 +484,7 @@ public sealed partial class SongDesignerViewModel
     private static string ExtraBoxName(SlideOverride? over, int index) =>
         over is not null && index < over.TextBoxes.Count && over.TextBoxes[index].Qr
             ? Textos.DisenoCancion_CodigoQr
-            : SermonVerses.VersionNameOf(over, index) ?? $"Cuadro {index + 1}";
+            : SermonVerses.VersionNameOf(over, index) ?? string.Format(Textos.DisenoCancion_CuadroNumero, index + 1);
 
     /// <summary>
     /// Remove and order buttons only mean something on an extra box, a picture
@@ -787,7 +788,7 @@ public sealed partial class SongDesignerViewModel
 
         if (over.HasBox && SelectedBox != -1)
             ghosts.Add(new SongGhostBox(
-                SermonVerses.VersionNameOf(over, -1) ?? (IsSermon ? Textos.DisenoCancion_Texto : "Letra"),
+                SermonVerses.VersionNameOf(over, -1) ?? (IsSermon ? Textos.DisenoCancion_Texto : Textos.Transmision_Estilos_Letra),
                 over.BoxX ?? 0, over.BoxY ?? 0, over.BoxWidth ?? 1920, over.BoxHeight ?? 1080));
 
         for (var i = 0; i < over.TextBoxes.Count; i++)
