@@ -385,7 +385,7 @@ public sealed class RemoteControlServer : IDisposable, IRemoteAccess
             var file = await OnUiThread(() => _host.GetMediaFile(mediaId));
             if (file is null)
             {
-                await WriteAsync(stream, 404, "text/plain", "No encontrado", cancellation);
+                await WriteAsync(stream, 404, "text/plain", "No encontrado", cancellation); // no se traduce: respuesta HTTP, no la lee nadie
                 return;
             }
 
@@ -408,7 +408,7 @@ public sealed class RemoteControlServer : IDisposable, IRemoteAccess
             var file = await OnUiThread(() => _host.GetBackgroundFile(channel));
             if (file is null)
             {
-                await WriteAsync(stream, 404, "text/plain", "No encontrado", cancellation);
+                await WriteAsync(stream, 404, "text/plain", "No encontrado", cancellation); // no se traduce: respuesta HTTP, no la lee nadie
                 return;
             }
 
@@ -453,7 +453,7 @@ public sealed class RemoteControlServer : IDisposable, IRemoteAccess
             var file = await OnUiThread(() => _host.GetCountdownBackdropFile());
             if (file is null)
             {
-                await WriteAsync(stream, 404, "text/plain", "No encontrado", cancellation);
+                await WriteAsync(stream, 404, "text/plain", "No encontrado", cancellation); // no se traduce: respuesta HTTP, no la lee nadie
                 return;
             }
 
@@ -475,7 +475,7 @@ public sealed class RemoteControlServer : IDisposable, IRemoteAccess
             var file = await OnUiThread(() => _host.GetNamePlateFile());
             if (file is null)
             {
-                await WriteAsync(stream, 404, "text/plain", "No encontrado", cancellation);
+                await WriteAsync(stream, 404, "text/plain", "No encontrado", cancellation); // no se traduce: respuesta HTTP, no la lee nadie
                 return;
             }
 
@@ -577,7 +577,7 @@ public sealed class RemoteControlServer : IDisposable, IRemoteAccess
             var file = await OnUiThread(() => _host.GetThumbnailPath(mediaId));
             if (file is null || !File.Exists(file))
             {
-                await WriteAsync(stream, 404, "text/plain", "No encontrado", cancellation);
+                await WriteAsync(stream, 404, "text/plain", "No encontrado", cancellation); // no se traduce: respuesta HTTP, no la lee nadie
                 return;
             }
 
@@ -589,7 +589,7 @@ public sealed class RemoteControlServer : IDisposable, IRemoteAccess
             }
             catch (IOException)
             {
-                await WriteAsync(stream, 404, "text/plain", "No encontrado", cancellation);
+                await WriteAsync(stream, 404, "text/plain", "No encontrado", cancellation); // no se traduce: respuesta HTTP, no la lee nadie
                 return;
             }
 
@@ -639,7 +639,7 @@ public sealed class RemoteControlServer : IDisposable, IRemoteAccess
             return;
         }
 
-        await WriteAsync(stream, 404, "text/plain", "No encontrado", cancellation);
+        await WriteAsync(stream, 404, "text/plain", "No encontrado", cancellation); // no se traduce: respuesta HTTP, no la lee nadie
     }
 
     private sealed record Command(string? Pin, string? Action, int? Index);
@@ -776,7 +776,7 @@ public sealed class RemoteControlServer : IDisposable, IRemoteAccess
         }
         catch (IOException)
         {
-            await WriteAsync(stream, 404, "text/plain", "No encontrado", cancellation);
+            await WriteAsync(stream, 404, "text/plain", "No encontrado", cancellation); // no se traduce: respuesta HTTP, no la lee nadie
             return;
         }
 

@@ -8909,4 +8909,136 @@ El video se puede proyectar por internet igual: queda en la biblioteca y se repr
     <value>YouTube no respondió como se esperaba. Probá de nuevo en un rato.</value>
     <comment>Música desde YouTube.</comment>
   </data>
+  <data name="Remoto.Pagina.Pin" xml:space="preserve">
+    <value>Escribí el PIN que muestra la computadora.</value>
+    <comment>Página del celular (control remoto).</comment>
+  </data>
+  <data name="Remoto.Pagina.Entrar" xml:space="preserve">
+    <value>Entrar</value>
+    <comment>Página del celular (control remoto).</comment>
+  </data>
+  <data name="Remoto.Pagina.Buscar" xml:space="preserve">
+    <value>Buscar canción o versículo…</value>
+    <comment>Página del celular (control remoto).</comment>
+  </data>
+  <data name="Remoto.Pagina.EnVivo" xml:space="preserve">
+    <value>En vivo</value>
+    <comment>Página del celular (control remoto).</comment>
+  </data>
+  <data name="Remoto.Pagina.Sigue" xml:space="preserve">
+    <value>Sigue</value>
+    <comment>Página del celular (control remoto).</comment>
+  </data>
+  <data name="Remoto.Pagina.SinFondo" xml:space="preserve">
+    <value>Sin fondo</value>
+    <comment>Página del celular (control remoto).</comment>
+  </data>
+  <data name="Remoto.Pagina.Salida" xml:space="preserve">
+    <value>Salida</value>
+    <comment>Página del celular (control remoto).</comment>
+  </data>
+  <data name="Remoto.Pagina.Medios" xml:space="preserve">
+    <value>🖼 Fondos y medios</value>
+    <comment>Página del celular (control remoto).</comment>
+  </data>
+  <data name="Remoto.Pagina.TocaUno" xml:space="preserve">
+    <value>Tocá uno para ponerlo en pantalla</value>
+    <comment>Página del celular (control remoto).</comment>
+  </data>
+  <data name="Remoto.Pagina.CarpetasEncima" xml:space="preserve">
+    <value>Las carpetas con este ícono van encima de todo.</value>
+    <comment>Página del celular (control remoto).</comment>
+  </data>
+  <data name="Remoto.Pagina.Presentaciones" xml:space="preserve">
+    <value>Presentaciones</value>
+    <comment>Página del celular (control remoto).</comment>
+  </data>
+  <data name="Remoto.Pagina.Biblia" xml:space="preserve">
+    <value>Biblia</value>
+    <comment>Página del celular (control remoto).</comment>
+  </data>
+  <data name="Remoto.Pagina.Dividir" xml:space="preserve">
+    <value>Dividir versículos largos</value>
+    <comment>Página del celular (control remoto).</comment>
+  </data>
+  <data name="Remoto.Pagina.MenosCaracteres" xml:space="preserve">
+    <value>Menos caracteres</value>
+    <comment>Página del celular (control remoto).</comment>
+  </data>
+  <data name="Remoto.Pagina.MaximoCaracteres" xml:space="preserve">
+    <value>Máximo de caracteres por diapositiva</value>
+    <comment>Página del celular (control remoto).</comment>
+  </data>
+  <data name="Remoto.Pagina.MasCaracteres" xml:space="preserve">
+    <value>Más caracteres</value>
+    <comment>Página del celular (control remoto).</comment>
+  </data>
+  <data name="Remoto.Pagina.MaximoAyuda" xml:space="preserve">
+    <value>Máximo de caracteres por diapositiva. Es la misma opción del tema de la Biblia.</value>
+    <comment>Página del celular (control remoto).</comment>
+  </data>
+  <data name="Remoto.Pagina.Diapositivas" xml:space="preserve">
+    <value>Diapositivas</value>
+    <comment>Página del celular (control remoto).</comment>
+  </data>
+  <data name="Remoto.Pagina.Playlist" xml:space="preserve">
+    <value>Playlist</value>
+    <comment>Página del celular (control remoto).</comment>
+  </data>
+  <data name="Remoto.Pagina.CuatroNumeros" xml:space="preserve">
+    <value>Son 4 números.</value>
+    <comment>Página del celular (control remoto).</comment>
+  </data>
+  <data name="Remoto.Pagina.PinIncorrecto" xml:space="preserve">
+    <value>PIN incorrecto.</value>
+    <comment>Página del celular (control remoto).</comment>
+  </data>
+  <data name="Remoto.Pagina.PinCambio" xml:space="preserve">
+    <value>El PIN cambió. Pedile el nuevo a quien maneja la computadora.</value>
+    <comment>Página del celular (control remoto).</comment>
+  </data>
+  <data name="Remoto.Pagina.Nada" xml:space="preserve">
+    <value>No encontré nada.</value>
+    <comment>Página del celular (control remoto).</comment>
+  </data>
+  <data name="Remoto.Pagina.Cargando" xml:space="preserve">
+    <value>Cargando…</value>
+    <comment>Página del celular (control remoto).</comment>
+  </data>
+  <data name="Remoto.Pagina.NoSeCargo" xml:space="preserve">
+    <value>No se pudo cargar la lista.</value>
+    <comment>Página del celular (control remoto).</comment>
+  </data>
+  <data name="Remoto.Pagina.SinCarpeta" xml:space="preserve">
+    <value>Sin carpeta</value>
+    <comment>Página del celular (control remoto).</comment>
+  </data>
+  <data name="Remoto.Pagina.Encima" xml:space="preserve">
+    <value>Va encima de todo</value>
+    <comment>Página del celular (control remoto).</comment>
+  </data>
+  <data name="Remoto.Pagina.SinMedios" xml:space="preserve">
+    <value>La biblioteca no tiene imágenes ni videos.</value>
+    <comment>Página del celular (control remoto).</comment>
+  </data>
+  <data name="Remoto.Pagina.EsperaMinutos" xml:space="preserve">
+    <value>Demasiados intentos. Probá de nuevo en {0} minutos.</value>
+    <comment>Página del celular (control remoto).</comment>
+  </data>
+  <data name="Remoto.Pagina.EsperaUnMinuto" xml:space="preserve">
+    <value>Demasiados intentos. Probá de nuevo en un minuto.</value>
+    <comment>Página del celular (control remoto).</comment>
+  </data>
+  <data name="Remoto.Pagina.SinConexion" xml:space="preserve">
+    <value>Sin conexión con la computadora… Si el router le cambió la dirección, volvé a escanear el código.</value>
+    <comment>Página del celular (control remoto).</comment>
+  </data>
+  <data name="Remoto.Pagina.EnPantalla" xml:space="preserve">
+    <value>En pantalla</value>
+    <comment>Página del celular (control remoto).</comment>
+  </data>
+  <data name="Remoto.Salida.TituloPagina" xml:space="preserve">
+    <value>EcclesiaCast — Salida para transmisión</value>
+    <comment>Título de la pestaña de la salida para transmisión.</comment>
+  </data>
 </root>

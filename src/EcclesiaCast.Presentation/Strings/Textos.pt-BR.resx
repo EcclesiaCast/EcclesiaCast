@@ -7217,4 +7217,103 @@ Mesmo assim, o vídeo pode ser projetado pela internet: ele fica na biblioteca e
   <data name="Musica.YouTube.Inesperado" xml:space="preserve">
     <value>O YouTube não respondeu como esperado. Tente de novo daqui a pouco.</value>
   </data>
+  <data name="Remoto.Pagina.Pin" xml:space="preserve">
+    <value>Digite o PIN que aparece no computador.</value>
+  </data>
+  <data name="Remoto.Pagina.Entrar" xml:space="preserve">
+    <value>Entrar</value>
+  </data>
+  <data name="Remoto.Pagina.Buscar" xml:space="preserve">
+    <value>Buscar música ou versículo…</value>
+  </data>
+  <data name="Remoto.Pagina.EnVivo" xml:space="preserve">
+    <value>Ao vivo</value>
+  </data>
+  <data name="Remoto.Pagina.Sigue" xml:space="preserve">
+    <value>A seguir</value>
+  </data>
+  <data name="Remoto.Pagina.SinFondo" xml:space="preserve">
+    <value>Sem fundo</value>
+  </data>
+  <data name="Remoto.Pagina.Salida" xml:space="preserve">
+    <value>Saída</value>
+  </data>
+  <data name="Remoto.Pagina.Medios" xml:space="preserve">
+    <value>🖼 Fundos e mídia</value>
+  </data>
+  <data name="Remoto.Pagina.TocaUno" xml:space="preserve">
+    <value>Toque em um para colocá-lo na tela</value>
+  </data>
+  <data name="Remoto.Pagina.CarpetasEncima" xml:space="preserve">
+    <value>As pastas com este ícone ficam por cima de tudo.</value>
+  </data>
+  <data name="Remoto.Pagina.Presentaciones" xml:space="preserve">
+    <value>Apresentações</value>
+  </data>
+  <data name="Remoto.Pagina.Biblia" xml:space="preserve">
+    <value>Bíblia</value>
+  </data>
+  <data name="Remoto.Pagina.Dividir" xml:space="preserve">
+    <value>Dividir versículos longos</value>
+  </data>
+  <data name="Remoto.Pagina.MenosCaracteres" xml:space="preserve">
+    <value>Menos caracteres</value>
+  </data>
+  <data name="Remoto.Pagina.MaximoCaracteres" xml:space="preserve">
+    <value>Máximo de caracteres por slide</value>
+  </data>
+  <data name="Remoto.Pagina.MasCaracteres" xml:space="preserve">
+    <value>Mais caracteres</value>
+  </data>
+  <data name="Remoto.Pagina.MaximoAyuda" xml:space="preserve">
+    <value>Máximo de caracteres por slide. É a mesma opção do tema da Bíblia.</value>
+  </data>
+  <data name="Remoto.Pagina.Diapositivas" xml:space="preserve">
+    <value>Slides</value>
+  </data>
+  <data name="Remoto.Pagina.Playlist" xml:space="preserve">
+    <value>Playlist</value>
+  </data>
+  <data name="Remoto.Pagina.CuatroNumeros" xml:space="preserve">
+    <value>São 4 números.</value>
+  </data>
+  <data name="Remoto.Pagina.PinIncorrecto" xml:space="preserve">
+    <value>PIN incorreto.</value>
+  </data>
+  <data name="Remoto.Pagina.PinCambio" xml:space="preserve">
+    <value>O PIN mudou. Peça o novo a quem opera o computador.</value>
+  </data>
+  <data name="Remoto.Pagina.Nada" xml:space="preserve">
+    <value>Não encontrei nada.</value>
+  </data>
+  <data name="Remoto.Pagina.Cargando" xml:space="preserve">
+    <value>Carregando…</value>
+  </data>
+  <data name="Remoto.Pagina.NoSeCargo" xml:space="preserve">
+    <value>Não foi possível carregar a lista.</value>
+  </data>
+  <data name="Remoto.Pagina.SinCarpeta" xml:space="preserve">
+    <value>Sem pasta</value>
+  </data>
+  <data name="Remoto.Pagina.Encima" xml:space="preserve">
+    <value>Fica por cima de tudo</value>
+  </data>
+  <data name="Remoto.Pagina.SinMedios" xml:space="preserve">
+    <value>A biblioteca não tem imagens nem vídeos.</value>
+  </data>
+  <data name="Remoto.Pagina.EsperaMinutos" xml:space="preserve">
+    <value>Muitas tentativas. Tente de novo em {0} minutos.</value>
+  </data>
+  <data name="Remoto.Pagina.EsperaUnMinuto" xml:space="preserve">
+    <value>Muitas tentativas. Tente de novo em um minuto.</value>
+  </data>
+  <data name="Remoto.Pagina.SinConexion" xml:space="preserve">
+    <value>Sem conexão com o computador… Se o roteador mudou o endereço dele, escaneie o código de novo.</value>
+  </data>
+  <data name="Remoto.Pagina.EnPantalla" xml:space="preserve">
+    <value>Na tela</value>
+  </data>
+  <data name="Remoto.Salida.TituloPagina" xml:space="preserve">
+    <value>EcclesiaCast — Saída para transmissão</value>
+  </data>
 </root>

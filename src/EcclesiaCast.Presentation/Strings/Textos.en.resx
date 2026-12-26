@@ -7217,4 +7217,103 @@ The video can still be projected over the internet: it stays in the library and 
   <data name="Musica.YouTube.Inesperado" xml:space="preserve">
     <value>YouTube didn't respond as expected. Try again in a little while.</value>
   </data>
+  <data name="Remoto.Pagina.Pin" xml:space="preserve">
+    <value>Type the PIN shown on the computer.</value>
+  </data>
+  <data name="Remoto.Pagina.Entrar" xml:space="preserve">
+    <value>Enter</value>
+  </data>
+  <data name="Remoto.Pagina.Buscar" xml:space="preserve">
+    <value>Search song or verse…</value>
+  </data>
+  <data name="Remoto.Pagina.EnVivo" xml:space="preserve">
+    <value>Live</value>
+  </data>
+  <data name="Remoto.Pagina.Sigue" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="Remoto.Pagina.SinFondo" xml:space="preserve">
+    <value>No background</value>
+  </data>
+  <data name="Remoto.Pagina.Salida" xml:space="preserve">
+    <value>Output</value>
+  </data>
+  <data name="Remoto.Pagina.Medios" xml:space="preserve">
+    <value>🖼 Backgrounds and media</value>
+  </data>
+  <data name="Remoto.Pagina.TocaUno" xml:space="preserve">
+    <value>Tap one to put it on screen</value>
+  </data>
+  <data name="Remoto.Pagina.CarpetasEncima" xml:space="preserve">
+    <value>Folders with this icon go on top of everything.</value>
+  </data>
+  <data name="Remoto.Pagina.Presentaciones" xml:space="preserve">
+    <value>Presentations</value>
+  </data>
+  <data name="Remoto.Pagina.Biblia" xml:space="preserve">
+    <value>Bible</value>
+  </data>
+  <data name="Remoto.Pagina.Dividir" xml:space="preserve">
+    <value>Split long verses</value>
+  </data>
+  <data name="Remoto.Pagina.MenosCaracteres" xml:space="preserve">
+    <value>Fewer characters</value>
+  </data>
+  <data name="Remoto.Pagina.MaximoCaracteres" xml:space="preserve">
+    <value>Maximum characters per slide</value>
+  </data>
+  <data name="Remoto.Pagina.MasCaracteres" xml:space="preserve">
+    <value>More characters</value>
+  </data>
+  <data name="Remoto.Pagina.MaximoAyuda" xml:space="preserve">
+    <value>Maximum characters per slide. It is the same option as in the Bible theme.</value>
+  </data>
+  <data name="Remoto.Pagina.Diapositivas" xml:space="preserve">
+    <value>Slides</value>
+  </data>
+  <data name="Remoto.Pagina.Playlist" xml:space="preserve">
+    <value>Playlist</value>
+  </data>
+  <data name="Remoto.Pagina.CuatroNumeros" xml:space="preserve">
+    <value>It is 4 digits.</value>
+  </data>
+  <data name="Remoto.Pagina.PinIncorrecto" xml:space="preserve">
+    <value>Wrong PIN.</value>
+  </data>
+  <data name="Remoto.Pagina.PinCambio" xml:space="preserve">
+    <value>The PIN changed. Ask whoever runs the computer for the new one.</value>
+  </data>
+  <data name="Remoto.Pagina.Nada" xml:space="preserve">
+    <value>Nothing found.</value>
+  </data>
+  <data name="Remoto.Pagina.Cargando" xml:space="preserve">
+    <value>Loading…</value>
+  </data>
+  <data name="Remoto.Pagina.NoSeCargo" xml:space="preserve">
+    <value>The list couldn't be loaded.</value>
+  </data>
+  <data name="Remoto.Pagina.SinCarpeta" xml:space="preserve">
+    <value>No folder</value>
+  </data>
+  <data name="Remoto.Pagina.Encima" xml:space="preserve">
+    <value>Goes on top of everything</value>
+  </data>
+  <data name="Remoto.Pagina.SinMedios" xml:space="preserve">
+    <value>The library has no images or videos.</value>
+  </data>
+  <data name="Remoto.Pagina.EsperaMinutos" xml:space="preserve">
+    <value>Too many attempts. Try again in {0} minutes.</value>
+  </data>
+  <data name="Remoto.Pagina.EsperaUnMinuto" xml:space="preserve">
+    <value>Too many attempts. Try again in a minute.</value>
+  </data>
+  <data name="Remoto.Pagina.SinConexion" xml:space="preserve">
+    <value>No connection to the computer… If the router changed its address, scan the code again.</value>
+  </data>
+  <data name="Remoto.Pagina.EnPantalla" xml:space="preserve">
+    <value>On screen</value>
+  </data>
+  <data name="Remoto.Salida.TituloPagina" xml:space="preserve">
+    <value>EcclesiaCast — Stream output</value>
+  </data>
 </root>

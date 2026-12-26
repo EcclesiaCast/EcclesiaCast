@@ -7217,4 +7217,103 @@ Il video si può comunque proiettare via internet: resta nella libreria e si rip
   <data name="Musica.YouTube.Inesperado" xml:space="preserve">
     <value>YouTube non ha risposto come previsto. Riprova tra poco.</value>
   </data>
+  <data name="Remoto.Pagina.Pin" xml:space="preserve">
+    <value>Scrivi il PIN che appare sul computer.</value>
+  </data>
+  <data name="Remoto.Pagina.Entrar" xml:space="preserve">
+    <value>Entra</value>
+  </data>
+  <data name="Remoto.Pagina.Buscar" xml:space="preserve">
+    <value>Cerca canto o versetto…</value>
+  </data>
+  <data name="Remoto.Pagina.EnVivo" xml:space="preserve">
+    <value>In diretta</value>
+  </data>
+  <data name="Remoto.Pagina.Sigue" xml:space="preserve">
+    <value>Segue</value>
+  </data>
+  <data name="Remoto.Pagina.SinFondo" xml:space="preserve">
+    <value>Senza sfondo</value>
+  </data>
+  <data name="Remoto.Pagina.Salida" xml:space="preserve">
+    <value>Uscita</value>
+  </data>
+  <data name="Remoto.Pagina.Medios" xml:space="preserve">
+    <value>🖼 Sfondi e media</value>
+  </data>
+  <data name="Remoto.Pagina.TocaUno" xml:space="preserve">
+    <value>Tocca uno per metterlo sullo schermo</value>
+  </data>
+  <data name="Remoto.Pagina.CarpetasEncima" xml:space="preserve">
+    <value>Le cartelle con questa icona vanno sopra a tutto.</value>
+  </data>
+  <data name="Remoto.Pagina.Presentaciones" xml:space="preserve">
+    <value>Presentazioni</value>
+  </data>
+  <data name="Remoto.Pagina.Biblia" xml:space="preserve">
+    <value>Bibbia</value>
+  </data>
+  <data name="Remoto.Pagina.Dividir" xml:space="preserve">
+    <value>Dividi i versetti lunghi</value>
+  </data>
+  <data name="Remoto.Pagina.MenosCaracteres" xml:space="preserve">
+    <value>Meno caratteri</value>
+  </data>
+  <data name="Remoto.Pagina.MaximoCaracteres" xml:space="preserve">
+    <value>Massimo di caratteri per diapositiva</value>
+  </data>
+  <data name="Remoto.Pagina.MasCaracteres" xml:space="preserve">
+    <value>Più caratteri</value>
+  </data>
+  <data name="Remoto.Pagina.MaximoAyuda" xml:space="preserve">
+    <value>Massimo di caratteri per diapositiva. È la stessa opzione del tema della Bibbia.</value>
+  </data>
+  <data name="Remoto.Pagina.Diapositivas" xml:space="preserve">
+    <value>Diapositive</value>
+  </data>
+  <data name="Remoto.Pagina.Playlist" xml:space="preserve">
+    <value>Scaletta</value>
+  </data>
+  <data name="Remoto.Pagina.CuatroNumeros" xml:space="preserve">
+    <value>Sono 4 numeri.</value>
+  </data>
+  <data name="Remoto.Pagina.PinIncorrecto" xml:space="preserve">
+    <value>PIN errato.</value>
+  </data>
+  <data name="Remoto.Pagina.PinCambio" xml:space="preserve">
+    <value>Il PIN è cambiato. Chiedi quello nuovo a chi usa il computer.</value>
+  </data>
+  <data name="Remoto.Pagina.Nada" xml:space="preserve">
+    <value>Non ho trovato niente.</value>
+  </data>
+  <data name="Remoto.Pagina.Cargando" xml:space="preserve">
+    <value>Caricamento…</value>
+  </data>
+  <data name="Remoto.Pagina.NoSeCargo" xml:space="preserve">
+    <value>Impossibile caricare l'elenco.</value>
+  </data>
+  <data name="Remoto.Pagina.SinCarpeta" xml:space="preserve">
+    <value>Senza cartella</value>
+  </data>
+  <data name="Remoto.Pagina.Encima" xml:space="preserve">
+    <value>Va sopra a tutto</value>
+  </data>
+  <data name="Remoto.Pagina.SinMedios" xml:space="preserve">
+    <value>La libreria non ha immagini né video.</value>
+  </data>
+  <data name="Remoto.Pagina.EsperaMinutos" xml:space="preserve">
+    <value>Troppi tentativi. Riprova tra {0} minuti.</value>
+  </data>
+  <data name="Remoto.Pagina.EsperaUnMinuto" xml:space="preserve">
+    <value>Troppi tentativi. Riprova tra un minuto.</value>
+  </data>
+  <data name="Remoto.Pagina.SinConexion" xml:space="preserve">
+    <value>Nessuna connessione con il computer… Se il router gli ha cambiato indirizzo, scansiona di nuovo il codice.</value>
+  </data>
+  <data name="Remoto.Pagina.EnPantalla" xml:space="preserve">
+    <value>Sullo schermo</value>
+  </data>
+  <data name="Remoto.Salida.TituloPagina" xml:space="preserve">
+    <value>EcclesiaCast — Uscita per la diretta</value>
+  </data>
 </root>

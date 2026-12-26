@@ -11,12 +11,15 @@ namespace EcclesiaCast.Presentation.Remote;
 /// </summary>
 public static class OutputPage
 {
-    public const string Html = """
+    /// <summary>The page, with its tab title in the language of the program.</summary>
+    public static string Html => PageTexts.Fill(Template);
+
+    private const string Template = """
         <!doctype html>
-        <html lang="es">
+        <html lang="__LANG__">
         <head>
           <meta charset="utf-8">
-          <title>EcclesiaCast — Salida para transmisión</title>
+          <title>§Remoto.Salida.TituloPagina§</title>
           <style>
             /* Transparent background: the streaming program composites this
                over the camera. ?fondo=negro paints it black for anyone whose
