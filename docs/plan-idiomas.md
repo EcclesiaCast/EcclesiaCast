@@ -188,6 +188,17 @@ Con el ritmo medido (3 o 4 tandas por semana) y la fase 3 todavía abierta
 - **Riesgos:** las fiestas; una versión de Windows en el medio (como la 1.5.0
   y la 1.6.0); y la I7 si las citas en otros idiomas traen casos raros.
 
+## Lo que queda en `textos-sueltos.txt` de Presentation
+
+Después de la parte 1 (26/12/2026) no queda ningún texto para traducir en `Presentation`. Lo que la prueba
+todavía cuenta ahí es:
+
+- `Platform/KeyNames` y `Platform/SystemTexts`: textos por sistema, para la I7. `KeyNames` además reemplaza
+  frases en español, así que hoy no hace nada en los otros idiomas.
+- Nombres de fuentes, estilos CSS de las dos páginas, respuestas HTTP y un hilo interno.
+- Renglones que sólo juntan datos (título, versión, cantidad) o van al registro.
+- Muestras de letra y nombres que se guardan en la biblioteca («Estilo nuevo»): no cambian con el idioma.
+
 ## Textos que quedan en Core
 
 Lo que la interfaz nueva puede mostrar y sigue escrito en `Core`, `Data` y `Platform.*`, para la parte 5. La interfaz de Windows (WPF) usa los mismos textos y tiene que seguir en español, y `Core` no conoce `Presentation`: hay que traducirlos del lado de `Presentation` (por valor, como en `Strings/CoreTexts.cs`) o hacer que `Core` devuelva un código en vez de la frase.

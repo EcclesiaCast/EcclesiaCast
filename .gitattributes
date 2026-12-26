@@ -1,0 +1,2 @@
+# The texts of more than one line must reach the program with the same line break on every computer.
+src/EcclesiaCast.Presentation/Strings/*.resx text eol=lf
