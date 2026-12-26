@@ -10211,4 +10211,488 @@ Clic: usar sólo esta · Ctrl+clic: sumarla como segunda versión</value>
     <value>es</value>
     <comment>Código de idioma propuesto, se guarda con la Biblia: igual en los cuatro idiomas, no traducir.</comment>
   </data>
+  <data name="Temas.Editor.AplicarTodas" xml:space="preserve">
+    <value>Aplicar a todas las canciones…</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.AplicarTodasAyuda" xml:space="preserve">
+    <value>Guarda este tema y hace que todas las canciones lo sigan, también las que tienen tema propio. Antes pregunta.</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Nuevo" xml:space="preserve">
+    <value>Nuevo tema</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.DuplicarAyuda" xml:space="preserve">
+    <value>Duplicar: una copia de lo que se ve, para probar sin tocar el original</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Eliminar" xml:space="preserve">
+    <value>Eliminar tema</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Lista" xml:space="preserve">
+    <value>TEMAS</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.TemaCancionTitulo" xml:space="preserve">
+    <value>TEMA DE LA CANCIÓN</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.PartirDe" xml:space="preserve">
+    <value>Partir de</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.PartirDeAyuda" xml:space="preserve">
+    <value>El tema que toma la canción. Si después cambiás algo, queda como tema propio de la canción.</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Volver" xml:space="preserve">
+    <value>↺ Volver al tema principal</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.VolverAyuda" xml:space="preserve">
+    <value>La canción deja su tema y vuelve a seguir al principal</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.LienzoAyuda" xml:space="preserve">
+    <value>Arrastrá para mover · manijas para el tamaño · flechas para ajuste fino</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.ProbarSobre" xml:space="preserve">
+    <value>Probar sobre</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Tablero" xml:space="preserve">
+    <value>Tablero</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.TableroAyuda" xml:space="preserve">
+    <value>El tablero marca dónde el tema deja ver lo que haya detrás</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.FotoOscura" xml:space="preserve">
+    <value>Foto oscura</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.FotoOscuraAyuda" xml:space="preserve">
+    <value>Cómo se lee la letra sobre un video o una foto oscuros</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.FotoClara" xml:space="preserve">
+    <value>Foto clara</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.FotoClaraAyuda" xml:space="preserve">
+    <value>Cómo se lee la letra sobre un video o una foto claros</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.TextoLargo" xml:space="preserve">
+    <value>Texto largo</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.TextoLargoAyuda" xml:space="preserve">
+    <value>Muestra cuatro renglones o un versículo entero, para ver hasta dónde se achica la letra</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.VerCaja" xml:space="preserve">
+    <value>Ver la caja</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.VerCajaAyuda" xml:space="preserve">
+    <value>Muestra u oculta la caja del texto, para ver el tema limpio</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.CentrarH" xml:space="preserve">
+    <value>Centrar ↔</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.CentrarHAyuda" xml:space="preserve">
+    <value>Centrar la caja a lo ancho</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.CentrarVAyuda" xml:space="preserve">
+    <value>Centrar la caja a lo alto</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.CentrarV" xml:space="preserve">
+    <value>Centrar ↕</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.CentrarVAntes" xml:space="preserve">
+    <value>Centrar </value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.CajaCompleta" xml:space="preserve">
+    <value>Caja completa</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.CajaCompletaAyuda" xml:space="preserve">
+    <value>La caja vuelve a ocupar toda la pantalla, con los márgenes de siempre</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.PlantillasAyuda" xml:space="preserve">
+    <value>Un clic la pone; después se retoca a la derecha</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Plantillas" xml:space="preserve">
+    <value>PLANTILLAS LISTAS</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Nombre" xml:space="preserve">
+    <value>Nombre del tema</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.EsPara" xml:space="preserve">
+    <value>Es para</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.ParaCanciones" xml:space="preserve">
+    <value>Canciones</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.ParaBiblia" xml:space="preserve">
+    <value>Biblia</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.ParaBibliaAyuda" xml:space="preserve">
+    <value>Un tema de Biblia suma lo de la cita, el número de versículo y la segunda versión</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.PestanaLetra" xml:space="preserve">
+    <value>Letra</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.PestanaSombra" xml:space="preserve">
+    <value>Sombra y franjas</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.PestanaFondo" xml:space="preserve">
+    <value>Fondo</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.PestanaLeyenda" xml:space="preserve">
+    <value>Leyenda</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.PestanaTransicion" xml:space="preserve">
+    <value>Transición</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.PestanaBiblia" xml:space="preserve">
+    <value>Biblia</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Tipografia" xml:space="preserve">
+    <value>Tipografía</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.TamanoLetra" xml:space="preserve">
+    <value>Tamaño de la letra</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.TamanoLetraAyuda" xml:space="preserve">
+    <value>El tamaño que se usa cuando el texto entra. En puntos, sobre una pantalla de 1920 × 1080</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.SeAchica" xml:space="preserve">
+    <value>Se achica hasta</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.SeAchicaAyuda" xml:space="preserve">
+    <value>Si el texto es largo la letra se achica sola, pero nunca menos que esto</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Estilo" xml:space="preserve">
+    <value>Estilo</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Negrita" xml:space="preserve">
+    <value>Negrita</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Cursiva" xml:space="preserve">
+    <value>Cursiva</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.CodigoColorAyuda" xml:space="preserve">
+    <value>El código del color, por si lo querés copiar o pegar</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Izquierda" xml:space="preserve">
+    <value>Izquierda</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Centro" xml:space="preserve">
+    <value>Centro</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Derecha" xml:space="preserve">
+    <value>Derecha</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Arriba" xml:space="preserve">
+    <value>Arriba</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.AlMedio" xml:space="preserve">
+    <value>Al medio</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Abajo" xml:space="preserve">
+    <value>Abajo</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Mayusculas" xml:space="preserve">
+    <value>Mayúsculas</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.MayusculasAyuda" xml:space="preserve">
+    <value>Cómo se proyecta la letra, sin tocar el texto guardado</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.ComoEscrito" xml:space="preserve">
+    <value>Como está escrito</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.TodasMayusculas" xml:space="preserve">
+    <value>TODAS MAYÚSCULAS</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.CadaPalabra" xml:space="preserve">
+    <value>Mayúscula En Cada Palabra</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Oracion" xml:space="preserve">
+    <value>Mayúscula inicial (como oración)</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Minusculas" xml:space="preserve">
+    <value>todas minúsculas</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.UnaLinea" xml:space="preserve">
+    <value>Cada renglón en una sola línea</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.UnaLineaAyuda" xml:space="preserve">
+    <value>Achica la letra hasta que ningún renglón se parta en dos</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.DondeVaTexto" xml:space="preserve">
+    <value>Dónde va el texto se decide arrastrando la caja en la vista previa.</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.SombraAyuda" xml:space="preserve">
+    <value>Tres ayudas para que la letra se lea sobre cualquier fondo.</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Sombra" xml:space="preserve">
+    <value>Sombra</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.SombraBajo" xml:space="preserve">
+    <value>Sombra bajo la letra</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.IntensidadAyuda" xml:space="preserve">
+    <value>0 % = invisible · 100 % = negro pleno</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Difusion" xml:space="preserve">
+    <value>Difusión</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.DifusionAyuda" xml:space="preserve">
+    <value>Chico = sombra dura y marcada · grande = difuminada</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Contorno" xml:space="preserve">
+    <value>Contorno</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.ContornoAyuda" xml:space="preserve">
+    <value>Un borde alrededor de cada letra: la salva cuando el fondo tiene el mismo color que el texto</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.GrosorAyuda" xml:space="preserve">
+    <value>0 = sin contorno</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.ColorContorno" xml:space="preserve">
+    <value>Color del contorno</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Franjas" xml:space="preserve">
+    <value>Franjas detrás de cada renglón</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.FranjasAyuda" xml:space="preserve">
+    <value>Una franja de color detrás de cada renglón, como un subtítulo: la letra se lee sobre cualquier video o foto</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.SinFranjas" xml:space="preserve">
+    <value>Sin franjas</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.FranjasTexto" xml:space="preserve">
+    <value>Al ancho del texto</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.FranjasPantalla" xml:space="preserve">
+    <value>De borde a borde de la pantalla</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.FranjasNegras" xml:space="preserve">
+    <value>Negras, letra blanca</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.FranjasBlancas" xml:space="preserve">
+    <value>Blancas, letra negra</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.ColorFranja" xml:space="preserve">
+    <value>Color de la franja</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Opacidad" xml:space="preserve">
+    <value>Opacidad</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.OpacidadAyuda" xml:space="preserve">
+    <value>100 = franja llena · menos = se ve el fondo a través</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.FondoTransparente" xml:space="preserve">
+    <value>Fondo transparente</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.FondoTransparenteAyuda" xml:space="preserve">
+    <value>Con el fondo transparente, detrás de la letra se ve el video o la imagen que pongas desde Medios. Es lo que conviene casi siempre.</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.ImagenPropia" xml:space="preserve">
+    <value>Imagen de fondo propia del tema</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.QuitarImagen" xml:space="preserve">
+    <value>Quitar la imagen</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Examinar" xml:space="preserve">
+    <value>Examinar…</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Oscurecer" xml:space="preserve">
+    <value>Oscurecer el fondo</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.OscurecerAyuda" xml:space="preserve">
+    <value>Una capa negra sobre el fondo, para que la letra se lea mejor</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.LeyendaAyuda" xml:space="preserve">
+    <value>La leyenda es el renglón chico: en las canciones, el título y el autor; en la Biblia, la cita.</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.MostrarLeyenda" xml:space="preserve">
+    <value>Mostrar la leyenda</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.LeyendaDonde" xml:space="preserve">
+    <value>Dónde va</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.LeyendaTamano" xml:space="preserve">
+    <value>Tamaño</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.ColorLeyenda" xml:space="preserve">
+    <value>Color de la leyenda</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.CitaVersiculo" xml:space="preserve">
+    <value>La cita y el versículo</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.MostrarVersion" xml:space="preserve">
+    <value>Mostrar la versión junto a la cita</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.NumeroVersiculo" xml:space="preserve">
+    <value>Número de versículo en el texto</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Selah" xml:space="preserve">
+    <value>Mostrar «Selah» y los títulos de los Salmos</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.SelahAyuda" xml:space="preserve">
+    <value>Destildada (lo normal), «Selah» y los títulos de los Salmos que traen algunas Biblias no se proyectan.</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.DividirAyuda" xml:space="preserve">
+    <value>Un versículo largo pasa en varias diapositivas, con la cita marcada (1/2), (2/2). Se corta de preferencia en un punto, después en una coma, y nunca en medio de una palabra.</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.MaximoAyuda" xml:space="preserve">
+    <value>Cuentan las letras, los espacios y los signos. El tamaño de la letra y «Se achica hasta» siguen valiendo para cada parte.</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.DosVersiones" xml:space="preserve">
+    <value>Cuando se proyectan dos versiones</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.SegundaIgual" xml:space="preserve">
+    <value>La segunda se ve igual que la primera</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.SegundaTamano" xml:space="preserve">
+    <value>Tamaño de la segunda (% de la primera)</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.SegundaCursiva" xml:space="preserve">
+    <value>En cursiva</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.SegundaColor" xml:space="preserve">
+    <value>Color de la segunda</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.UsarCanciones" xml:space="preserve">
+    <value>Usar en canciones</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.UsarCancionesAyuda" xml:space="preserve">
+    <value>Este tema pasa a ser el de todas las canciones que no tengan uno propio</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.UsarBiblia" xml:space="preserve">
+    <value>Usar en Biblia</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.UsarBibliaAyuda" xml:space="preserve">
+    <value>Este tema pasa a ser el que usa toda la Biblia</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Deshacer" xml:space="preserve">
+    <value>Deshacer cambios</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.DeshacerAyuda" xml:space="preserve">
+    <value>El tema vuelve a como estaba guardado</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.Guardar" xml:space="preserve">
+    <value>Guardar tema</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.GuardarAyuda" xml:space="preserve">
+    <value>Guarda y cierra</value>
+    <comment>Ventana de temas.</comment>
+  </data>
+  <data name="Temas.Editor.SinGuardar" xml:space="preserve">
+    <value>●  Cambios sin guardar</value>
+    <comment>Ventana de temas.</comment>
+  </data>
 </root>

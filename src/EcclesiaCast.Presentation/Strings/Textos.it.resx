@@ -8197,4 +8197,367 @@ Clic: usa solo questa · Ctrl+clic: aggiungila come seconda versione</value>
   <data name="Biblia.Importar.IdiomaCodigo" xml:space="preserve">
     <value>es</value>
   </data>
+  <data name="Temas.Editor.AplicarTodas" xml:space="preserve">
+    <value>Applica a tutti i canti…</value>
+  </data>
+  <data name="Temas.Editor.AplicarTodasAyuda" xml:space="preserve">
+    <value>Salva questo tema e fa sì che tutti i canti lo seguano, anche quelli con un tema proprio. Prima chiede.</value>
+  </data>
+  <data name="Temas.Editor.Nuevo" xml:space="preserve">
+    <value>Nuovo tema</value>
+  </data>
+  <data name="Temas.Editor.DuplicarAyuda" xml:space="preserve">
+    <value>Duplica: una copia di ciò che si vede, per provare senza toccare l'originale</value>
+  </data>
+  <data name="Temas.Editor.Eliminar" xml:space="preserve">
+    <value>Elimina tema</value>
+  </data>
+  <data name="Temas.Editor.Lista" xml:space="preserve">
+    <value>TEMI</value>
+  </data>
+  <data name="Temas.Editor.TemaCancionTitulo" xml:space="preserve">
+    <value>TEMA DEL CANTO</value>
+  </data>
+  <data name="Temas.Editor.PartirDe" xml:space="preserve">
+    <value>Parti da</value>
+  </data>
+  <data name="Temas.Editor.PartirDeAyuda" xml:space="preserve">
+    <value>Il tema che il canto prende. Se poi cambi qualcosa, resta come tema proprio del canto.</value>
+  </data>
+  <data name="Temas.Editor.Volver" xml:space="preserve">
+    <value>↺ Torna al tema principale</value>
+  </data>
+  <data name="Temas.Editor.VolverAyuda" xml:space="preserve">
+    <value>Il canto lascia il suo tema e torna a seguire il principale</value>
+  </data>
+  <data name="Temas.Editor.LienzoAyuda" xml:space="preserve">
+    <value>Trascina per spostare · maniglie per le dimensioni · frecce per ritocchi</value>
+  </data>
+  <data name="Temas.Editor.ProbarSobre" xml:space="preserve">
+    <value>Prova su</value>
+  </data>
+  <data name="Temas.Editor.Tablero" xml:space="preserve">
+    <value>Scacchiera</value>
+  </data>
+  <data name="Temas.Editor.TableroAyuda" xml:space="preserve">
+    <value>La scacchiera indica dove il tema lascia vedere ciò che c'è dietro</value>
+  </data>
+  <data name="Temas.Editor.FotoOscura" xml:space="preserve">
+    <value>Foto scura</value>
+  </data>
+  <data name="Temas.Editor.FotoOscuraAyuda" xml:space="preserve">
+    <value>Come si legge il testo su un video o una foto scuri</value>
+  </data>
+  <data name="Temas.Editor.FotoClara" xml:space="preserve">
+    <value>Foto chiara</value>
+  </data>
+  <data name="Temas.Editor.FotoClaraAyuda" xml:space="preserve">
+    <value>Come si legge il testo su un video o una foto chiari</value>
+  </data>
+  <data name="Temas.Editor.TextoLargo" xml:space="preserve">
+    <value>Testo lungo</value>
+  </data>
+  <data name="Temas.Editor.TextoLargoAyuda" xml:space="preserve">
+    <value>Mostra quattro righe o un versetto intero, per vedere fin dove si riduce il carattere</value>
+  </data>
+  <data name="Temas.Editor.VerCaja" xml:space="preserve">
+    <value>Vedi riquadro</value>
+  </data>
+  <data name="Temas.Editor.VerCajaAyuda" xml:space="preserve">
+    <value>Mostra o nasconde il riquadro del testo, per vedere il tema pulito</value>
+  </data>
+  <data name="Temas.Editor.CentrarH" xml:space="preserve">
+    <value>Centra ↔</value>
+  </data>
+  <data name="Temas.Editor.CentrarHAyuda" xml:space="preserve">
+    <value>Centra il riquadro in larghezza</value>
+  </data>
+  <data name="Temas.Editor.CentrarVAyuda" xml:space="preserve">
+    <value>Centra il riquadro in altezza</value>
+  </data>
+  <data name="Temas.Editor.CentrarV" xml:space="preserve">
+    <value>Centra ↕</value>
+  </data>
+  <data name="Temas.Editor.CentrarVAntes" xml:space="preserve">
+    <value>Centra </value>
+  </data>
+  <data name="Temas.Editor.CajaCompleta" xml:space="preserve">
+    <value>Riquadro pieno</value>
+  </data>
+  <data name="Temas.Editor.CajaCompletaAyuda" xml:space="preserve">
+    <value>Il riquadro torna a occupare tutto lo schermo, con i margini di sempre</value>
+  </data>
+  <data name="Temas.Editor.PlantillasAyuda" xml:space="preserve">
+    <value>Un clic lo mette; poi si ritocca a destra</value>
+  </data>
+  <data name="Temas.Editor.Plantillas" xml:space="preserve">
+    <value>MODELLI PRONTI</value>
+  </data>
+  <data name="Temas.Editor.Nombre" xml:space="preserve">
+    <value>Nome del tema</value>
+  </data>
+  <data name="Temas.Editor.EsPara" xml:space="preserve">
+    <value>È per</value>
+  </data>
+  <data name="Temas.Editor.ParaCanciones" xml:space="preserve">
+    <value>Canti</value>
+  </data>
+  <data name="Temas.Editor.ParaBiblia" xml:space="preserve">
+    <value>Bibbia</value>
+  </data>
+  <data name="Temas.Editor.ParaBibliaAyuda" xml:space="preserve">
+    <value>Un tema della Bibbia aggiunge la citazione, il numero del versetto e la seconda versione</value>
+  </data>
+  <data name="Temas.Editor.PestanaLetra" xml:space="preserve">
+    <value>Testo</value>
+  </data>
+  <data name="Temas.Editor.PestanaSombra" xml:space="preserve">
+    <value>Ombra e fasce</value>
+  </data>
+  <data name="Temas.Editor.PestanaFondo" xml:space="preserve">
+    <value>Sfondo</value>
+  </data>
+  <data name="Temas.Editor.PestanaLeyenda" xml:space="preserve">
+    <value>Didascalia</value>
+  </data>
+  <data name="Temas.Editor.PestanaTransicion" xml:space="preserve">
+    <value>Transizione</value>
+  </data>
+  <data name="Temas.Editor.PestanaBiblia" xml:space="preserve">
+    <value>Bibbia</value>
+  </data>
+  <data name="Temas.Editor.Tipografia" xml:space="preserve">
+    <value>Carattere</value>
+  </data>
+  <data name="Temas.Editor.TamanoLetra" xml:space="preserve">
+    <value>Dimensione carattere</value>
+  </data>
+  <data name="Temas.Editor.TamanoLetraAyuda" xml:space="preserve">
+    <value>La dimensione usata quando il testo ci sta. In punti, su uno schermo di 1920 × 1080</value>
+  </data>
+  <data name="Temas.Editor.SeAchica" xml:space="preserve">
+    <value>Si riduce fino a</value>
+  </data>
+  <data name="Temas.Editor.SeAchicaAyuda" xml:space="preserve">
+    <value>Se il testo è lungo il carattere si riduce da solo, ma mai meno di così</value>
+  </data>
+  <data name="Temas.Editor.Estilo" xml:space="preserve">
+    <value>Stile</value>
+  </data>
+  <data name="Temas.Editor.Negrita" xml:space="preserve">
+    <value>Grassetto</value>
+  </data>
+  <data name="Temas.Editor.Cursiva" xml:space="preserve">
+    <value>Corsivo</value>
+  </data>
+  <data name="Temas.Editor.CodigoColorAyuda" xml:space="preserve">
+    <value>Il codice del colore, se vuoi copiarlo o incollarlo</value>
+  </data>
+  <data name="Temas.Editor.Izquierda" xml:space="preserve">
+    <value>Sinistra</value>
+  </data>
+  <data name="Temas.Editor.Centro" xml:space="preserve">
+    <value>Centro</value>
+  </data>
+  <data name="Temas.Editor.Derecha" xml:space="preserve">
+    <value>Destra</value>
+  </data>
+  <data name="Temas.Editor.Arriba" xml:space="preserve">
+    <value>In alto</value>
+  </data>
+  <data name="Temas.Editor.AlMedio" xml:space="preserve">
+    <value>Al centro</value>
+  </data>
+  <data name="Temas.Editor.Abajo" xml:space="preserve">
+    <value>In basso</value>
+  </data>
+  <data name="Temas.Editor.Mayusculas" xml:space="preserve">
+    <value>Maiuscole</value>
+  </data>
+  <data name="Temas.Editor.MayusculasAyuda" xml:space="preserve">
+    <value>Come viene proiettato il testo, senza toccare quello salvato</value>
+  </data>
+  <data name="Temas.Editor.ComoEscrito" xml:space="preserve">
+    <value>Come è scritto</value>
+  </data>
+  <data name="Temas.Editor.TodasMayusculas" xml:space="preserve">
+    <value>TUTTE MAIUSCOLE</value>
+  </data>
+  <data name="Temas.Editor.CadaPalabra" xml:space="preserve">
+    <value>Maiuscola A Ogni Parola</value>
+  </data>
+  <data name="Temas.Editor.Oracion" xml:space="preserve">
+    <value>Maiuscola iniziale (come frase)</value>
+  </data>
+  <data name="Temas.Editor.Minusculas" xml:space="preserve">
+    <value>tutte minuscole</value>
+  </data>
+  <data name="Temas.Editor.UnaLinea" xml:space="preserve">
+    <value>Ogni verso su una sola riga</value>
+  </data>
+  <data name="Temas.Editor.UnaLineaAyuda" xml:space="preserve">
+    <value>Riduce il carattere finché nessuna riga si spezza in due</value>
+  </data>
+  <data name="Temas.Editor.DondeVaTexto" xml:space="preserve">
+    <value>Dove va il testo si decide trascinando il riquadro nell'anteprima.</value>
+  </data>
+  <data name="Temas.Editor.SombraAyuda" xml:space="preserve">
+    <value>Tre aiuti perché il testo si legga su qualsiasi sfondo.</value>
+  </data>
+  <data name="Temas.Editor.Sombra" xml:space="preserve">
+    <value>Ombra</value>
+  </data>
+  <data name="Temas.Editor.SombraBajo" xml:space="preserve">
+    <value>Ombra sotto il testo</value>
+  </data>
+  <data name="Temas.Editor.IntensidadAyuda" xml:space="preserve">
+    <value>0 % = invisibile · 100 % = nero pieno</value>
+  </data>
+  <data name="Temas.Editor.Difusion" xml:space="preserve">
+    <value>Sfocatura</value>
+  </data>
+  <data name="Temas.Editor.DifusionAyuda" xml:space="preserve">
+    <value>Piccolo = ombra dura e netta · grande = sfumata</value>
+  </data>
+  <data name="Temas.Editor.Contorno" xml:space="preserve">
+    <value>Contorno</value>
+  </data>
+  <data name="Temas.Editor.ContornoAyuda" xml:space="preserve">
+    <value>Un bordo attorno a ogni lettera: salva il testo quando lo sfondo ha lo stesso colore</value>
+  </data>
+  <data name="Temas.Editor.GrosorAyuda" xml:space="preserve">
+    <value>0 = senza contorno</value>
+  </data>
+  <data name="Temas.Editor.ColorContorno" xml:space="preserve">
+    <value>Colore del contorno</value>
+  </data>
+  <data name="Temas.Editor.Franjas" xml:space="preserve">
+    <value>Fasce dietro ogni riga</value>
+  </data>
+  <data name="Temas.Editor.FranjasAyuda" xml:space="preserve">
+    <value>Una fascia di colore dietro ogni riga, come un sottotitolo: il testo si legge su qualsiasi video o foto</value>
+  </data>
+  <data name="Temas.Editor.SinFranjas" xml:space="preserve">
+    <value>Senza fasce</value>
+  </data>
+  <data name="Temas.Editor.FranjasTexto" xml:space="preserve">
+    <value>Larghe quanto il testo</value>
+  </data>
+  <data name="Temas.Editor.FranjasPantalla" xml:space="preserve">
+    <value>Da un bordo all'altro dello schermo</value>
+  </data>
+  <data name="Temas.Editor.FranjasNegras" xml:space="preserve">
+    <value>Nere, testo bianco</value>
+  </data>
+  <data name="Temas.Editor.FranjasBlancas" xml:space="preserve">
+    <value>Bianche, testo nero</value>
+  </data>
+  <data name="Temas.Editor.ColorFranja" xml:space="preserve">
+    <value>Colore della fascia</value>
+  </data>
+  <data name="Temas.Editor.Opacidad" xml:space="preserve">
+    <value>Opacità</value>
+  </data>
+  <data name="Temas.Editor.OpacidadAyuda" xml:space="preserve">
+    <value>100 = fascia piena · meno = lo sfondo si vede attraverso</value>
+  </data>
+  <data name="Temas.Editor.FondoTransparente" xml:space="preserve">
+    <value>Sfondo trasparente</value>
+  </data>
+  <data name="Temas.Editor.FondoTransparenteAyuda" xml:space="preserve">
+    <value>Con lo sfondo trasparente, dietro il testo si vede il video o l'immagine che metti da Media. È quasi sempre la scelta migliore.</value>
+  </data>
+  <data name="Temas.Editor.ImagenPropia" xml:space="preserve">
+    <value>Immagine di sfondo propria del tema</value>
+  </data>
+  <data name="Temas.Editor.QuitarImagen" xml:space="preserve">
+    <value>Togli l'immagine</value>
+  </data>
+  <data name="Temas.Editor.Examinar" xml:space="preserve">
+    <value>Sfoglia…</value>
+  </data>
+  <data name="Temas.Editor.Oscurecer" xml:space="preserve">
+    <value>Scurisci lo sfondo</value>
+  </data>
+  <data name="Temas.Editor.OscurecerAyuda" xml:space="preserve">
+    <value>Uno strato nero sullo sfondo, perché il testo si legga meglio</value>
+  </data>
+  <data name="Temas.Editor.LeyendaAyuda" xml:space="preserve">
+    <value>La didascalia è la riga piccola: nei canti, il titolo e l'autore; nella Bibbia, la citazione.</value>
+  </data>
+  <data name="Temas.Editor.MostrarLeyenda" xml:space="preserve">
+    <value>Mostra la didascalia</value>
+  </data>
+  <data name="Temas.Editor.LeyendaDonde" xml:space="preserve">
+    <value>Posizione</value>
+  </data>
+  <data name="Temas.Editor.LeyendaTamano" xml:space="preserve">
+    <value>Dimensione</value>
+  </data>
+  <data name="Temas.Editor.ColorLeyenda" xml:space="preserve">
+    <value>Colore della didascalia</value>
+  </data>
+  <data name="Temas.Editor.CitaVersiculo" xml:space="preserve">
+    <value>La citazione e il versetto</value>
+  </data>
+  <data name="Temas.Editor.MostrarVersion" xml:space="preserve">
+    <value>Mostra la versione accanto alla citazione</value>
+  </data>
+  <data name="Temas.Editor.NumeroVersiculo" xml:space="preserve">
+    <value>Numero del versetto nel testo</value>
+  </data>
+  <data name="Temas.Editor.Selah" xml:space="preserve">
+    <value>Mostra «Selah» e i titoli dei Salmi</value>
+  </data>
+  <data name="Temas.Editor.SelahAyuda" xml:space="preserve">
+    <value>Senza spunta (il normale), «Selah» e i titoli dei Salmi di alcune Bibbie non vengono proiettati.</value>
+  </data>
+  <data name="Temas.Editor.DividirAyuda" xml:space="preserve">
+    <value>Un versetto lungo passa su più diapositive, con la citazione segnata (1/2), (2/2). Si taglia di preferenza a un punto, poi a una virgola, e mai in mezzo a una parola.</value>
+  </data>
+  <data name="Temas.Editor.MaximoAyuda" xml:space="preserve">
+    <value>Contano lettere, spazi e segni. La dimensione del carattere e «Si riduce fino a» valgono ancora per ogni parte.</value>
+  </data>
+  <data name="Temas.Editor.DosVersiones" xml:space="preserve">
+    <value>Quando si proiettano due versioni</value>
+  </data>
+  <data name="Temas.Editor.SegundaIgual" xml:space="preserve">
+    <value>La seconda appare come la prima</value>
+  </data>
+  <data name="Temas.Editor.SegundaTamano" xml:space="preserve">
+    <value>Dimensione della seconda (% della prima)</value>
+  </data>
+  <data name="Temas.Editor.SegundaCursiva" xml:space="preserve">
+    <value>In corsivo</value>
+  </data>
+  <data name="Temas.Editor.SegundaColor" xml:space="preserve">
+    <value>Colore della seconda</value>
+  </data>
+  <data name="Temas.Editor.UsarCanciones" xml:space="preserve">
+    <value>Usa nei canti</value>
+  </data>
+  <data name="Temas.Editor.UsarCancionesAyuda" xml:space="preserve">
+    <value>Questo tema diventa quello di tutti i canti che non ne hanno uno proprio</value>
+  </data>
+  <data name="Temas.Editor.UsarBiblia" xml:space="preserve">
+    <value>Usa nella Bibbia</value>
+  </data>
+  <data name="Temas.Editor.UsarBibliaAyuda" xml:space="preserve">
+    <value>Questo tema diventa quello usato da tutta la Bibbia</value>
+  </data>
+  <data name="Temas.Editor.Deshacer" xml:space="preserve">
+    <value>Annulla modifiche</value>
+  </data>
+  <data name="Temas.Editor.DeshacerAyuda" xml:space="preserve">
+    <value>Il tema torna a com'era salvato</value>
+  </data>
+  <data name="Temas.Editor.Guardar" xml:space="preserve">
+    <value>Salva tema</value>
+  </data>
+  <data name="Temas.Editor.GuardarAyuda" xml:space="preserve">
+    <value>Salva e chiude</value>
+  </data>
+  <data name="Temas.Editor.SinGuardar" xml:space="preserve">
+    <value>●  Modifiche non salvate</value>
+  </data>
 </root>
