@@ -1,4 +1,5 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using EcclesiaCast.Presentation.Strings;
 
 namespace EcclesiaCast.Presentation.ViewModels;
 
@@ -69,12 +70,12 @@ public sealed partial class GlobalSearchViewModel : ObservableObject
             SelectedIndex = 0;
 
         Summary = query.Length == 0
-            ? "Escribí para buscar."
+            ? Textos.Busqueda_Escribi
             : hits.Count switch
             {
-                0 => "Nada con eso.",
-                1 => "1 resultado.",
-                _ => $"{hits.Count} resultados.",
+                0 => Textos.Biblioteca_SinResultados,
+                1 => Textos.Busqueda_UnResultado,
+                _ => string.Format(Textos.Busqueda_Resultados, hits.Count),
             };
     }
 

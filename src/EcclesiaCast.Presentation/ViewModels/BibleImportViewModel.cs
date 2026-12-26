@@ -1,4 +1,5 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using EcclesiaCast.Presentation.Strings;
 
 namespace EcclesiaCast.Presentation.ViewModels;
 
@@ -33,13 +34,13 @@ public sealed partial class BibleImportViewModel(string suggestedName) : Observa
 
         if (name.Length == 0)
         {
-            Error = "El nombre es obligatorio.";
+            Error = Textos.Biblia_Importar_FaltaNombre;
             return BibleImportField.Name;
         }
 
         if (abbreviation.Length == 0)
         {
-            Error = "La abreviatura es obligatoria.";
+            Error = Textos.Biblia_Importar_FaltaAbreviatura;
             return BibleImportField.Abbreviation;
         }
 

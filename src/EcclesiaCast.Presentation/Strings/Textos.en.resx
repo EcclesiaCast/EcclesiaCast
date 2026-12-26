@@ -6130,4 +6130,168 @@ You can download it for free from Microsoft's site; Windows 11 usually has it in
   <data name="Musica.YouTube.NoSeReprodujo" xml:space="preserve">
     <value>Couldn't play “{0}”. {1}</value>
   </data>
+  <data name="Biblia.Ejemplo.GuardarTitulo" xml:space="preserve">
+    <value>Save the example</value>
+  </data>
+  <data name="Biblia.Ejemplo.FiltroOpenSong" xml:space="preserve">
+    <value>OpenSong XML (*.xml)</value>
+  </data>
+  <data name="Biblia.Ejemplo.Guardado" xml:space="preserve">
+    <value>✓ Saved: {0}</value>
+  </data>
+  <data name="Biblia.Ejemplo.Copiado" xml:space="preserve">
+    <value>✓ Copied. Paste it into the AI chat ({0}).</value>
+  </data>
+  <data name="Transmision.Salida.NoSeCopio" xml:space="preserve">
+    <value>Couldn't copy right now: try again.</value>
+  </data>
+  <data name="Biblia.Ejemplo.AyudaMac" xml:space="preserve">
+    <value>Saves an example file (Psalm 23 and John 3:16-17, Reina-Valera 1909) to open it with TextEdit</value>
+  </data>
+  <data name="Biblia.Ejemplo.AyudaWindows" xml:space="preserve">
+    <value>Saves an example file (Psalm 23 and John 3:16-17, Reina-Valera 1909) to open it with Notepad</value>
+  </data>
+  <data name="Biblia.Paquete.TodosIdiomas" xml:space="preserve">
+    <value>All languages</value>
+  </data>
+  <data name="Biblia.Paquete.MarcaUna" xml:space="preserve">
+    <value>Tick at least one version.</value>
+  </data>
+  <data name="Biblia.Importar.FaltaNombre" xml:space="preserve">
+    <value>The name is required.</value>
+  </data>
+  <data name="Biblia.Importar.FaltaAbreviatura" xml:space="preserve">
+    <value>The abbreviation is required.</value>
+  </data>
+  <data name="Transmision.Salida.CopiadaObs" xml:space="preserve">
+    <value>✓ Copied. Paste it into a new “Browser Source” in OBS.</value>
+  </data>
+  <data name="Transmision.Salida.Copiada" xml:space="preserve">
+    <value>✓ Copied.</value>
+  </data>
+  <data name="Transmision.Salida.PinNuevo" xml:space="preserve">
+    <value>A new PIN is generated for OBS and vMix. The addresses you already pasted stop working until you copy the new ones.
+
+The phone PIN doesn't change.</value>
+  </data>
+  <data name="Transmision.Salida.PinCambiado" xml:space="preserve">
+    <value>✓ OBS PIN changed. Copy the new addresses.</value>
+  </data>
+  <data name="Transmision.Estilos.FondoArchivo" xml:space="preserve">
+    <value>Stream background</value>
+  </data>
+  <data name="Transmision.Estilos.SinPreviaMac" xml:space="preserve">
+    <value>On the Mac there's no preview inside the program. “View in browser” opens this layer's page as OBS receives it: it shows what's on screen with the saved design, so changes appear there after “Save”.</value>
+  </data>
+  <data name="Transmision.Estilos.SinPreviaMacApagada" xml:space="preserve">
+    <value>On the Mac there's no preview inside the program. To see this layer in the browser, turn on the stream with Stream → Output for OBS or vMix… and reopen this window.</value>
+  </data>
+  <data name="Transmision.Estilos.ConfigExtra" xml:space="preserve">
+    <value>  Extra box settings</value>
+  </data>
+  <data name="Transmision.Estilos.NingunArchivo" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="Cuenta.Ventana.HoraInvalida" xml:space="preserve">
+    <value>Type the time like 10:30 or 19:00.</value>
+  </data>
+  <data name="Cuenta.Ventana.MinutosInvalidos" xml:space="preserve">
+    <value>Enter how many minutes are left, for example 5.</value>
+  </data>
+  <data name="Comentarios.Titulo.Preguntar" xml:space="preserve">
+    <value>Want to send us a comment?</value>
+  </data>
+  <data name="Comentarios.Texto.AntesDeCerrar" xml:space="preserve">
+    <value>Before closing: tell us what worked well, what failed or what you missed. It's optional and takes less than a minute.</value>
+  </data>
+  <data name="Comentarios.Titulo.Cierre" xml:space="preserve">
+    <value>The program closed unexpectedly last time</value>
+  </data>
+  <data name="Comentarios.Texto.Cierre" xml:space="preserve">
+    <value>Sorry about that. If you tell us what you were doing, we can fix it. Tick “Attach the usage summary” so we can see the latest errors.</value>
+  </data>
+  <data name="Comentarios.Titulo.Enviar" xml:space="preserve">
+    <value>Send feedback</value>
+  </data>
+  <data name="Comentarios.Texto.Enviar" xml:space="preserve">
+    <value>Tell us what worked well, what failed or what you missed. A person reads it, not a program.</value>
+  </data>
+  <data name="Comentarios.Estado.FaltaTexto" xml:space="preserve">
+    <value>Write what happened or what you want to tell us. If you don't want to send anything, click “Not now”.</value>
+  </data>
+  <data name="Comentarios.Estado.Enviando" xml:space="preserve">
+    <value>Sending…</value>
+  </data>
+  <data name="Comentarios.Estado.NoSeEnvio" xml:space="preserve">
+    <value>Couldn't send it. Is there internet? Try again, or click “Not now” to continue without sending.</value>
+  </data>
+  <data name="Comentarios.Estado.Gracias" xml:space="preserve">
+    <value>Thank you! We got your feedback.</value>
+  </data>
+  <data name="Medios.Relleno.SinImagen" xml:space="preserve">
+    <value>No library image</value>
+  </data>
+  <data name="Medios.Relleno.SinPestana" xml:space="preserve">
+    <value>No tab</value>
+  </data>
+  <data name="Medios.Relleno.Pestana" xml:space="preserve">
+    <value>Tab “{0}”</value>
+  </data>
+  <data name="Busqueda.Escribi" xml:space="preserve">
+    <value>Type to search.</value>
+  </data>
+  <data name="Busqueda.UnResultado" xml:space="preserve">
+    <value>1 result.</value>
+  </data>
+  <data name="Busqueda.Resultados" xml:space="preserve">
+    <value>{0} results.</value>
+  </data>
+  <data name="Canciones.Menu.CrearDesdeCero" xml:space="preserve">
+    <value>Create from scratch</value>
+  </data>
+  <data name="Canciones.Menu.CrearAyuda" xml:space="preserve">
+    <value>A new blank song to write the lyrics in</value>
+  </data>
+  <data name="Canciones.Menu.BuscarInternet" xml:space="preserve">
+    <value>Search the internet…</value>
+  </data>
+  <data name="Canciones.Menu.TraerDeOtro" xml:space="preserve">
+    <value>Bring from another program…</value>
+  </data>
+  <data name="Canciones.Menu.TraerAyuda" xml:space="preserve">
+    <value>ProPresenter or EasyWorship: finds where their libraries are installed and brings them in whole</value>
+  </data>
+  <data name="Canciones.Menu.ImportarArchivo" xml:space="preserve">
+    <value>Import file (.txt, .pro)…</value>
+  </data>
+  <data name="Canciones.Menu.ImportarAyuda" xml:space="preserve">
+    <value>Pick individual text or ProPresenter files</value>
+  </data>
+  <data name="Canciones.Menu.FondoEsteAyuda" xml:space="preserve">
+    <value>The image or video you see now becomes this song's background</value>
+  </data>
+  <data name="Biblia.Menu.FondoEsteAyuda" xml:space="preserve">
+    <value>The image or video you see now becomes the Bible background</value>
+  </data>
+  <data name="Canciones.Menu.SinFondos" xml:space="preserve">
+    <value>There are no backgrounds in the library yet (Backgrounds → Download more backgrounds…)</value>
+  </data>
+  <data name="Canciones.Menu.ElegirFondo" xml:space="preserve">
+    <value>Choose a background from the library</value>
+  </data>
+  <data name="Canciones.Menu.QuitarFondo" xml:space="preserve">
+    <value>Remove own background</value>
+  </data>
+  <data name="Medios.Copia.Fallo" xml:space="preserve">
+    <value>Couldn't make the copy. The original will be projected.</value>
+  </data>
+  <data name="Medios.Copia.Preparando" xml:space="preserve">
+    <value>Preparing the light copy of “{0}”</value>
+  </data>
+  <data name="Medios.Copia.Empezando" xml:space="preserve">
+    <value>Starting… it can take several minutes, depending on the video length.</value>
+  </data>
+  <data name="Medios.Copia.Avance" xml:space="preserve">
+    <value>Preparing the copy… {0:0}%</value>
+  </data>
 </root>

@@ -17,23 +17,23 @@ public static class LibraryMenus
     /// </summary>
     public static IReadOnlyList<MenuRow> AddSong(MainViewModel vm) =>
     [
-        new MenuRow(MenuRowKind.Item, "Crear desde cero", Command: vm.NewSongCommand,
-            ToolTip: "Una canción nueva en blanco, para escribir la letra"),
+        new MenuRow(MenuRowKind.Item, Textos.Canciones_Menu_CrearDesdeCero, Command: vm.NewSongCommand,
+            ToolTip: Textos.Canciones_Menu_CrearAyuda),
         MenuRow.Separator,
         // The search by a line of the lyrics needs the browser that comes with
         // the web engine (Feature.WebPanel): where there is none (the Mac),
         // it is not promised, as its window does not (PhraseSearchPromised).
-        new MenuRow(MenuRowKind.Item, "Buscar en internet…", Command: vm.SearchSongsOnlineCommand,
+        new MenuRow(MenuRowKind.Item, Textos.Canciones_Menu_BuscarInternet, Command: vm.SearchSongsOnlineCommand,
             ToolTip: vm.HasWebPanel
                 ? Textos.Canciones_Agregar_InternetAyuda
                 : Textos.Canciones_Agregar_InternetAyudaSinFrase),
         MenuRow.Separator,
-        new MenuRow(MenuRowKind.Item, "Traer de otro programa…", Command: vm.ImportFromOtherProgramCommand,
-            ToolTip: "ProPresenter o EasyWorship: busca solo dónde están instaladas sus bibliotecas y las trae enteras"),
+        new MenuRow(MenuRowKind.Item, Textos.Canciones_Menu_TraerDeOtro, Command: vm.ImportFromOtherProgramCommand,
+            ToolTip: Textos.Canciones_Menu_TraerAyuda),
         new MenuRow(MenuRowKind.Item, Textos.Canciones_Agregar_PowerPoint, Command: vm.ImportFromPowerPointCommand,
             ToolTip: Textos.Canciones_Agregar_PowerPointAyuda),
-        new MenuRow(MenuRowKind.Item, "Importar archivo (.txt, .pro)…", Command: vm.ImportSongsCommand,
-            ToolTip: "Elegir archivos sueltos de texto o de ProPresenter"),
+        new MenuRow(MenuRowKind.Item, Textos.Canciones_Menu_ImportarArchivo, Command: vm.ImportSongsCommand,
+            ToolTip: Textos.Canciones_Menu_ImportarAyuda),
     ];
 
     /// <summary>
@@ -48,7 +48,7 @@ public static class LibraryMenus
     public static IReadOnlyList<MenuRow> SongBackground(MainViewModel vm, Action? pickFill = null) =>
         OwnBackground(
             vm.UseCurrentBackgroundForSongCommand,
-            "La imagen o el video que se ve ahora pasa a ser el fondo de esta canción",
+            Textos.Canciones_Menu_FondoEsteAyuda,
             vm.RemoveSongBackgroundCommand,
             vm.SongHasOwnBackground,
             BackgroundChoices(vm, vm.UseMediaAsSongBackgroundCommand),
@@ -58,7 +58,7 @@ public static class LibraryMenus
     public static IReadOnlyList<MenuRow> BibleBackground(MainViewModel vm, Action? pickFill = null) =>
         OwnBackground(
             vm.UseCurrentBackgroundForBibleCommand,
-            "La imagen o el video que se ve ahora pasa a ser el fondo de la Biblia",
+            Textos.Biblia_Menu_FondoEsteAyuda,
             vm.RemoveBibleBackgroundCommand,
             vm.BibleHasOwnBackground,
             BackgroundChoices(vm, vm.UseMediaAsBibleBackgroundCommand),
@@ -85,9 +85,9 @@ public static class LibraryMenus
             .ToList();
 
         return tabs.Count == 0
-            ? new MenuRow(MenuRowKind.Item, "No hay fondos en la biblioteca todavía (Fondos → Bajar más fondos…)",
+            ? new MenuRow(MenuRowKind.Item, Textos.Canciones_Menu_SinFondos,
                 IsEnabled: false)
-            : new MenuRow(MenuRowKind.Item, "Elegir un fondo de la biblioteca", Rows: tabs);
+            : new MenuRow(MenuRowKind.Item, Textos.Canciones_Menu_ElegirFondo, Rows: tabs);
     }
 
     private static IReadOnlyList<MenuRow> OwnBackground(
@@ -95,12 +95,12 @@ public static class LibraryMenus
     {
         var rows = new List<MenuRow>
         {
-            new(MenuRowKind.Item, "Usar el fondo que está en pantalla", Command: useCurrent, ToolTip: useCurrentTip),
+            new(MenuRowKind.Item, Textos.FondoDiapositiva_Menu_UsarElDePantalla, Command: useCurrent, ToolTip: useCurrentTip),
         };
         if (pickFill is not null)
             rows.Add(new MenuRow(MenuRowKind.Item, Textos.Fondo_ColorODegrade, Click: pickFill,
                 ToolTip: Textos.Fondo_ColorODegradeAyuda));
-        rows.Add(new MenuRow(MenuRowKind.Item, "Quitar el fondo propio", Command: remove, IsEnabled: hasOwn));
+        rows.Add(new MenuRow(MenuRowKind.Item, Textos.Canciones_Menu_QuitarFondo, Command: remove, IsEnabled: hasOwn));
         rows.Add(MenuRow.Separator);
         rows.Add(choices);
         return rows;

@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using CommunityToolkit.Mvvm.ComponentModel;
+using EcclesiaCast.Presentation.Strings;
 
 namespace EcclesiaCast.Presentation.ViewModels;
 
@@ -27,7 +28,7 @@ public sealed partial class BiblePackageRow(string title, string detail, bool is
 public sealed partial class BiblePackageViewModel : ObservableObject
 {
     /// <summary>The choice of the picker that shows every row.</summary>
-    public const string AllGroups = "Todos los idiomas";
+    public static string AllGroups => Textos.Biblia_Paquete_TodosIdiomas;
 
     private readonly IReadOnlyList<BiblePackageRow> _rows;
     private readonly string _acceptText;
@@ -89,7 +90,7 @@ public sealed partial class BiblePackageViewModel : ObservableObject
         _rows.Select((row, index) => (row, index)).Where(t => t.row.IsChecked).Select(t => t.index).ToList();
 
     partial void OnSelectedGroupChanged(string? value) =>
-        VisibleRows = value is null or AllGroups
+        VisibleRows = value is null || value == AllGroups
             ? _rows
             : _rows.Where(r => r.Group == value).ToList();
 
@@ -122,7 +123,7 @@ public sealed partial class BiblePackageViewModel : ObservableObject
     {
         if (_rows.All(r => !r.IsChecked))
         {
-            Notice.Show("Marcá al menos una versión.");
+            Notice.Show(Textos.Biblia_Paquete_MarcaUna);
             return false;
         }
 

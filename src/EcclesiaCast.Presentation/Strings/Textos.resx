@@ -7470,4 +7470,222 @@ Se descarga gratis desde el sitio de Microsoft; en Windows 11 suele venir instal
     <value>No se pudo reproducir «{0}». {1}</value>
     <comment>Pestaña Música: YouTube y repetición. {0}: name. {1}: YtDlp.ExplainMusic(ex).</comment>
   </data>
+  <data name="Biblia.Ejemplo.GuardarTitulo" xml:space="preserve">
+    <value>Guardar el ejemplo</value>
+    <comment>Ventana «Cómo preparar una Biblia para importar».</comment>
+  </data>
+  <data name="Biblia.Ejemplo.FiltroOpenSong" xml:space="preserve">
+    <value>XML de OpenSong (*.xml)</value>
+    <comment>Ventana «Cómo preparar una Biblia para importar».</comment>
+  </data>
+  <data name="Biblia.Ejemplo.Guardado" xml:space="preserve">
+    <value>✓ Guardado: {0}</value>
+    <comment>Ventana «Cómo preparar una Biblia para importar». {0}: Path.GetFileName(path).</comment>
+  </data>
+  <data name="Biblia.Ejemplo.Copiado" xml:space="preserve">
+    <value>✓ Copiado. Pegalo en el chat de la IA ({0}).</value>
+    <comment>Ventana «Cómo preparar una Biblia para importar». {0}: (IsMac ? "⌘V" : "Ctrl+V").</comment>
+  </data>
+  <data name="Transmision.Salida.NoSeCopio" xml:space="preserve">
+    <value>No se pudo copiar ahora: probá de nuevo.</value>
+    <comment>Ventana «Cómo preparar una Biblia para importar».</comment>
+  </data>
+  <data name="Biblia.Ejemplo.AyudaMac" xml:space="preserve">
+    <value>Guarda un archivo de ejemplo (Salmo 23 y Juan 3:16-17, Reina-Valera 1909) para abrirlo con TextEdit</value>
+    <comment>Ventana «Cómo preparar una Biblia para importar».</comment>
+  </data>
+  <data name="Biblia.Ejemplo.AyudaWindows" xml:space="preserve">
+    <value>Guarda un archivo de ejemplo (Salmo 23 y Juan 3:16-17, Reina-Valera 1909) para abrirlo con el Bloc de notas</value>
+    <comment>Ventana «Cómo preparar una Biblia para importar».</comment>
+  </data>
+  <data name="Biblia.Paquete.TodosIdiomas" xml:space="preserve">
+    <value>Todos los idiomas</value>
+    <comment>Elegir Biblias de un paquete.</comment>
+  </data>
+  <data name="Biblia.Paquete.MarcaUna" xml:space="preserve">
+    <value>Marcá al menos una versión.</value>
+    <comment>Elegir Biblias de un paquete.</comment>
+  </data>
+  <data name="Biblia.Importar.FaltaNombre" xml:space="preserve">
+    <value>El nombre es obligatorio.</value>
+    <comment>Importar una Biblia.</comment>
+  </data>
+  <data name="Biblia.Importar.FaltaAbreviatura" xml:space="preserve">
+    <value>La abreviatura es obligatoria.</value>
+    <comment>Importar una Biblia.</comment>
+  </data>
+  <data name="Transmision.Salida.CopiadaObs" xml:space="preserve">
+    <value>✓ Copiada. Pegala en un «Browser Source» nuevo de OBS.</value>
+    <comment>Ventana de la salida para OBS o vMix.</comment>
+  </data>
+  <data name="Transmision.Salida.Copiada" xml:space="preserve">
+    <value>✓ Copiada.</value>
+    <comment>Ventana de la salida para OBS o vMix.</comment>
+  </data>
+  <data name="Transmision.Salida.PinNuevo" xml:space="preserve">
+    <value>Se genera un PIN nuevo para OBS y vMix. Las direcciones que ya pegaste dejan de funcionar hasta que copies las nuevas.
+
+El PIN del celular no cambia.</value>
+    <comment>Ventana de la salida para OBS o vMix.</comment>
+  </data>
+  <data name="Transmision.Salida.PinCambiado" xml:space="preserve">
+    <value>✓ PIN de OBS cambiado. Copiá las direcciones nuevas.</value>
+    <comment>Ventana de la salida para OBS o vMix.</comment>
+  </data>
+  <data name="Transmision.Estilos.FondoArchivo" xml:space="preserve">
+    <value>Fondo de la transmisión</value>
+    <comment>Estilos de la transmisión. Título del selector de archivos.</comment>
+  </data>
+  <data name="Transmision.Estilos.SinPreviaMac" xml:space="preserve">
+    <value>En la Mac no hay vista previa dentro del programa. «Ver en el navegador» abre la página de esta capa como la recibe OBS: muestra lo que está en pantalla con el diseño guardado, así que los cambios se ven ahí después de «Guardar».</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Estilos.SinPreviaMacApagada" xml:space="preserve">
+    <value>En la Mac no hay vista previa dentro del programa. Para ver esta capa en el navegador, prendé la transmisión con Transmisión → Salida para OBS o vMix… y volvé a abrir esta ventana.</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Estilos.ConfigExtra" xml:space="preserve">
+    <value>  Configuración extra del recuadro</value>
+    <comment>Estilos de la transmisión.</comment>
+  </data>
+  <data name="Transmision.Estilos.NingunArchivo" xml:space="preserve">
+    <value>Ninguno</value>
+    <comment>Estilos de la transmisión. Cuando no hay archivo de fondo elegido.</comment>
+  </data>
+  <data name="Cuenta.Ventana.HoraInvalida" xml:space="preserve">
+    <value>Escribí la hora como 10:30 o 19:00.</value>
+    <comment>Cuenta regresiva.</comment>
+  </data>
+  <data name="Cuenta.Ventana.MinutosInvalidos" xml:space="preserve">
+    <value>Poné cuántos minutos faltan, por ejemplo 5.</value>
+    <comment>Cuenta regresiva.</comment>
+  </data>
+  <data name="Comentarios.Titulo.Preguntar" xml:space="preserve">
+    <value>¿Querés enviarnos algún comentario?</value>
+    <comment>Ventana de enviar comentarios.</comment>
+  </data>
+  <data name="Comentarios.Texto.AntesDeCerrar" xml:space="preserve">
+    <value>Antes de cerrar: contanos qué anduvo bien, qué falló o qué te faltó. Es opcional y no lleva más de un minuto.</value>
+    <comment>Ventana de enviar comentarios.</comment>
+  </data>
+  <data name="Comentarios.Titulo.Cierre" xml:space="preserve">
+    <value>El programa se cerró de golpe la última vez</value>
+    <comment>Ventana de enviar comentarios.</comment>
+  </data>
+  <data name="Comentarios.Texto.Cierre" xml:space="preserve">
+    <value>Perdón por eso. Si nos contás qué estabas haciendo, lo podemos arreglar. Tildá «Adjuntar el resumen de uso» para que veamos los últimos errores.</value>
+    <comment>Ventana de enviar comentarios.</comment>
+  </data>
+  <data name="Comentarios.Titulo.Enviar" xml:space="preserve">
+    <value>Enviar comentarios</value>
+    <comment>Ventana de enviar comentarios.</comment>
+  </data>
+  <data name="Comentarios.Texto.Enviar" xml:space="preserve">
+    <value>Contanos qué anduvo bien, qué falló o qué te faltó. Lo lee una persona, no un programa.</value>
+    <comment>Ventana de enviar comentarios.</comment>
+  </data>
+  <data name="Comentarios.Estado.FaltaTexto" xml:space="preserve">
+    <value>Escribí qué pasó o qué querés contarnos. Si no querés mandar nada, tocá «Ahora no».</value>
+    <comment>Ventana de enviar comentarios.</comment>
+  </data>
+  <data name="Comentarios.Estado.Enviando" xml:space="preserve">
+    <value>Enviando…</value>
+    <comment>Ventana de enviar comentarios.</comment>
+  </data>
+  <data name="Comentarios.Estado.NoSeEnvio" xml:space="preserve">
+    <value>No se pudo enviar. ¿Hay internet? Probá de nuevo, o tocá «Ahora no» para seguir sin enviar.</value>
+    <comment>Ventana de enviar comentarios.</comment>
+  </data>
+  <data name="Comentarios.Estado.Gracias" xml:space="preserve">
+    <value>¡Gracias! Recibimos tu comentario.</value>
+    <comment>Ventana de enviar comentarios.</comment>
+  </data>
+  <data name="Medios.Relleno.SinImagen" xml:space="preserve">
+    <value>Sin imagen de la biblioteca</value>
+    <comment>Lista de imágenes para rellenar bordes.</comment>
+  </data>
+  <data name="Medios.Relleno.SinPestana" xml:space="preserve">
+    <value>Sin pestaña</value>
+    <comment>Lista de imágenes para rellenar bordes.</comment>
+  </data>
+  <data name="Medios.Relleno.Pestana" xml:space="preserve">
+    <value>Pestaña «{0}»</value>
+    <comment>Lista de imágenes para rellenar bordes.</comment>
+  </data>
+  <data name="Busqueda.Escribi" xml:space="preserve">
+    <value>Escribí para buscar.</value>
+    <comment>Buscar en todo.</comment>
+  </data>
+  <data name="Busqueda.UnResultado" xml:space="preserve">
+    <value>1 resultado.</value>
+    <comment>Buscar en todo.</comment>
+  </data>
+  <data name="Busqueda.Resultados" xml:space="preserve">
+    <value>{0} resultados.</value>
+    <comment>Buscar en todo. {0}: hits.Count.</comment>
+  </data>
+  <data name="Canciones.Menu.CrearDesdeCero" xml:space="preserve">
+    <value>Crear desde cero</value>
+    <comment>Menús de la biblioteca (botón de agregar canción y fondo de la canción).</comment>
+  </data>
+  <data name="Canciones.Menu.CrearAyuda" xml:space="preserve">
+    <value>Una canción nueva en blanco, para escribir la letra</value>
+    <comment>Menús de la biblioteca (botón de agregar canción y fondo de la canción).</comment>
+  </data>
+  <data name="Canciones.Menu.BuscarInternet" xml:space="preserve">
+    <value>Buscar en internet…</value>
+    <comment>Menús de la biblioteca (botón de agregar canción y fondo de la canción).</comment>
+  </data>
+  <data name="Canciones.Menu.TraerDeOtro" xml:space="preserve">
+    <value>Traer de otro programa…</value>
+    <comment>Menús de la biblioteca (botón de agregar canción y fondo de la canción).</comment>
+  </data>
+  <data name="Canciones.Menu.TraerAyuda" xml:space="preserve">
+    <value>ProPresenter o EasyWorship: busca solo dónde están instaladas sus bibliotecas y las trae enteras</value>
+    <comment>Menús de la biblioteca (botón de agregar canción y fondo de la canción).</comment>
+  </data>
+  <data name="Canciones.Menu.ImportarArchivo" xml:space="preserve">
+    <value>Importar archivo (.txt, .pro)…</value>
+    <comment>Menús de la biblioteca (botón de agregar canción y fondo de la canción).</comment>
+  </data>
+  <data name="Canciones.Menu.ImportarAyuda" xml:space="preserve">
+    <value>Elegir archivos sueltos de texto o de ProPresenter</value>
+    <comment>Menús de la biblioteca (botón de agregar canción y fondo de la canción).</comment>
+  </data>
+  <data name="Canciones.Menu.FondoEsteAyuda" xml:space="preserve">
+    <value>La imagen o el video que se ve ahora pasa a ser el fondo de esta canción</value>
+    <comment>Menús de la biblioteca (botón de agregar canción y fondo de la canción).</comment>
+  </data>
+  <data name="Biblia.Menu.FondoEsteAyuda" xml:space="preserve">
+    <value>La imagen o el video que se ve ahora pasa a ser el fondo de la Biblia</value>
+    <comment>Menús de la biblioteca (botón de agregar canción y fondo de la canción).</comment>
+  </data>
+  <data name="Canciones.Menu.SinFondos" xml:space="preserve">
+    <value>No hay fondos en la biblioteca todavía (Fondos → Bajar más fondos…)</value>
+    <comment>Menús de la biblioteca (botón de agregar canción y fondo de la canción).</comment>
+  </data>
+  <data name="Canciones.Menu.ElegirFondo" xml:space="preserve">
+    <value>Elegir un fondo de la biblioteca</value>
+    <comment>Menús de la biblioteca (botón de agregar canción y fondo de la canción).</comment>
+  </data>
+  <data name="Canciones.Menu.QuitarFondo" xml:space="preserve">
+    <value>Quitar el fondo propio</value>
+    <comment>Menús de la biblioteca (botón de agregar canción y fondo de la canción).</comment>
+  </data>
+  <data name="Medios.Copia.Fallo" xml:space="preserve">
+    <value>No se pudo hacer la copia. Se va a proyectar el original.</value>
+    <comment>Ventana de la copia liviana de un video.</comment>
+  </data>
+  <data name="Medios.Copia.Preparando" xml:space="preserve">
+    <value>Preparando la copia liviana de «{0}»</value>
+    <comment>Ventana de la copia liviana de un video. {0}: name.</comment>
+  </data>
+  <data name="Medios.Copia.Empezando" xml:space="preserve">
+    <value>Empezando… puede tardar varios minutos, según el largo del video.</value>
+    <comment>Ventana de la copia liviana de un video.</comment>
+  </data>
+  <data name="Medios.Copia.Avance" xml:space="preserve">
+    <value>Preparando la copia… {0:0} %</value>
+    <comment>Ventana de la copia liviana de un video. {0}: Math.Round(fraction * 100).</comment>
+  </data>
 </root>

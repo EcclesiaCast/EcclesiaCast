@@ -1,4 +1,5 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using EcclesiaCast.Presentation.Strings;
 using Serilog;
 
 namespace EcclesiaCast.Presentation.ViewModels;
@@ -11,7 +12,7 @@ namespace EcclesiaCast.Presentation.ViewModels;
 /// </summary>
 public sealed partial class LightCopyViewModel : ObservableObject
 {
-    private const string FailedMessage = "No se pudo hacer la copia. Se va a proyectar el original.";
+    private static string FailedMessage => Textos.Medios_Copia_Fallo;
 
     private readonly string _name;
     private readonly Func<IProgress<double>, CancellationToken, Task<bool>> _work;
@@ -25,7 +26,7 @@ public sealed partial class LightCopyViewModel : ObservableObject
     {
         _name = name;
         _work = work;
-        Title = $"Preparando la copia liviana de «{name}»";
+        Title = string.Format(Textos.Medios_Copia_Preparando, name);
     }
 
     /// <summary>The one that makes the real copy of the video at <paramref name="path"/>.</summary>
@@ -35,7 +36,7 @@ public sealed partial class LightCopyViewModel : ObservableObject
     public string Title { get; }
 
     [ObservableProperty]
-    private string _status = "Empezando… puede tardar varios minutos, según el largo del video.";
+    private string _status = Textos.Medios_Copia_Empezando;
 
     /// <summary>Until ffmpeg reports the first position there is nothing to measure.</summary>
     [ObservableProperty]
@@ -46,7 +47,7 @@ public sealed partial class LightCopyViewModel : ObservableObject
     private double _percent;
 
     [ObservableProperty]
-    private string _closeText = "Cancelar";
+    private string _closeText = Textos.Actualizar_Cancelar;
 
     /// <summary>The window has to close now.</summary>
     public event Action? CloseRequested;
@@ -68,7 +69,7 @@ public sealed partial class LightCopyViewModel : ObservableObject
         {
             IsIndeterminate = false;
             Percent = fraction * 100;
-            Status = $"Preparando la copia… {Math.Round(fraction * 100):0} %";
+            Status = string.Format(Textos.Medios_Copia_Avance, Math.Round(fraction * 100));
         });
 
         try
@@ -129,6 +130,6 @@ public sealed partial class LightCopyViewModel : ObservableObject
     {
         _finished = true;
         IsIndeterminate = false;
-        CloseText = "Cerrar";
+        CloseText = Textos.Actualizar_Cerrar;
     }
 }

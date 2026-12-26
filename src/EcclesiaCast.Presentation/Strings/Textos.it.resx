@@ -6130,4 +6130,168 @@ Si scarica gratis dal sito di Microsoft; su Windows 11 di solito è già install
   <data name="Musica.YouTube.NoSeReprodujo" xml:space="preserve">
     <value>Impossibile riprodurre «{0}». {1}</value>
   </data>
+  <data name="Biblia.Ejemplo.GuardarTitulo" xml:space="preserve">
+    <value>Salva l'esempio</value>
+  </data>
+  <data name="Biblia.Ejemplo.FiltroOpenSong" xml:space="preserve">
+    <value>XML di OpenSong (*.xml)</value>
+  </data>
+  <data name="Biblia.Ejemplo.Guardado" xml:space="preserve">
+    <value>✓ Salvato: {0}</value>
+  </data>
+  <data name="Biblia.Ejemplo.Copiado" xml:space="preserve">
+    <value>✓ Copiato. Incollalo nella chat della IA ({0}).</value>
+  </data>
+  <data name="Transmision.Salida.NoSeCopio" xml:space="preserve">
+    <value>Impossibile copiare ora: riprova.</value>
+  </data>
+  <data name="Biblia.Ejemplo.AyudaMac" xml:space="preserve">
+    <value>Salva un file di esempio (Salmo 23 e Giovanni 3,16-17, Reina-Valera 1909) da aprire con TextEdit</value>
+  </data>
+  <data name="Biblia.Ejemplo.AyudaWindows" xml:space="preserve">
+    <value>Salva un file di esempio (Salmo 23 e Giovanni 3,16-17, Reina-Valera 1909) da aprire con il Blocco note</value>
+  </data>
+  <data name="Biblia.Paquete.TodosIdiomas" xml:space="preserve">
+    <value>Tutte le lingue</value>
+  </data>
+  <data name="Biblia.Paquete.MarcaUna" xml:space="preserve">
+    <value>Spunta almeno una versione.</value>
+  </data>
+  <data name="Biblia.Importar.FaltaNombre" xml:space="preserve">
+    <value>Il nome è obbligatorio.</value>
+  </data>
+  <data name="Biblia.Importar.FaltaAbreviatura" xml:space="preserve">
+    <value>L'abbreviazione è obbligatoria.</value>
+  </data>
+  <data name="Transmision.Salida.CopiadaObs" xml:space="preserve">
+    <value>✓ Copiato. Incollalo in una nuova «Browser Source» di OBS.</value>
+  </data>
+  <data name="Transmision.Salida.Copiada" xml:space="preserve">
+    <value>✓ Copiato.</value>
+  </data>
+  <data name="Transmision.Salida.PinNuevo" xml:space="preserve">
+    <value>Viene generato un nuovo PIN per OBS e vMix. Gli indirizzi che hai già incollato smettono di funzionare finché non copi quelli nuovi.
+
+Il PIN del telefono non cambia.</value>
+  </data>
+  <data name="Transmision.Salida.PinCambiado" xml:space="preserve">
+    <value>✓ PIN di OBS cambiato. Copia i nuovi indirizzi.</value>
+  </data>
+  <data name="Transmision.Estilos.FondoArchivo" xml:space="preserve">
+    <value>Sfondo della diretta</value>
+  </data>
+  <data name="Transmision.Estilos.SinPreviaMac" xml:space="preserve">
+    <value>Sul Mac non c'è anteprima dentro il programma. «Vedi nel browser» apre la pagina di questo livello come la riceve OBS: mostra ciò che è sullo schermo con il design salvato, quindi le modifiche si vedono lì dopo «Salva».</value>
+  </data>
+  <data name="Transmision.Estilos.SinPreviaMacApagada" xml:space="preserve">
+    <value>Sul Mac non c'è anteprima dentro il programma. Per vedere questo livello nel browser, accendi la diretta con Diretta → Uscita per OBS o vMix… e riapri questa finestra.</value>
+  </data>
+  <data name="Transmision.Estilos.ConfigExtra" xml:space="preserve">
+    <value>  Impostazioni extra del riquadro</value>
+  </data>
+  <data name="Transmision.Estilos.NingunArchivo" xml:space="preserve">
+    <value>Nessuno</value>
+  </data>
+  <data name="Cuenta.Ventana.HoraInvalida" xml:space="preserve">
+    <value>Scrivi l'ora come 10:30 o 19:00.</value>
+  </data>
+  <data name="Cuenta.Ventana.MinutosInvalidos" xml:space="preserve">
+    <value>Indica quanti minuti mancano, per esempio 5.</value>
+  </data>
+  <data name="Comentarios.Titulo.Preguntar" xml:space="preserve">
+    <value>Vuoi inviarci un commento?</value>
+  </data>
+  <data name="Comentarios.Texto.AntesDeCerrar" xml:space="preserve">
+    <value>Prima di chiudere: raccontaci cosa è andato bene, cosa non ha funzionato o cosa ti è mancato. È facoltativo e richiede meno di un minuto.</value>
+  </data>
+  <data name="Comentarios.Titulo.Cierre" xml:space="preserve">
+    <value>L'ultima volta il programma si è chiuso all'improvviso</value>
+  </data>
+  <data name="Comentarios.Texto.Cierre" xml:space="preserve">
+    <value>Ci dispiace. Se ci racconti cosa stavi facendo, possiamo sistemarlo. Spunta «Allega il riepilogo d'uso» così vediamo gli ultimi errori.</value>
+  </data>
+  <data name="Comentarios.Titulo.Enviar" xml:space="preserve">
+    <value>Invia commenti</value>
+  </data>
+  <data name="Comentarios.Texto.Enviar" xml:space="preserve">
+    <value>Raccontaci cosa è andato bene, cosa non ha funzionato o cosa ti è mancato. Lo legge una persona, non un programma.</value>
+  </data>
+  <data name="Comentarios.Estado.FaltaTexto" xml:space="preserve">
+    <value>Scrivi cosa è successo o cosa vuoi raccontarci. Se non vuoi inviare niente, clicca «Non ora».</value>
+  </data>
+  <data name="Comentarios.Estado.Enviando" xml:space="preserve">
+    <value>Invio in corso…</value>
+  </data>
+  <data name="Comentarios.Estado.NoSeEnvio" xml:space="preserve">
+    <value>Impossibile inviare. C'è internet? Riprova, o clicca «Non ora» per continuare senza inviare.</value>
+  </data>
+  <data name="Comentarios.Estado.Gracias" xml:space="preserve">
+    <value>Grazie! Abbiamo ricevuto il tuo commento.</value>
+  </data>
+  <data name="Medios.Relleno.SinImagen" xml:space="preserve">
+    <value>Nessuna immagine dalla libreria</value>
+  </data>
+  <data name="Medios.Relleno.SinPestana" xml:space="preserve">
+    <value>Nessuna scheda</value>
+  </data>
+  <data name="Medios.Relleno.Pestana" xml:space="preserve">
+    <value>Scheda «{0}»</value>
+  </data>
+  <data name="Busqueda.Escribi" xml:space="preserve">
+    <value>Scrivi per cercare.</value>
+  </data>
+  <data name="Busqueda.UnResultado" xml:space="preserve">
+    <value>1 risultato.</value>
+  </data>
+  <data name="Busqueda.Resultados" xml:space="preserve">
+    <value>{0} risultati.</value>
+  </data>
+  <data name="Canciones.Menu.CrearDesdeCero" xml:space="preserve">
+    <value>Crea da zero</value>
+  </data>
+  <data name="Canciones.Menu.CrearAyuda" xml:space="preserve">
+    <value>Un nuovo canto vuoto per scrivere il testo</value>
+  </data>
+  <data name="Canciones.Menu.BuscarInternet" xml:space="preserve">
+    <value>Cerca su internet…</value>
+  </data>
+  <data name="Canciones.Menu.TraerDeOtro" xml:space="preserve">
+    <value>Porta da un altro programma…</value>
+  </data>
+  <data name="Canciones.Menu.TraerAyuda" xml:space="preserve">
+    <value>ProPresenter o EasyWorship: trova da solo dove sono installate le librerie e le porta intere</value>
+  </data>
+  <data name="Canciones.Menu.ImportarArchivo" xml:space="preserve">
+    <value>Importa file (.txt, .pro)…</value>
+  </data>
+  <data name="Canciones.Menu.ImportarAyuda" xml:space="preserve">
+    <value>Scegli file singoli di testo o di ProPresenter</value>
+  </data>
+  <data name="Canciones.Menu.FondoEsteAyuda" xml:space="preserve">
+    <value>L'immagine o il video che si vede ora diventa lo sfondo di questo canto</value>
+  </data>
+  <data name="Biblia.Menu.FondoEsteAyuda" xml:space="preserve">
+    <value>L'immagine o il video che si vede ora diventa lo sfondo della Bibbia</value>
+  </data>
+  <data name="Canciones.Menu.SinFondos" xml:space="preserve">
+    <value>Non ci sono ancora sfondi nella libreria (Sfondi → Scarica altri sfondi…)</value>
+  </data>
+  <data name="Canciones.Menu.ElegirFondo" xml:space="preserve">
+    <value>Scegli uno sfondo dalla libreria</value>
+  </data>
+  <data name="Canciones.Menu.QuitarFondo" xml:space="preserve">
+    <value>Togli lo sfondo proprio</value>
+  </data>
+  <data name="Medios.Copia.Fallo" xml:space="preserve">
+    <value>Impossibile fare la copia. Si proietterà l'originale.</value>
+  </data>
+  <data name="Medios.Copia.Preparando" xml:space="preserve">
+    <value>Preparazione della copia leggera di «{0}»</value>
+  </data>
+  <data name="Medios.Copia.Empezando" xml:space="preserve">
+    <value>Avvio… può richiedere diversi minuti, secondo la durata del video.</value>
+  </data>
+  <data name="Medios.Copia.Avance" xml:space="preserve">
+    <value>Preparazione della copia… {0:0}%</value>
+  </data>
 </root>

@@ -2,6 +2,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using EcclesiaCast.Core.Abstractions;
 using EcclesiaCast.Core.Diagnostics;
 using EcclesiaCast.Core.Feedback;
+using EcclesiaCast.Presentation.Strings;
 using Serilog;
 
 namespace EcclesiaCast.Presentation.ViewModels;
@@ -32,7 +33,7 @@ public enum FeedbackSendResult
 public sealed partial class FeedbackViewModel : ObservableObject
 {
     private const string EmailKey = "feedback.email";
-    private const string OtherKind = "Otra cosa";
+    private const string OtherKind = "Otra cosa"; // no se traduce (se envía tal cual; ver Core)
 
     private readonly ISettingsStore _settings;
     private readonly FeedbackReason _reason;
@@ -54,21 +55,19 @@ public sealed partial class FeedbackViewModel : ObservableObject
         switch (reason)
         {
             case FeedbackReason.Closing:
-                Heading = "¿Querés enviarnos algún comentario?";
-                Intro = "Antes de cerrar: contanos qué anduvo bien, qué falló o qué te faltó. "
-                    + "Es opcional y no lleva más de un minuto.";
+                Heading = Textos.Comentarios_Titulo_Preguntar;
+                Intro = Textos.Comentarios_Texto_AntesDeCerrar;
                 _kind = OtherKind;
                 break;
             case FeedbackReason.AfterCrash:
-                Heading = "El programa se cerró de golpe la última vez";
-                Intro = "Perdón por eso. Si nos contás qué estabas haciendo, lo podemos arreglar. "
-                    + "Tildá «Adjuntar el resumen de uso» para que veamos los últimos errores.";
+                Heading = Textos.Comentarios_Titulo_Cierre;
+                Intro = Textos.Comentarios_Texto_Cierre;
                 _kind = FeedbackForm.KindProblem;
                 _attach = true;
                 break;
             default:
-                Heading = "Enviar comentarios";
-                Intro = "Contanos qué anduvo bien, qué falló o qué te faltó. Lo lee una persona, no un programa.";
+                Heading = Textos.Comentarios_Titulo_Enviar;
+                Intro = Textos.Comentarios_Texto_Enviar;
                 break;
         }
     }
@@ -181,7 +180,7 @@ public sealed partial class FeedbackViewModel : ObservableObject
         if (message.IsEmpty)
         {
             // The button is off while the box is empty; this is only a second guard.
-            Status = "Escribí qué pasó o qué querés contarnos. Si no querés mandar nada, tocá «Ahora no».";
+            Status = Textos.Comentarios_Estado_FaltaTexto;
             return FeedbackSendResult.Empty;
         }
 
@@ -195,7 +194,7 @@ public sealed partial class FeedbackViewModel : ObservableObject
 
         IsAskingForEmail = false;
         IsSending = true;
-        Status = "Enviando…";
+        Status = Textos.Comentarios_Estado_Enviando;
 
         if (message.UsageSummary.Length > 0)
         {
@@ -206,14 +205,14 @@ public sealed partial class FeedbackViewModel : ObservableObject
         if (!await _send(message))
         {
             IsSending = false;
-            Status = "No se pudo enviar. ¿Hay internet? Probá de nuevo, o tocá «Ahora no» para seguir sin enviar.";
+            Status = Textos.Comentarios_Estado_NoSeEnvio;
             return FeedbackSendResult.Failed;
         }
 
         Sent = true;
         UsageCount.SetChurchName(_settings, message.Church);
         _settings.Set(EmailKey, message.Email);
-        Status = "¡Gracias! Recibimos tu comentario.";
+        Status = Textos.Comentarios_Estado_Gracias;
         await Task.Delay(ThanksPause);
         return FeedbackSendResult.Sent;
     }

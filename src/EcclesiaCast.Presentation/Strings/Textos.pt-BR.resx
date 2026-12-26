@@ -6130,4 +6130,168 @@ Baixa-se de graça no site da Microsoft; no Windows 11 costuma vir instalado.</v
   <data name="Musica.YouTube.NoSeReprodujo" xml:space="preserve">
     <value>Não foi possível reproduzir «{0}». {1}</value>
   </data>
+  <data name="Biblia.Ejemplo.GuardarTitulo" xml:space="preserve">
+    <value>Salvar o exemplo</value>
+  </data>
+  <data name="Biblia.Ejemplo.FiltroOpenSong" xml:space="preserve">
+    <value>XML do OpenSong (*.xml)</value>
+  </data>
+  <data name="Biblia.Ejemplo.Guardado" xml:space="preserve">
+    <value>✓ Salvo: {0}</value>
+  </data>
+  <data name="Biblia.Ejemplo.Copiado" xml:space="preserve">
+    <value>✓ Copiado. Cole no chat da IA ({0}).</value>
+  </data>
+  <data name="Transmision.Salida.NoSeCopio" xml:space="preserve">
+    <value>Não foi possível copiar agora: tente de novo.</value>
+  </data>
+  <data name="Biblia.Ejemplo.AyudaMac" xml:space="preserve">
+    <value>Salva um arquivo de exemplo (Salmo 23 e João 3:16-17, Reina-Valera 1909) para abrir com o TextEdit</value>
+  </data>
+  <data name="Biblia.Ejemplo.AyudaWindows" xml:space="preserve">
+    <value>Salva um arquivo de exemplo (Salmo 23 e João 3:16-17, Reina-Valera 1909) para abrir com o Bloco de Notas</value>
+  </data>
+  <data name="Biblia.Paquete.TodosIdiomas" xml:space="preserve">
+    <value>Todos os idiomas</value>
+  </data>
+  <data name="Biblia.Paquete.MarcaUna" xml:space="preserve">
+    <value>Marque pelo menos uma versão.</value>
+  </data>
+  <data name="Biblia.Importar.FaltaNombre" xml:space="preserve">
+    <value>O nome é obrigatório.</value>
+  </data>
+  <data name="Biblia.Importar.FaltaAbreviatura" xml:space="preserve">
+    <value>A abreviatura é obrigatória.</value>
+  </data>
+  <data name="Transmision.Salida.CopiadaObs" xml:space="preserve">
+    <value>✓ Copiada. Cole-a num «Browser Source» novo do OBS.</value>
+  </data>
+  <data name="Transmision.Salida.Copiada" xml:space="preserve">
+    <value>✓ Copiada.</value>
+  </data>
+  <data name="Transmision.Salida.PinNuevo" xml:space="preserve">
+    <value>Um PIN novo é gerado para o OBS e o vMix. Os endereços que você já colou deixam de funcionar até copiar os novos.
+
+O PIN do celular não muda.</value>
+  </data>
+  <data name="Transmision.Salida.PinCambiado" xml:space="preserve">
+    <value>✓ PIN do OBS alterado. Copie os endereços novos.</value>
+  </data>
+  <data name="Transmision.Estilos.FondoArchivo" xml:space="preserve">
+    <value>Fundo da transmissão</value>
+  </data>
+  <data name="Transmision.Estilos.SinPreviaMac" xml:space="preserve">
+    <value>No Mac não há prévia dentro do programa. «Ver no navegador» abre a página desta camada como o OBS a recebe: mostra o que está na tela com o design salvo, então as mudanças aparecem lá depois de «Salvar».</value>
+  </data>
+  <data name="Transmision.Estilos.SinPreviaMacApagada" xml:space="preserve">
+    <value>No Mac não há prévia dentro do programa. Para ver esta camada no navegador, ligue a transmissão em Transmissão → Saída para OBS ou vMix… e abra esta janela de novo.</value>
+  </data>
+  <data name="Transmision.Estilos.ConfigExtra" xml:space="preserve">
+    <value>  Configurações extras da caixa</value>
+  </data>
+  <data name="Transmision.Estilos.NingunArchivo" xml:space="preserve">
+    <value>Nenhum</value>
+  </data>
+  <data name="Cuenta.Ventana.HoraInvalida" xml:space="preserve">
+    <value>Digite a hora como 10:30 ou 19:00.</value>
+  </data>
+  <data name="Cuenta.Ventana.MinutosInvalidos" xml:space="preserve">
+    <value>Informe quantos minutos faltam, por exemplo 5.</value>
+  </data>
+  <data name="Comentarios.Titulo.Preguntar" xml:space="preserve">
+    <value>Quer nos enviar algum comentário?</value>
+  </data>
+  <data name="Comentarios.Texto.AntesDeCerrar" xml:space="preserve">
+    <value>Antes de fechar: conte o que funcionou bem, o que falhou ou o que faltou. É opcional e não leva mais de um minuto.</value>
+  </data>
+  <data name="Comentarios.Titulo.Cierre" xml:space="preserve">
+    <value>O programa fechou de repente da última vez</value>
+  </data>
+  <data name="Comentarios.Texto.Cierre" xml:space="preserve">
+    <value>Desculpe por isso. Se você contar o que estava fazendo, podemos consertar. Marque «Anexar o resumo de uso» para vermos os últimos erros.</value>
+  </data>
+  <data name="Comentarios.Titulo.Enviar" xml:space="preserve">
+    <value>Enviar comentários</value>
+  </data>
+  <data name="Comentarios.Texto.Enviar" xml:space="preserve">
+    <value>Conte o que funcionou bem, o que falhou ou o que faltou. Quem lê é uma pessoa, não um programa.</value>
+  </data>
+  <data name="Comentarios.Estado.FaltaTexto" xml:space="preserve">
+    <value>Escreva o que aconteceu ou o que quer nos contar. Se não quiser enviar nada, clique em «Agora não».</value>
+  </data>
+  <data name="Comentarios.Estado.Enviando" xml:space="preserve">
+    <value>Enviando…</value>
+  </data>
+  <data name="Comentarios.Estado.NoSeEnvio" xml:space="preserve">
+    <value>Não foi possível enviar. Há internet? Tente de novo, ou clique em «Agora não» para continuar sem enviar.</value>
+  </data>
+  <data name="Comentarios.Estado.Gracias" xml:space="preserve">
+    <value>Obrigado! Recebemos o seu comentário.</value>
+  </data>
+  <data name="Medios.Relleno.SinImagen" xml:space="preserve">
+    <value>Sem imagem da biblioteca</value>
+  </data>
+  <data name="Medios.Relleno.SinPestana" xml:space="preserve">
+    <value>Sem aba</value>
+  </data>
+  <data name="Medios.Relleno.Pestana" xml:space="preserve">
+    <value>Aba «{0}»</value>
+  </data>
+  <data name="Busqueda.Escribi" xml:space="preserve">
+    <value>Digite para procurar.</value>
+  </data>
+  <data name="Busqueda.UnResultado" xml:space="preserve">
+    <value>1 resultado.</value>
+  </data>
+  <data name="Busqueda.Resultados" xml:space="preserve">
+    <value>{0} resultados.</value>
+  </data>
+  <data name="Canciones.Menu.CrearDesdeCero" xml:space="preserve">
+    <value>Criar do zero</value>
+  </data>
+  <data name="Canciones.Menu.CrearAyuda" xml:space="preserve">
+    <value>Uma música nova em branco, para escrever a letra</value>
+  </data>
+  <data name="Canciones.Menu.BuscarInternet" xml:space="preserve">
+    <value>Procurar na internet…</value>
+  </data>
+  <data name="Canciones.Menu.TraerDeOtro" xml:space="preserve">
+    <value>Trazer de outro programa…</value>
+  </data>
+  <data name="Canciones.Menu.TraerAyuda" xml:space="preserve">
+    <value>ProPresenter ou EasyWorship: encontra sozinho onde as bibliotecas estão instaladas e as traz inteiras</value>
+  </data>
+  <data name="Canciones.Menu.ImportarArchivo" xml:space="preserve">
+    <value>Importar arquivo (.txt, .pro)…</value>
+  </data>
+  <data name="Canciones.Menu.ImportarAyuda" xml:space="preserve">
+    <value>Escolher arquivos soltos de texto ou do ProPresenter</value>
+  </data>
+  <data name="Canciones.Menu.FondoEsteAyuda" xml:space="preserve">
+    <value>A imagem ou o vídeo que se vê agora passa a ser o fundo desta música</value>
+  </data>
+  <data name="Biblia.Menu.FondoEsteAyuda" xml:space="preserve">
+    <value>A imagem ou o vídeo que se vê agora passa a ser o fundo da Bíblia</value>
+  </data>
+  <data name="Canciones.Menu.SinFondos" xml:space="preserve">
+    <value>Ainda não há fundos na biblioteca (Fundos → Baixar mais fundos…)</value>
+  </data>
+  <data name="Canciones.Menu.ElegirFondo" xml:space="preserve">
+    <value>Escolher um fundo da biblioteca</value>
+  </data>
+  <data name="Canciones.Menu.QuitarFondo" xml:space="preserve">
+    <value>Remover o fundo próprio</value>
+  </data>
+  <data name="Medios.Copia.Fallo" xml:space="preserve">
+    <value>Não foi possível fazer a cópia. O original será projetado.</value>
+  </data>
+  <data name="Medios.Copia.Preparando" xml:space="preserve">
+    <value>Preparando a cópia leve de «{0}»</value>
+  </data>
+  <data name="Medios.Copia.Empezando" xml:space="preserve">
+    <value>Começando… pode demorar vários minutos, conforme a duração do vídeo.</value>
+  </data>
+  <data name="Medios.Copia.Avance" xml:space="preserve">
+    <value>Preparando a cópia… {0:0} %</value>
+  </data>
 </root>
