@@ -7,6 +7,9 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Versión para Mac (en preparación)
 
+- En la interfaz nueva, las fechas y los números siguen el idioma elegido, los plurales ya no salen con «(s)» en
+  portugués, inglés e italiano, y se acomodaron los textos que quedaban cortados, partidos o en español. En
+  español no cambia nada. Falta que lo revise una persona de cada idioma.
 - En la interfaz nueva, en portugués de Brasil, inglés e italiano salen los nombres de los libros de la Biblia (y el buscador los entiende, además de los de español), los estilos, plantillas, escenarios y pestañas que trae el programa, y los avisos de importadores, actualizaciones, atajos y medios. Lo que se proyecta no cambia con el idioma del programa.
 - En la interfaz nueva, el menú, la ventana principal con sus pestañas, el recorrido de bienvenida y los once tutoriales salen en portugués de Brasil, inglés e italiano. La cita de la Biblia se puede escribir también con coma («3,16»). Falta que lo revise una persona de cada idioma.
 - En la interfaz nueva, los temas, los diseñadores de canción, placa, escenario y transmisión, los logos, las

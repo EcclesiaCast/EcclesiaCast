@@ -346,7 +346,7 @@ public sealed class BackupDialog(
         }
 
         var examples = string.Join("\n", missing.Take(3).Select(path => $"    • {LibraryPackage.RememberedName(path)}"));
-        if (!Notice.Confirm(string.Format(Textos.Copias_Faltan_Pregunta, missing.Count, examples),
+        if (!Notice.Confirm(Plural.Format(Textos.Copias_Faltan_Pregunta, missing.Count, examples),
                 Textos.Copias_Faltan_Buscar,
                 afterRestore ? Textos.Copias_Faltan_AhoraNo : Textos.Copias_Faltan_Cancelar,
                 afterRestore ? Textos.Copias_Faltan_TituloDespues : Textos.Copias_Faltan_Titulo))
@@ -376,7 +376,7 @@ public sealed class BackupDialog(
         Notice.Show(
             result.Found == 0
                 ? Textos.Copias_Faltan_NoAparecieron
-                : string.Format(Textos.Copias_Faltan_Encontre, result.Found, result.StillMissing),
+                : Plural.Format(Textos.Copias_Faltan_Encontre, result.Found, result.StillMissing),
             result.Found == 0 ? Textos.Copias_Faltan_NoAparecieronTitulo : Textos.Copias_Faltan_Listo,
             result.Found == 0 ? NoticeKind.Warning : NoticeKind.Info);
         return result.Found > 0;

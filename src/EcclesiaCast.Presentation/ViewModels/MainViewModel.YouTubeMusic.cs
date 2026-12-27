@@ -118,7 +118,7 @@ public sealed partial class MainViewModel
             StatusText = linkedId is not null
                 ? Textos.Musica_YouTube_EsLink
                 : results.Count > 0
-                    ? string.Format(Textos.Musica_YouTube_ResultadosDe, results.Count, query)
+                    ? Plural.Format(Textos.Musica_YouTube_ResultadosDe, results.Count, query)
                     : string.Format(Textos.Musica_YouTube_Nada, query);
 
             // While the person reads the titles, the first ones are brought
@@ -214,8 +214,8 @@ public sealed partial class MainViewModel
 
         var added = AddYouTubeTracks(YouTubeMusicResults.ToList());
         var repeated = YouTubeMusicResults.Count - added;
-        StatusText = string.Format(Textos.Musica_YouTube_Sumados, added)
-                     + (repeated > 0 ? string.Format(Textos.Musica_YouTube_Repetidos, repeated) : string.Empty);
+        StatusText = Plural.Format(Textos.Musica_YouTube_Sumados, added)
+                     + (repeated > 0 ? Plural.Format(Textos.Musica_YouTube_Repetidos, repeated) : string.Empty);
     }
 
     private int AddYouTubeTracks(IReadOnlyList<YouTubeSearchResult> results)

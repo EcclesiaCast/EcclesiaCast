@@ -149,7 +149,7 @@ public sealed partial class MainViewModel
             IsPresentationOpen = true;
             GridTitle = "📑 " + tab;
             BuildPageCards(pages);
-            StatusText = string.Format(Textos.Presentacion_Abierta, tab, pages.Count);
+            StatusText = Plural.Format(Textos.Presentacion_Abierta, tab, pages.Count);
 
             // The grid was left (a song went in) while a page of this tab
             // stayed on the screen: coming back, that page is the live one,

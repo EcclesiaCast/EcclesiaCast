@@ -13,6 +13,12 @@ public static class Say
     /// <summary>The translation of a Spanish text, or null to leave it.</summary>
     public static Func<string, string?>? Translator { get; set; }
 
+    /// <summary>
+    /// How dates and numbers are written when the program is in another
+    /// language; null in Spanish, where each place writes them as it always did.
+    /// </summary>
+    public static CultureInfo? Formats { get; set; }
+
     public static string T(string spanish) => Translator?.Invoke(spanish) ?? spanish;
 
     /// <summary>A sentence with gaps: «No existe «{0}».».</summary>

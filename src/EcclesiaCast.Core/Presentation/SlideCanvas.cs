@@ -1,3 +1,4 @@
+using EcclesiaCast.Core.Localization;
 using System.Globalization;
 
 namespace EcclesiaCast.Core.Presentation;
@@ -89,7 +90,9 @@ public readonly record struct SlideCanvas(double Width, double Height)
         [(16, 9), (16, 10), (3, 2), (4, 3), (5, 4), (1, 1), (21, 9), (9, 16), (2, 3), (3, 4)];
 
     private static string Number(double value) =>
-        Math.Round(value, 2).ToString("0.##", CultureInfo.InvariantCulture).Replace('.', ',');
+        Say.Formats is { } formats
+            ? Math.Round(value, 2).ToString("0.##", formats)
+            : Math.Round(value, 2).ToString("0.##", CultureInfo.InvariantCulture).Replace('.', ',');
 
     /// <summary>An extra box of a slide, stretched to this canvas (its letters keep their size).</summary>
     public SlideTextBox Place(SlideTextBox box)

@@ -1,3 +1,4 @@
+using EcclesiaCast.Presentation.Strings;
 using CommunityToolkit.Mvvm.Input;
 using EcclesiaCast.Core.Media;
 using EcclesiaCast.Core.Presentation;
@@ -111,8 +112,8 @@ public sealed partial class MainViewModel
 
         RememberSongChange(before, media is null ? Textos.FondoDiapositiva_DeshacerQuitar : Textos.FondoDiapositiva_Deshacer);
         NoteAction(media is null
-            ? string.Format(Textos.FondoDiapositiva_AccionQuitar, sections.Count, song.Title)
-            : string.Format(Textos.FondoDiapositiva_Accion, sections.Count, song.Title, media.Name));
+            ? Plural.Format(Textos.FondoDiapositiva_AccionQuitar, sections.Count, song.Title)
+            : Plural.Format(Textos.FondoDiapositiva_Accion, sections.Count, song.Title, media.Name));
         var saved = _songs.Save(song);
         ReloadSongKeepingPlace(saved.Id);
         StatusText = done;

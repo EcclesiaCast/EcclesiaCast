@@ -10910,6 +10910,18 @@ Mïëñţŕãš ţãñţõ, ëñ ľã pãñţãľľã qüëđó ñëĝŕõ. ~~~~
   <data name="Nucleo.TusTemas" xml:space="preserve">
     <value>[Ţüš ţëmãš ~~~]</value>
   </data>
+  <data name="Nucleo.ReunionAlabanza" xml:space="preserve">
+    <value>[Ãľãƀãñžã ~~~]</value>
+  </data>
+  <data name="Nucleo.ReunionAnuncios" xml:space="preserve">
+    <value>[Ãñüñçïõš ~~~]</value>
+  </data>
+  <data name="Nucleo.ReunionPredica" xml:space="preserve">
+    <value>[Pŕéđïçã ~~~]</value>
+  </data>
+  <data name="Nucleo.ReunionSeccion" xml:space="preserve">
+    <value>[Šëççïóñ ~~~]</value>
+  </data>
   <data name="Nucleo.TemaPrincipal" xml:space="preserve">
     <value>[Ţëmã pŕïñçïpãľ ~~~~~]</value>
   </data>

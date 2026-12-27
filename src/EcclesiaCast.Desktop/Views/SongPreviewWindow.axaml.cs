@@ -13,7 +13,7 @@ public sealed partial class SongPreviewWindow : Window
         InitializeComponent();
 
         TitleText.Text = song.Artist.Length > 0 ? $"{song.Title}  ·  {song.Artist}" : song.Title;
-        DetailText.Text = string.Format(Textos.Canciones_Vista_Detalle, fileName, song.Sections.Count);
+        DetailText.Text = Plural.Format(Textos.Canciones_Vista_Detalle, fileName, song.Sections.Count);
         SlidesList.ItemsSource = song.Sections;
     }
 

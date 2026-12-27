@@ -1,3 +1,4 @@
+using EcclesiaCast.Core.Localization;
 using EcclesiaCast.Core.Media;
 using EcclesiaCast.Presentation.Strings;
 using MediaType = EcclesiaCast.Core.Media.MediaType;
@@ -177,7 +178,8 @@ public sealed class MediaInspectorViewModel
         var day = MediaExpiry.MovesOn(chosen, (int)archiveDays)!.Value;
         return day <= today
             ? string.Format(Textos.Medios_Inspector_FechaPasada, MediaExpiry.ArchiveTab)
-            : string.Format(Textos.Medios_Inspector_PasaA, MediaExpiry.ArchiveTab, MediaExpiry.Format(day));
+            : string.Format(Textos.Medios_Inspector_PasaA, MediaExpiry.ArchiveTab,
+                Say.Formats is null ? MediaExpiry.Format(day) : day.ToString("d", Say.Formats));
     }
 
     /// <summary>Opens the colour picker on the colour shown; null when the operator cancelled.</summary>

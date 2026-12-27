@@ -376,7 +376,7 @@ The separate addresses keep working the same. Sermons have their own (/salida/se
     <value>Click «Open files…» and choose one or more. Each file's name becomes the song's title. Before importing you will see the list and, with the 👁, how each one turned out.</value>
   </data>
   <data name="Canciones.Importar.PowerPoint.Encontre" xml:space="preserve">
-    <value>Found {0} song(s). Tick the ones you want to import; with the 👁 you see how each one turned out.</value>
+    <value>Found {0} {0:song|songs}. Tick the ones you want to import; with the 👁 you see how each one turned out.</value>
   </data>
   <data name="Canciones.Importar.PowerPoint.SinLetra" xml:space="preserve">
     <value>No lyrics were found in those files.</value>
@@ -406,7 +406,7 @@ The separate addresses keep working the same. Sermons have their own (/salida/se
     <value>It has no text (if the lyrics are a picture, they cannot be read)</value>
   </data>
   <data name="Canciones.Importar.PowerPoint.Detalle" xml:space="preserve">
-    <value>{0}  ·  {1} slide(s)</value>
+    <value>{0}  ·  {1} {1:slide|slides}</value>
   </data>
   <data name="Canciones.Agregar.PowerPoint" xml:space="preserve">
     <value>Import from PowerPoint…</value>
@@ -445,7 +445,7 @@ The separate addresses keep working the same. Sermons have their own (/salida/se
     <value>This is how the song would look</value>
   </data>
   <data name="Canciones.Vista.Detalle" xml:space="preserve">
-    <value>{0}  ·  {1} slide(s) with text. After importing it you can fix it in the song editor.</value>
+    <value>{0}  ·  {1} {1:slide|slides} with text. After importing it you can fix it in the song editor.</value>
   </data>
   <data name="Canciones.Vista.Cerrar" xml:space="preserve">
     <value>Close</value>
@@ -548,7 +548,7 @@ A click on a slide shows it in PREVIEW · double-click or Enter projects it
     <value>No file is missing</value>
   </data>
   <data name="Copias.Faltan.Pregunta" xml:space="preserve">
-    <value>{0} file(s) of the library (pictures, videos or music) are not on this computer, for example:
+    <value>{0} {0:file|files} of the library (pictures, videos or music) {0:is|are} not on this computer, for example:
 
 {1}
 
@@ -576,7 +576,7 @@ If you have them in another folder or on a USB stick, choose it and EcclesiaCast
     <value>Not found</value>
   </data>
   <data name="Copias.Faltan.Encontre" xml:space="preserve">
-    <value>Found {0} file(s) and the library now uses them from there. Still missing: {1}. You can search another folder from File → Find missing files…</value>
+    <value>Found {0} {0:file|files} and the library now uses them from there. Still missing: {1}. You can search another folder from File → Find missing files…</value>
   </data>
   <data name="Copias.Faltan.Listo" xml:space="preserve">
     <value>Done</value>
@@ -959,10 +959,10 @@ The current library is kept aside, just in case, and EcclesiaCast will close and
     <value>No date (backup from before 1.6.1)</value>
   </data>
   <data name="Copias.Conflictos.Creado" xml:space="preserve">
-    <value>Created on {0:d/M/yyyy}</value>
+    <value>Created on {0:d}</value>
   </data>
   <data name="Copias.Conflictos.Modificado" xml:space="preserve">
-    <value>changed on {0:d/M/yyyy}</value>
+    <value>changed on {0:d}</value>
   </data>
   <data name="Copias.Conflictos.Ninguna" xml:space="preserve">
     <value>None matches what you chose above.</value>
@@ -1325,10 +1325,10 @@ The current library is kept aside, just in case, and EcclesiaCast will close and
     <value>Open chapter {0} {1} ({2})</value>
   </data>
   <data name="Biblia.Versiculos.ConPreview" xml:space="preserve">
-    <value>{0} verse(s). Click to see it in PREVIEW; double-click or Enter projects it.</value>
+    <value>{0} {0:verse|verses}. Click to see it in PREVIEW; double-click or Enter projects it.</value>
   </data>
   <data name="Biblia.Versiculos.SinPreview" xml:space="preserve">
-    <value>{0} verse(s). Click a slide to project.</value>
+    <value>{0} {0:verse|verses}. Click a slide to project.</value>
   </data>
   <data name="Fondo.Accion.QuitarBiblia" xml:space="preserve">
     <value>Remove the Bible's own background</value>
@@ -2354,7 +2354,7 @@ The current library is kept aside, just in case, and EcclesiaCast will close and
     <value>The book list takes the color of its group (Law, History, Poetry…), like the chips of the grid</value>
   </data>
   <data name="Menu.Ver.BibliaSeccionAyuda" xml:space="preserve">
-    <value>With the Biblia tab open, the left panel widens and the center shows the chapter to read, with both versions side by side</value>
+    <value>With the Bible tab open, the left panel widens and the center shows the chapter to read, with both versions side by side</value>
   </data>
   <data name="Transmision.Estilos.Pestana.Sermones" xml:space="preserve">
     <value>Sermons</value>
@@ -2838,7 +2838,7 @@ Install the WebView2 runtime (Microsoft Edge WebView2) and try again.</value>
     <value>The Bible's</value>
   </data>
   <data name="DisenoCancion.Versiculos.FormatoBibliaAyuda" xml:space="preserve">
-    <value>As projected from the Biblia tab, with its theme and the reference below</value>
+    <value>As projected from the Bible tab, with its theme and the reference below</value>
   </data>
   <data name="DisenoCancion.Versiculos.SinBiblia" xml:space="preserve">
     <value>No Bible is installed</value>
@@ -2912,13 +2912,13 @@ If you go on, that is lost.</value>
     <value>The sermon's: its design, with the reference in a separate box</value>
   </data>
   <data name="Versiculos.Pregunta.FormatoBiblia" xml:space="preserve">
-    <value>The Bible's: as projected from the Biblia tab, with its theme</value>
+    <value>The Bible's: as projected from the Bible tab, with its theme</value>
   </data>
   <data name="Versiculos.Pregunta.Version" xml:space="preserve">
     <value>Version</value>
   </data>
   <data name="Versiculos.Pregunta.Segunda" xml:space="preserve">
-    <value>Second version (each verse in both, as in the Biblia tab)</value>
+    <value>Second version (each verse in both, as in the Bible tab)</value>
   </data>
   <data name="Versiculos.Pregunta.Ninguna" xml:space="preserve">
     <value>None</value>
@@ -3708,10 +3708,10 @@ Click ⟳ to open it again.</value>
     <value>the slide's background</value>
   </data>
   <data name="FondoDiapositiva.AccionQuitar" xml:space="preserve">
-    <value>Remove the own background of {0} slide(s) of «{1}»</value>
+    <value>Remove the own background of {0} {0:slide|slides} of «{1}»</value>
   </data>
   <data name="FondoDiapositiva.Accion" xml:space="preserve">
-    <value>Own background of {0} slide(s) of «{1}»: {2}</value>
+    <value>Own background of {0} {0:slide|slides} of «{1}»: {2}</value>
   </data>
   <data name="FondoDiapositiva.Menu" xml:space="preserve">
     <value>Background of this slide</value>
@@ -4446,13 +4446,13 @@ Click ⟳ to open it again.</value>
     <value>Audio files (mp3, wav, m4a, ogg, flac)</value>
   </data>
   <data name="Audio.NoEntraron" xml:space="preserve">
-    <value> {0} file(s) weren't added: only mp3, wav, m4a, ogg and flac can be added.</value>
+    <value> {0} {0:file|files} {0:wasn't|weren't} added: only mp3, wav, m4a, ogg and flac can be added.</value>
   </data>
   <data name="Audio.Repetidos" xml:space="preserve">
     <value> {0} already on the list.</value>
   </data>
   <data name="Audio.Agregados" xml:space="preserve">
-    <value>{0} audio file(s) added to the list.{1}</value>
+    <value>{0} audio {0:file|files} added to the list.{1}</value>
   </data>
   <data name="Audio.NingunoAgregado" xml:space="preserve">
     <value>No audio files were added.{0}</value>
@@ -4566,7 +4566,7 @@ Click ⟳ to open it again.</value>
     <value>No verse says “{0}”.</value>
   </data>
   <data name="Biblia.Estado.Encontrados" xml:space="preserve">
-    <value>{0} verse(s) with “{1}”. Enter projects the first one, double-click any of them.</value>
+    <value>{0} {0:verse|verses} with “{1}”. Enter projects the first one, double-click any of them.</value>
   </data>
   <data name="Biblia.Estado.SinReferencia" xml:space="preserve">
     <value>No verses found for that reference.</value>
@@ -5011,7 +5011,7 @@ No: only the ones you don't have are imported.</value>
   <data name="Medios.Pestana.Eliminar.Cuantos" xml:space="preserve">
     <value>
 
-That's {0} item(s).</value>
+That's {0} {0:item|items}.</value>
   </data>
   <data name="Medios.Pestana.Eliminar.Boton" xml:space="preserve">
     <value>Delete tab</value>
@@ -5053,28 +5053,28 @@ That's {0} item(s).</value>
     <value>PDF and PowerPoint</value>
   </data>
   <data name="Medios.Agregar.NoEntraron" xml:space="preserve">
-    <value> {0} file(s) weren't added: only images, videos, PDF and PowerPoint can be added.</value>
+    <value> {0} {0:file|files} {0:wasn't|weren't} added: only images, videos, PDF and PowerPoint can be added.</value>
   </data>
   <data name="Medios.Agregar.Nada" xml:space="preserve">
     <value>Nothing was added: only images, videos, PDF and PowerPoint can be added.</value>
   </data>
   <data name="Medios.Gif.Convirtiendo" xml:space="preserve">
-    <value> Converting {0} animated GIF(s) to video…</value>
+    <value> Converting {0} animated {0:GIF|GIFs} to video…</value>
   </data>
   <data name="Medios.Gif.Quietos" xml:space="preserve">
-    <value> {0} animated GIF(s) stay still: moving them needs ffmpeg, which wasn't found on this computer.</value>
+    <value> {0} animated {0:GIF stays|GIFs stay} still: {0:moving it|moving them} needs ffmpeg, which wasn't found on this computer.</value>
   </data>
   <data name="Medios.Agregar.ConDocumentos" xml:space="preserve">
-    <value>{0} item(s) added. Preparing {1} document(s)…{2}{3}</value>
+    <value>{0} {0:item|items} added. Preparing {1} {1:document|documents}…{2}{3}</value>
   </data>
   <data name="Medios.Agregar.Agregados" xml:space="preserve">
-    <value>{0} item(s) added to “{1}”.{2}{3}</value>
+    <value>{0} {0:item|items} added to “{1}”.{2}{3}</value>
   </data>
   <data name="Medios.Gif.Convertidos" xml:space="preserve">
-    <value>{0} animated GIF(s) converted to video, looping and silent, in “{1}”.</value>
+    <value>{0} animated {0:GIF|GIFs} converted to video, looping and silent, in “{1}”.</value>
   </data>
   <data name="Medios.Gif.ConvertidosYFallidos" xml:space="preserve">
-    <value>{0} GIF(s) converted to video; {1} couldn't be converted and stayed as still images (details are in the log).</value>
+    <value>{0} {0:GIF|GIFs} converted to video; {1} couldn't be converted and stayed as still images (details are in the log).</value>
   </data>
   <data name="Medios.Liviana.Titulo" xml:space="preserve">
     <value>Very heavy video</value>
@@ -5132,13 +5132,13 @@ The copy looks like the original and is the one that gets projected; your file s
     <value>Do the same with the other documents</value>
   </data>
   <data name="Medios.Documento.Presentacion" xml:space="preserve">
-    <value>{0} page(s) in the “{1}” tab, opened as a presentation: clicking a page projects it and the arrows move one at a time.</value>
+    <value>{0} {0:page|pages} in the “{1}” tab, opened as a presentation: clicking a page projects it and the arrows move one at a time.</value>
   </data>
   <data name="Medios.Documento.Ninguno" xml:space="preserve">
     <value>No documents were imported.</value>
   </data>
   <data name="Medios.Documento.Agregadas" xml:space="preserve">
-    <value>{0} page(s) added to “{1}”. Each one is a background: drag them to the playlist to step through them with the arrows.</value>
+    <value>{0} {0:page|pages} added to “{1}”. Each one is a background: drag them to the playlist to step through them with the arrows.</value>
   </data>
   <data name="Medios.Accion.PonerFondo" xml:space="preserve">
     <value>Put up the background “{0}”</value>
@@ -5315,7 +5315,7 @@ The copy looks like the original and is the one that gets projected; your file s
     <value>Low-performance PC mode: off.</value>
   </data>
   <data name="Medios.Pixabay.Accion" xml:space="preserve">
-    <value>Add {0} background(s) from Pixabay to “{1}”</value>
+    <value>Add {0} {0:background|backgrounds} from Pixabay to “{1}”</value>
   </data>
   <data name="Medios.Pixabay.Bajando" xml:space="preserve">
     <value>Downloading… {0}%</value>
@@ -5417,7 +5417,7 @@ The copy looks like the original and is the one that gets projected; your file s
     <value>Open the presentation “{0}”</value>
   </data>
   <data name="Presentacion.Abierta" xml:space="preserve">
-    <value>Presentation “{0}”: {1} page(s). Click one to project it · arrows ←→ turn pages.</value>
+    <value>Presentation “{0}”: {1} {1:page|pages}. Click one to project it · arrows ←→ turn pages.</value>
   </data>
   <data name="Presentacion.PaginaDe" xml:space="preserve">
     <value>Page {0} of {1}</value>
@@ -6029,7 +6029,7 @@ You can download it for free from Microsoft's site; Windows 11 usually has it in
     <value>Drawing the document pages again… this can take a while.</value>
   </data>
   <data name="Medios.Documento.Redibujadas" xml:space="preserve">
-    <value>{0} page(s) redrawn in high quality.</value>
+    <value>{0} {0:page|pages} redrawn in high quality.</value>
   </data>
   <data name="Medios.Quitar.Titulo" xml:space="preserve">
     <value>Remove from library</value>
@@ -6053,10 +6053,10 @@ You can download it for free from Microsoft's site; Windows 11 usually has it in
     <value>{0} media items removed from the library.</value>
   </data>
   <data name="YouTube.Agregados.Navegador" xml:space="preserve">
-    <value>{0} YouTube video(s) added from the browser, to play over the internet. In a moment they'll take the video's title.</value>
+    <value>{0} YouTube {0:video|videos} added from the browser, to play over the internet. In a moment {0:it takes|they'll take} the video's title.</value>
   </data>
   <data name="YouTube.Agregados.Link" xml:space="preserve">
-    <value>{0} YouTube video(s) added by link, to play over the internet. In a moment they'll take the video's title.</value>
+    <value>{0} YouTube {0:video|videos} added by link, to play over the internet. In a moment {0:it takes|they'll take} the video's title.</value>
   </data>
   <data name="Musica.Repetir.AyudaLista" xml:space="preserve">
     <value>Repeats the list: after the last one it goes back to the first. Click: repeat only this one</value>
@@ -6083,7 +6083,7 @@ You can download it for free from Microsoft's site; Windows 11 usually has it in
     <value>YouTube link: click ▶ to listen, ➕ to add it to the list or 💾 to save it.</value>
   </data>
   <data name="Musica.YouTube.ResultadosDe" xml:space="preserve">
-    <value>{0} YouTube result(s) for “{1}”. ▶ listens, ➕ adds to the list, 💾 saves to use offline.</value>
+    <value>{0} YouTube {0:result|results} for “{1}”. ▶ listens, ➕ adds to the list, 💾 saves to use offline.</value>
   </data>
   <data name="Musica.YouTube.Nada" xml:space="preserve">
     <value>YouTube found nothing for “{0}”.</value>
@@ -6098,7 +6098,7 @@ You can download it for free from Microsoft's site; Windows 11 usually has it in
     <value>“{0}” was already on the list.</value>
   </data>
   <data name="Musica.YouTube.Sumados" xml:space="preserve">
-    <value>{0} YouTube audio file(s) added to the list.</value>
+    <value>{0} YouTube audio {0:file|files} added to the list.</value>
   </data>
   <data name="Musica.YouTube.Repetidos" xml:space="preserve">
     <value> {0} already there.</value>
@@ -6588,10 +6588,10 @@ The OBS and vMix addresses aren't touched: they have their own PIN.</value>
     <value>The lyrics are empty.</value>
   </data>
   <data name="Canciones.Traer.BibliotecaSinDescargar" xml:space="preserve">
-    <value>{0}  ·  {1} song(s)  ·  ☁ {2} not downloaded</value>
+    <value>{0}  ·  {1} {1:song|songs}  ·  ☁ {2} not downloaded</value>
   </data>
   <data name="Canciones.Traer.Biblioteca" xml:space="preserve">
-    <value>{0}  ·  {1} song(s)</value>
+    <value>{0}  ·  {1} {1:song|songs}</value>
   </data>
   <data name="Canciones.Traer.Finder" xml:space="preserve">
     <value>Finder</value>
@@ -6618,7 +6618,7 @@ The OBS and vMix addresses aren't touched: they have their own PIN.</value>
     <value>If your songs are in another folder (a copy, another computer), find it with «Choose folder…»: the one with the Songs.db and SongWords.db files (in EasyWorship it's «Databases\\Data»).</value>
   </data>
   <data name="Canciones.Traer.Encontre" xml:space="preserve">
-    <value>I found {0} song(s) in {1} library(ies) from {2}. Import them all?</value>
+    <value>I found {0} {0:song|songs} in {1} {1:library|libraries} from {2}. Import them all?</value>
   </data>
   <data name="Canciones.Traer.Vacias" xml:space="preserve">
     <value>I found {0}, but its libraries are empty.</value>
@@ -6630,7 +6630,7 @@ The OBS and vMix addresses aren't touched: they have their own PIN.</value>
     <value>If your songs are somewhere else (a copy, another computer), choose the folder that has Songs.db and SongWords.db</value>
   </data>
   <data name="Canciones.Traer.HolyricsEncontre" xml:space="preserve">
-    <value>I found {0} song(s) in Holyrics. Tick the ones you want to import.</value>
+    <value>I found {0} {0:song|songs} in Holyrics. Tick the ones you want to import.</value>
   </data>
   <data name="Canciones.Traer.HolyricsSinCanciones" xml:space="preserve">
     <value>That file has no songs.</value>
@@ -6675,7 +6675,7 @@ The OBS and vMix addresses aren't touched: they have their own PIN.</value>
 Open the folder in {1}, right-click it and choose «Always keep on this device». Wait for it to finish downloading (the icon changes from a cloud ☁ to a green check ✓) and try again.</value>
   </data>
   <data name="Canciones.Traer.ImportarTodas" xml:space="preserve">
-    <value>{0} song(s) in {1} library(ies). Import them all?</value>
+    <value>{0} {0:song|songs} in {1} {1:library|libraries}. Import them all?</value>
   </data>
   <data name="Canciones.Traer.SinPro" xml:space="preserve">
     <value>There are no ProPresenter .pro files in that folder.</value>
@@ -6776,7 +6776,7 @@ Open the folder in {1}, right-click it → «Always keep on this device», wait 
     <value>Theme: </value>
   </data>
   <data name="Papelera.BorradaEl" xml:space="preserve">
-    <value>Deleted on {0:dd/MM/yyyy HH:mm} · </value>
+    <value>Deleted on {0:g} · </value>
   </data>
   <data name="Papelera.Hoy" xml:space="preserve">
     <value>permanently deleted today</value>
@@ -6838,13 +6838,13 @@ If you don't save it, the theme stays as it was.</value>
     <value>All songs already follow this theme.</value>
   </data>
   <data name="Temas.Aplicar.Propios" xml:space="preserve">
-    <value>• {0} song(s) with their own theme will lose it.</value>
+    <value>• {0} {0:song|songs} with their own theme will lose it.</value>
   </data>
   <data name="Temas.Aplicar.Elegidos" xml:space="preserve">
-    <value>• {0} song(s) with another theme chosen will switch to this one.</value>
+    <value>• {0} {0:song|songs} with another theme chosen will switch to this one.</value>
   </data>
   <data name="Temas.Aplicar.Disenadas" xml:space="preserve">
-    <value>• {0} song(s) have hand-designed slides (text, color or box changed in «Edit song (design)»).</value>
+    <value>• {0} {0:song has|songs have} hand-designed slides (text, color or box changed in «Edit song (design)»).</value>
   </data>
   <data name="Temas.Aplicar.Pregunta" xml:space="preserve">
     <value>All songs will follow the main theme “{0}”, with what you have in the editor.
@@ -6869,7 +6869,7 @@ This can't be undone.</value>
     <value>Apply to all songs</value>
   </data>
   <data name="Temas.Aplicar.Listo" xml:space="preserve">
-    <value>Done: {0} song(s) follow this theme again.</value>
+    <value>Done: {0} {0:song follows|songs follow} this theme again.</value>
   </data>
   <data name="Temas.Estado.PlantillaPuesta" xml:space="preserve">
     <value>“{0}” template applied. Save to keep it.</value>
@@ -6921,7 +6921,7 @@ This can't be undone.</value>
     <value>Delete permanently</value>
   </data>
   <data name="Papelera.Vaciar.Pregunta" xml:space="preserve">
-    <value>Empty the trash? {0} item(s) will be permanently deleted.
+    <value>Empty the trash? {0} {0:item|items} will be permanently deleted.
 
 This can't be undone.</value>
   </data>
@@ -10392,7 +10392,7 @@ Detail: {0}</value>
     <value>Go on air on the stream</value>
   </data>
   <data name="Principal.Salida.Apagar" xml:space="preserve">
-    <value>Turn off output</value>
+    <value>Turn off</value>
   </data>
   <data name="Principal.Salida.ApagarTransmision" xml:space="preserve">
     <value>Turn off the stream</value>
@@ -10909,6 +10909,18 @@ Detail: {0}</value>
   </data>
   <data name="Nucleo.TusTemas" xml:space="preserve">
     <value>Your themes</value>
+  </data>
+  <data name="Nucleo.ReunionAlabanza" xml:space="preserve">
+    <value>Worship</value>
+  </data>
+  <data name="Nucleo.ReunionAnuncios" xml:space="preserve">
+    <value>Announcements</value>
+  </data>
+  <data name="Nucleo.ReunionPredica" xml:space="preserve">
+    <value>Sermon</value>
+  </data>
+  <data name="Nucleo.ReunionSeccion" xml:space="preserve">
+    <value>Section</value>
   </data>
   <data name="Nucleo.TemaPrincipal" xml:space="preserve">
     <value>Main theme</value>

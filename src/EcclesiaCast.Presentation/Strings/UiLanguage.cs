@@ -1,3 +1,4 @@
+using EcclesiaCast.Core.Localization;
 using System.Globalization;
 using System.Runtime.CompilerServices;
 using EcclesiaCast.Core.Abstractions;
@@ -22,6 +23,10 @@ public static class UiLanguage
 
     /// <summary>The base language: every text exists in it.</summary>
     public const string Spanish = "es";
+
+    /// <summary>The formats Windows asks for, kept to go back to them in Spanish.</summary>
+    private static CultureInfo _systemFormats = CultureInfo.CurrentCulture;
+
 
     /// <summary>
     /// The pseudo-language (accents and 30 % longer), for the tests that look
@@ -80,6 +85,13 @@ public static class UiLanguage
         CultureInfo.CurrentUICulture = culture;
         Textos.Culture = culture;
         Current = code;
+
+        // Dates and numbers follow the chosen language; in Spanish they stay
+        // as Windows writes them, which is how the program always showed them.
+        var other = code is Spanish or Pseudo ? null : culture;
+        Say.Formats = other;
+        CultureInfo.DefaultThreadCurrentCulture = other;
+        CultureInfo.CurrentCulture = other ?? _systemFormats;
     }
 
     /// <summary>
@@ -91,6 +103,7 @@ public static class UiLanguage
 #pragma warning restore CA2255
     internal static void StartInSpanish()
     {
+        _systemFormats = CultureInfo.CurrentCulture;
         Textos.Culture = CultureInfo.GetCultureInfo(Spanish);
         CoreMessages.Install();
     }

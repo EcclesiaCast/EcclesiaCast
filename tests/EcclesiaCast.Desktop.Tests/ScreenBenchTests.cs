@@ -204,6 +204,8 @@ public sealed partial class ScreenBenchTests
     /// </summary>
     internal static WriteableBitmap CaptureOf(Control control)
     {
+        if (LanguagePass.Current is { } pass)
+            pass.Part = control;
         var size = control.Bounds.Size;
         var target = new RenderTargetBitmap(new PixelSize((int)Math.Ceiling(size.Width), (int)Math.Ceiling(size.Height)));
         target.Render(control);
@@ -215,6 +217,9 @@ public sealed partial class ScreenBenchTests
 
     internal static PixelSize Save(Bitmap picture, string name)
     {
+        if (LanguagePass.Current is { } pass)
+            return pass.Look(picture, name);
+
         var folder = Folder(Path.Combine("avalonia", RenderBenchTests.System));
         var path = Path.Combine(folder, name + ".png");
         picture.Save(path, PngBitmapEncoderOptions.Default);

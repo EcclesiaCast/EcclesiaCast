@@ -105,7 +105,7 @@ public sealed partial class MainViewModel
     [ObservableProperty]
     private HashSet<string> _slideshowMediaTabs = new(StringComparer.OrdinalIgnoreCase);
 
-    private static readonly string PlainEmptyHint = Textos.Medios_Vacia;
+    private static string PlainEmptyHint => Textos.Medios_Vacia;
 
     /// <summary>What an empty tab says: a carrusel explains how it starts.</summary>
     [ObservableProperty]
@@ -698,7 +698,7 @@ public sealed partial class MainViewModel
         var answer = _textPrompt.Choose(
             string.Format(Textos.Medios_Pestana_Eliminar_Titulo, tab),
             Textos.Medios_Pestana_Eliminar_Aviso
-            + (items.Count > 0 ? string.Format(Textos.Medios_Pestana_Eliminar_Cuantos, items.Count) : string.Empty),
+            + (items.Count > 0 ? Plural.Format(Textos.Medios_Pestana_Eliminar_Cuantos, items.Count) : string.Empty),
             [Textos.Medios_Pestana_Eliminar_Boton]);
         if (answer != 0)
             return;
@@ -873,18 +873,18 @@ public sealed partial class MainViewModel
 
         LoadMedia();
         var ignored = skipped > 0
-            ? Keys(string.Format(Textos.Medios_Agregar_NoEntraron, skipped))
+            ? Keys(Plural.Format(Textos.Medios_Agregar_NoEntraron, skipped))
             : string.Empty;
         var gifNote = animatedGifs.Count > 0
-            ? string.Format(Textos.Medios_Gif_Convirtiendo, animatedGifs.Count)
+            ? Plural.Format(Textos.Medios_Gif_Convirtiendo, animatedGifs.Count)
             : stillGifs > 0
-                ? string.Format(Textos.Medios_Gif_Quietos, stillGifs)
+                ? Plural.Format(Textos.Medios_Gif_Quietos, stillGifs)
                 : string.Empty;
         StatusText = documents.Count > 0
-            ? string.Format(Textos.Medios_Agregar_ConDocumentos, added, documents.Count, ignored, gifNote)
+            ? Plural.Format(Textos.Medios_Agregar_ConDocumentos, added, documents.Count, ignored, gifNote)
             : added == 0 && skipped > 0 && animatedGifs.Count == 0
                 ? Keys(Textos.Medios_Agregar_Nada)
-                : string.Format(Textos.Medios_Agregar_Agregados, added, SelectedMediaTab, ignored, gifNote);
+                : Plural.Format(Textos.Medios_Agregar_Agregados, added, SelectedMediaTab, ignored, gifNote);
         _ = RefreshVideoThumbnailsAsync();
 
         if (animatedGifs.Count > 0)
@@ -965,8 +965,8 @@ public sealed partial class MainViewModel
         RefreshLightCopies();
 
         StatusText = kept == 0
-            ? string.Format(Textos.Medios_Gif_Convertidos, converted, tab)
-            : string.Format(Textos.Medios_Gif_ConvertidosYFallidos, converted, kept);
+            ? Plural.Format(Textos.Medios_Gif_Convertidos, converted, tab)
+            : Plural.Format(Textos.Medios_Gif_ConvertidosYFallidos, converted, kept);
     }
 
     /// <summary>
@@ -1249,7 +1249,7 @@ public sealed partial class MainViewModel
             OpenPresentation(presentationToOpen, null);
             StatusText = failure is not null
                 ? failure
-                : string.Format(Textos.Medios_Documento_Presentacion, pagesAdded, presentationToOpen);
+                : Plural.Format(Textos.Medios_Documento_Presentacion, pagesAdded, presentationToOpen);
             return;
         }
 
@@ -1257,7 +1257,7 @@ public sealed partial class MainViewModel
             ? failure
             : lastTab is null
                 ? Textos.Medios_Documento_Ninguno
-                : string.Format(Textos.Medios_Documento_Agregadas, pagesAdded, lastTab);
+                : Plural.Format(Textos.Medios_Documento_Agregadas, pagesAdded, lastTab);
     }
 
     /// <summary>

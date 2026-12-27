@@ -376,7 +376,7 @@ Os endereços separados continuam funcionando igual. Os sermões têm o seu (/sa
     <value>Clique em «Abrir arquivos…» e escolha um ou vários. O nome de cada arquivo vira o título da música. Antes de importar você vai ver a lista e, com o 👁, como cada uma ficou.</value>
   </data>
   <data name="Canciones.Importar.PowerPoint.Encontre" xml:space="preserve">
-    <value>Encontrei {0} música(s). Marque as que quer importar; com o 👁 você vê como cada uma ficou.</value>
+    <value>Encontrei {0} {0:música|músicas}. Marque as que quer importar; com o 👁 você vê como cada uma ficou.</value>
   </data>
   <data name="Canciones.Importar.PowerPoint.SinLetra" xml:space="preserve">
     <value>Não encontrei letra nesses arquivos.</value>
@@ -406,7 +406,7 @@ Os endereços separados continuam funcionando igual. Os sermões têm o seu (/sa
     <value>Não tem texto (se a letra for uma imagem, não dá para ler)</value>
   </data>
   <data name="Canciones.Importar.PowerPoint.Detalle" xml:space="preserve">
-    <value>{0}  ·  {1} slide(s)</value>
+    <value>{0}  ·  {1} {1:slide|slides}</value>
   </data>
   <data name="Canciones.Agregar.PowerPoint" xml:space="preserve">
     <value>Importar do PowerPoint…</value>
@@ -445,7 +445,7 @@ Os endereços separados continuam funcionando igual. Os sermões têm o seu (/sa
     <value>A música ficaria assim</value>
   </data>
   <data name="Canciones.Vista.Detalle" xml:space="preserve">
-    <value>{0}  ·  {1} slide(s) com texto. Depois de importá-la, você pode corrigi-la no editor de músicas.</value>
+    <value>{0}  ·  {1} {1:slide|slides} com texto. Depois de importá-la, você pode corrigi-la no editor de músicas.</value>
   </data>
   <data name="Canciones.Vista.Cerrar" xml:space="preserve">
     <value>Fechar</value>
@@ -548,7 +548,7 @@ Um clique em um slide o mostra no PREVIEW · clique duplo ou Enter o projeta
     <value>Não falta nenhum arquivo</value>
   </data>
   <data name="Copias.Faltan.Pregunta" xml:space="preserve">
-    <value>{0} arquivo(s) da biblioteca (imagens, vídeos ou música) não estão neste computador, por exemplo:
+    <value>{0} {0:arquivo|arquivos} da biblioteca (imagens, vídeos ou música) {0:não está|não estão} neste computador, por exemplo:
 
 {1}
 
@@ -576,7 +576,7 @@ Se você os tem em outra pasta ou em um pendrive, escolha-a e o EcclesiaCast os 
     <value>Não apareceram</value>
   </data>
   <data name="Copias.Faltan.Encontre" xml:space="preserve">
-    <value>Encontrei {0} arquivo(s) e a biblioteca já os usa a partir de lá. Ainda faltam {1}: você pode procurar em outra pasta por Arquivo → Procurar arquivos que faltam…</value>
+    <value>Encontrei {0} {0:arquivo|arquivos} e a biblioteca já os usa a partir de lá. Ainda faltam {1}: você pode procurar em outra pasta por Arquivo → Procurar arquivos que faltam…</value>
   </data>
   <data name="Copias.Faltan.Listo" xml:space="preserve">
     <value>Pronto</value>
@@ -959,10 +959,10 @@ A biblioteca atual fica guardada à parte, por precaução, e o EcclesiaCast vai
     <value>Sem data (backup anterior à 1.6.1)</value>
   </data>
   <data name="Copias.Conflictos.Creado" xml:space="preserve">
-    <value>Criado em {0:d/M/yyyy}</value>
+    <value>Criado em {0:d}</value>
   </data>
   <data name="Copias.Conflictos.Modificado" xml:space="preserve">
-    <value>modificado em {0:d/M/yyyy}</value>
+    <value>modificado em {0:d}</value>
   </data>
   <data name="Copias.Conflictos.Ninguna" xml:space="preserve">
     <value>Nenhuma combina com o que você escolheu acima.</value>
@@ -1325,10 +1325,10 @@ A biblioteca atual fica guardada à parte, por precaução, e o EcclesiaCast vai
     <value>Abrir o capítulo {0} {1} ({2})</value>
   </data>
   <data name="Biblia.Versiculos.ConPreview" xml:space="preserve">
-    <value>{0} versículo(s). Clique para vê-lo no PREVIEW; clique duplo ou Enter projeta.</value>
+    <value>{0} {0:versículo|versículos}. Clique para vê-lo no PREVIEW; clique duplo ou Enter projeta.</value>
   </data>
   <data name="Biblia.Versiculos.SinPreview" xml:space="preserve">
-    <value>{0} versículo(s). Clique em um slide para projetar.</value>
+    <value>{0} {0:versículo|versículos}. Clique em um slide para projetar.</value>
   </data>
   <data name="Fondo.Accion.QuitarBiblia" xml:space="preserve">
     <value>Remover o fundo próprio da Bíblia</value>
@@ -2354,7 +2354,7 @@ A biblioteca atual fica guardada à parte, por precaução, e o EcclesiaCast vai
     <value>A lista de livros leva a cor do grupo (Lei, História, Poesia…), como as fichas da grade</value>
   </data>
   <data name="Menu.Ver.BibliaSeccionAyuda" xml:space="preserve">
-    <value>Com a aba Biblia aberta, o painel da esquerda se alarga e o centro mostra o capítulo para ler, com as duas versões lado a lado</value>
+    <value>Com a aba Bíblia aberta, o painel da esquerda se alarga e o centro mostra o capítulo para ler, com as duas versões lado a lado</value>
   </data>
   <data name="Transmision.Estilos.Pestana.Sermones" xml:space="preserve">
     <value>Sermões</value>
@@ -2838,7 +2838,7 @@ Instale o runtime do WebView2 (Microsoft Edge WebView2) e tente de novo.</value>
     <value>O da Bíblia</value>
   </data>
   <data name="DisenoCancion.Versiculos.FormatoBibliaAyuda" xml:space="preserve">
-    <value>Como se projeta pela aba Biblia, com o tema dela e a referência embaixo</value>
+    <value>Como se projeta pela aba Bíblia, com o tema dela e a referência embaixo</value>
   </data>
   <data name="DisenoCancion.Versiculos.SinBiblia" xml:space="preserve">
     <value>Não há nenhuma Bíblia instalada</value>
@@ -2912,13 +2912,13 @@ Se continuar, isso se perde.</value>
     <value>O do sermão: o design dele, com a referência em uma caixa à parte</value>
   </data>
   <data name="Versiculos.Pregunta.FormatoBiblia" xml:space="preserve">
-    <value>O da Bíblia: como se projeta pela aba Biblia, com o tema dela</value>
+    <value>O da Bíblia: como se projeta pela aba Bíblia, com o tema dela</value>
   </data>
   <data name="Versiculos.Pregunta.Version" xml:space="preserve">
     <value>Versão</value>
   </data>
   <data name="Versiculos.Pregunta.Segunda" xml:space="preserve">
-    <value>Segunda versão (cada versículo nas duas, como na aba Biblia)</value>
+    <value>Segunda versão (cada versículo nas duas, como na aba Bíblia)</value>
   </data>
   <data name="Versiculos.Pregunta.Ninguna" xml:space="preserve">
     <value>Nenhuma</value>
@@ -3708,10 +3708,10 @@ Clique em ⟳ para abri-lo de novo.</value>
     <value>o fundo do slide</value>
   </data>
   <data name="FondoDiapositiva.AccionQuitar" xml:space="preserve">
-    <value>Remover o fundo próprio de {0} slide(s) de «{1}»</value>
+    <value>Remover o fundo próprio de {0} {0:slide|slides} de «{1}»</value>
   </data>
   <data name="FondoDiapositiva.Accion" xml:space="preserve">
-    <value>Fundo próprio de {0} slide(s) de «{1}»: {2}</value>
+    <value>Fundo próprio de {0} {0:slide|slides} de «{1}»: {2}</value>
   </data>
   <data name="FondoDiapositiva.Menu" xml:space="preserve">
     <value>Fundo deste slide</value>
@@ -4446,13 +4446,13 @@ Clique em ⟳ para abri-lo de novo.</value>
     <value>Áudios (mp3, wav, m4a, ogg, flac)</value>
   </data>
   <data name="Audio.NoEntraron" xml:space="preserve">
-    <value> {0} arquivo(s) não foram adicionados: só entram mp3, wav, m4a, ogg e flac.</value>
+    <value> {0} {0:arquivo não foi adicionado|arquivos não foram adicionados}: só entram mp3, wav, m4a, ogg e flac.</value>
   </data>
   <data name="Audio.Repetidos" xml:space="preserve">
-    <value> {0} já estava(m) na lista.</value>
+    <value> {0} já {0:estava|estavam} na lista.</value>
   </data>
   <data name="Audio.Agregados" xml:space="preserve">
-    <value>{0} áudio(s) adicionado(s) à lista.{1}</value>
+    <value>{0} {0:áudio adicionado|áudios adicionados} à lista.{1}</value>
   </data>
   <data name="Audio.NingunoAgregado" xml:space="preserve">
     <value>Nenhum áudio foi adicionado.{0}</value>
@@ -4566,7 +4566,7 @@ Clique em ⟳ para abri-lo de novo.</value>
     <value>Nenhum versículo diz «{0}».</value>
   </data>
   <data name="Biblia.Estado.Encontrados" xml:space="preserve">
-    <value>{0} versículo(s) com «{1}». Enter projeta o primeiro, clique duplo qualquer um.</value>
+    <value>{0} {0:versículo|versículos} com «{1}». Enter projeta o primeiro, clique duplo qualquer um.</value>
   </data>
   <data name="Biblia.Estado.SinReferencia" xml:space="preserve">
     <value>Nenhum versículo encontrado para essa referência.</value>
@@ -5011,7 +5011,7 @@ Não: só são importadas as que você não tem.</value>
   <data name="Medios.Pestana.Eliminar.Cuantos" xml:space="preserve">
     <value>
 
-São {0} mídia(s).</value>
+{0:É|São} {0} {0:mídia|mídias}.</value>
   </data>
   <data name="Medios.Pestana.Eliminar.Boton" xml:space="preserve">
     <value>Excluir a aba</value>
@@ -5053,28 +5053,28 @@ São {0} mídia(s).</value>
     <value>PDF e PowerPoint</value>
   </data>
   <data name="Medios.Agregar.NoEntraron" xml:space="preserve">
-    <value> {0} arquivo(s) não foram adicionados: só entram imagens, vídeos, PDF e PowerPoint.</value>
+    <value> {0} {0:arquivo não foi adicionado|arquivos não foram adicionados}: só entram imagens, vídeos, PDF e PowerPoint.</value>
   </data>
   <data name="Medios.Agregar.Nada" xml:space="preserve">
     <value>Nada foi adicionado: só entram imagens, vídeos, PDF e PowerPoint.</value>
   </data>
   <data name="Medios.Gif.Convirtiendo" xml:space="preserve">
-    <value> Convertendo {0} GIF animado(s) em vídeo…</value>
+    <value> Convertendo {0} {0:GIF animado|GIFs animados} em vídeo…</value>
   </data>
   <data name="Medios.Gif.Quietos" xml:space="preserve">
-    <value> {0} GIF animado(s) ficam parados: para se mexerem é preciso o ffmpeg, que não foi encontrado neste computador.</value>
+    <value> {0} {0:GIF animado fica parado|GIFs animados ficam parados}: para {0:se mexer|se mexerem} é preciso o ffmpeg, que não foi encontrado neste computador.</value>
   </data>
   <data name="Medios.Agregar.ConDocumentos" xml:space="preserve">
-    <value>{0} mídia(s) adicionada(s). Preparando {1} documento(s)…{2}{3}</value>
+    <value>{0} {0:mídia adicionada|mídias adicionadas}. Preparando {1} {1:documento|documentos}…{2}{3}</value>
   </data>
   <data name="Medios.Agregar.Agregados" xml:space="preserve">
-    <value>{0} mídia(s) adicionada(s) em «{1}».{2}{3}</value>
+    <value>{0} {0:mídia adicionada|mídias adicionadas} em «{1}».{2}{3}</value>
   </data>
   <data name="Medios.Gif.Convertidos" xml:space="preserve">
-    <value>{0} GIF animado(s) convertido(s) em vídeo, em repetição e sem som, em «{1}».</value>
+    <value>{0} {0:GIF animado convertido|GIFs animados convertidos} em vídeo, em repetição e sem som, em «{1}».</value>
   </data>
   <data name="Medios.Gif.ConvertidosYFallidos" xml:space="preserve">
-    <value>{0} GIF convertido(s) em vídeo; {1} não puderam ser convertidos e ficaram como imagem fixa (o detalhe está no registro).</value>
+    <value>{0} {0:GIF convertido|GIFs convertidos} em vídeo; {1} {1:não pôde ser convertido e ficou|não puderam ser convertidos e ficaram} como imagem fixa (o detalhe está no registro).</value>
   </data>
   <data name="Medios.Liviana.Titulo" xml:space="preserve">
     <value>Vídeo muito pesado</value>
@@ -5132,13 +5132,13 @@ A cópia é parecida com o original e é ela que é projetada; o seu arquivo fic
     <value>Fazer o mesmo com os outros documentos</value>
   </data>
   <data name="Medios.Documento.Presentacion" xml:space="preserve">
-    <value>{0} página(s) na aba «{1}», aberta como apresentação: um clique numa página a projeta e as setas passam uma por vez.</value>
+    <value>{0} {0:página|páginas} na aba «{1}», aberta como apresentação: um clique numa página a projeta e as setas passam uma por vez.</value>
   </data>
   <data name="Medios.Documento.Ninguno" xml:space="preserve">
     <value>Nenhum documento foi importado.</value>
   </data>
   <data name="Medios.Documento.Agregadas" xml:space="preserve">
-    <value>{0} página(s) adicionada(s) em «{1}». Cada uma é um fundo: arraste-as para a playlist para passá-las com as setas.</value>
+    <value>{0} {0:página adicionada|páginas adicionadas} em «{1}». Cada uma é um fundo: arraste-as para a playlist para passá-las com as setas.</value>
   </data>
   <data name="Medios.Accion.PonerFondo" xml:space="preserve">
     <value>Colocar o fundo «{0}»</value>
@@ -5315,7 +5315,7 @@ A cópia é parecida com o original e é ela que é projetada; o seu arquivo fic
     <value>Modo PC de baixo desempenho: desligado.</value>
   </data>
   <data name="Medios.Pixabay.Accion" xml:space="preserve">
-    <value>Adicionar {0} fundo(s) do Pixabay em «{1}»</value>
+    <value>Adicionar {0} {0:fundo|fundos} do Pixabay em «{1}»</value>
   </data>
   <data name="Medios.Pixabay.Bajando" xml:space="preserve">
     <value>Baixando… {0}%</value>
@@ -5417,7 +5417,7 @@ A cópia é parecida com o original e é ela que é projetada; o seu arquivo fic
     <value>Abrir a apresentação «{0}»</value>
   </data>
   <data name="Presentacion.Abierta" xml:space="preserve">
-    <value>Apresentação «{0}»: {1} página(s). Clique numa para projetar · as setas ←→ passam de página.</value>
+    <value>Apresentação «{0}»: {1} {1:página|páginas}. Clique numa para projetar · as setas ←→ passam de página.</value>
   </data>
   <data name="Presentacion.PaginaDe" xml:space="preserve">
     <value>Página {0} de {1}</value>
@@ -6029,7 +6029,7 @@ Baixa-se de graça no site da Microsoft; no Windows 11 costuma vir instalado.</v
     <value>Desenhando as páginas do documento de novo… pode demorar um pouco.</value>
   </data>
   <data name="Medios.Documento.Redibujadas" xml:space="preserve">
-    <value>{0} página(s) desenhadas de novo em alta qualidade.</value>
+    <value>{0} {0:página desenhada|páginas desenhadas} de novo em alta qualidade.</value>
   </data>
   <data name="Medios.Quitar.Titulo" xml:space="preserve">
     <value>Remover da biblioteca</value>
@@ -6053,10 +6053,10 @@ Baixa-se de graça no site da Microsoft; no Windows 11 costuma vir instalado.</v
     <value>{0} mídias removidas da biblioteca.</value>
   </data>
   <data name="YouTube.Agregados.Navegador" xml:space="preserve">
-    <value>{0} vídeo(s) do YouTube adicionados do navegador, para reproduzir pela internet. Daqui a pouco eles pegam o título do vídeo.</value>
+    <value>{0} {0:vídeo|vídeos} do YouTube {0:adicionado|adicionados} do navegador, para reproduzir pela internet. Daqui a pouco {0:ele pega|eles pegam} o título do vídeo.</value>
   </data>
   <data name="YouTube.Agregados.Link" xml:space="preserve">
-    <value>{0} vídeo(s) do YouTube adicionados por link, para reproduzir pela internet. Daqui a pouco eles pegam o título do vídeo.</value>
+    <value>{0} {0:vídeo|vídeos} do YouTube {0:adicionado|adicionados} por link, para reproduzir pela internet. Daqui a pouco {0:ele pega|eles pegam} o título do vídeo.</value>
   </data>
   <data name="Musica.Repetir.AyudaLista" xml:space="preserve">
     <value>Repete a lista: depois do último volta ao primeiro. Clique: repetir só esta</value>
@@ -6083,7 +6083,7 @@ Baixa-se de graça no site da Microsoft; no Windows 11 costuma vir instalado.</v
     <value>Link do YouTube: clique em ▶ para ouvir, ➕ para adicionar à lista ou 💾 para salvar.</value>
   </data>
   <data name="Musica.YouTube.ResultadosDe" xml:space="preserve">
-    <value>{0} resultado(s) do YouTube para «{1}». ▶ ouve, ➕ adiciona à lista, 💾 salva para usar sem internet.</value>
+    <value>{0} {0:resultado|resultados} do YouTube para «{1}». ▶ ouve, ➕ adiciona à lista, 💾 salva para usar sem internet.</value>
   </data>
   <data name="Musica.YouTube.Nada" xml:space="preserve">
     <value>O YouTube não encontrou nada para «{0}».</value>
@@ -6098,10 +6098,10 @@ Baixa-se de graça no site da Microsoft; no Windows 11 costuma vir instalado.</v
     <value>«{0}» já estava na lista.</value>
   </data>
   <data name="Musica.YouTube.Sumados" xml:space="preserve">
-    <value>{0} áudio(s) do YouTube adicionado(s) à lista.</value>
+    <value>{0} {0:áudio|áudios} do YouTube {0:adicionado|adicionados} à lista.</value>
   </data>
   <data name="Musica.YouTube.Repetidos" xml:space="preserve">
-    <value> {0} já estava(m).</value>
+    <value> {0} já {0:estava|estavam}.</value>
   </data>
   <data name="Musica.YouTube.ElegiParaGuardar" xml:space="preserve">
     <value>Escolha na lista um áudio do YouTube (os que têm 🌐) para salvá-lo no computador.</value>
@@ -6588,10 +6588,10 @@ Os endereços do OBS e do vMix não mudam: eles têm o próprio PIN.</value>
     <value>A letra está vazia.</value>
   </data>
   <data name="Canciones.Traer.BibliotecaSinDescargar" xml:space="preserve">
-    <value>{0}  ·  {1} música(s)  ·  ☁ {2} não baixadas</value>
+    <value>{0}  ·  {1} {1:música|músicas}  ·  ☁ {2} não baixadas</value>
   </data>
   <data name="Canciones.Traer.Biblioteca" xml:space="preserve">
-    <value>{0}  ·  {1} música(s)</value>
+    <value>{0}  ·  {1} {1:música|músicas}</value>
   </data>
   <data name="Canciones.Traer.Finder" xml:space="preserve">
     <value>Finder</value>
@@ -6618,7 +6618,7 @@ Os endereços do OBS e do vMix não mudam: eles têm o próprio PIN.</value>
     <value>Se as suas músicas estão em outra pasta (uma cópia, outro computador), procure-a com «Escolher pasta…»: a que tem os arquivos Songs.db e SongWords.db (no EasyWorship é «Databases\\Data»).</value>
   </data>
   <data name="Canciones.Traer.Encontre" xml:space="preserve">
-    <value>Encontrei {0} música(s) em {1} biblioteca(s) do {2}. Importo todas?</value>
+    <value>Encontrei {0} {0:música|músicas} em {1} {1:biblioteca|bibliotecas} do {2}. Importo todas?</value>
   </data>
   <data name="Canciones.Traer.Vacias" xml:space="preserve">
     <value>Encontrei o {0}, mas as bibliotecas dele estão vazias.</value>
@@ -6630,7 +6630,7 @@ Os endereços do OBS e do vMix não mudam: eles têm o próprio PIN.</value>
     <value>Se as suas músicas estão em outro lugar (uma cópia, outro computador), escolha a pasta que tem Songs.db e SongWords.db</value>
   </data>
   <data name="Canciones.Traer.HolyricsEncontre" xml:space="preserve">
-    <value>Encontrei {0} música(s) no Holyrics. Marque as que você quer importar.</value>
+    <value>Encontrei {0} {0:música|músicas} no Holyrics. Marque as que você quer importar.</value>
   </data>
   <data name="Canciones.Traer.HolyricsSinCanciones" xml:space="preserve">
     <value>Esse arquivo não tem músicas.</value>
@@ -6675,7 +6675,7 @@ Também servem os .json e .txt de uma única música (Arquivo → Salvar → Mú
 Abra a pasta no {1}, clique direito nela e escolha «Sempre manter neste dispositivo». Espere terminar de baixar (o ícone passa de nuvem ☁ para visto verde ✓) e tente de novo.</value>
   </data>
   <data name="Canciones.Traer.ImportarTodas" xml:space="preserve">
-    <value>{0} música(s) em {1} biblioteca(s). Importo todas?</value>
+    <value>{0} {0:música|músicas} em {1} {1:biblioteca|bibliotecas}. Importo todas?</value>
   </data>
   <data name="Canciones.Traer.SinPro" xml:space="preserve">
     <value>Não há arquivos .pro do ProPresenter nessa pasta.</value>
@@ -6776,7 +6776,7 @@ Abra a pasta no {1}, clique direito nela → «Sempre manter neste dispositivo»
     <value>Tema: </value>
   </data>
   <data name="Papelera.BorradaEl" xml:space="preserve">
-    <value>Excluída em {0:dd/MM/yyyy HH:mm} · </value>
+    <value>Excluída em {0:g} · </value>
   </data>
   <data name="Papelera.Hoy" xml:space="preserve">
     <value>será apagado de vez hoje</value>
@@ -6838,13 +6838,13 @@ Se não salvar, o tema fica como estava.</value>
     <value>Todas as músicas já seguem este tema.</value>
   </data>
   <data name="Temas.Aplicar.Propios" xml:space="preserve">
-    <value>• {0} música(s) com tema próprio vão perdê-lo.</value>
+    <value>• {0} {0:música|músicas} com tema próprio {0:vai perdê-lo|vão perdê-lo}.</value>
   </data>
   <data name="Temas.Aplicar.Elegidos" xml:space="preserve">
-    <value>• {0} música(s) com outro tema escolhido passam para este.</value>
+    <value>• {0} {0:música|músicas} com outro tema escolhido {0:passa|passam} para este.</value>
   </data>
   <data name="Temas.Aplicar.Disenadas" xml:space="preserve">
-    <value>• {0} música(s) têm slides desenhados à mão (letra, cor ou caixa alterados em «Editar música (design)»).</value>
+    <value>• {0} {0:música|músicas} {0:tem|têm} slides desenhados à mão (letra, cor ou caixa alterados em «Editar música (design)»).</value>
   </data>
   <data name="Temas.Aplicar.Pregunta" xml:space="preserve">
     <value>Todas as músicas vão seguir o tema principal «{0}», com o que está no editor.
@@ -6869,7 +6869,7 @@ Não dá para desfazer.</value>
     <value>Aplicar a todas as músicas</value>
   </data>
   <data name="Temas.Aplicar.Listo" xml:space="preserve">
-    <value>Pronto: {0} música(s) voltam a seguir este tema.</value>
+    <value>Pronto: {0} {0:música|músicas} {0:volta|voltam} a seguir este tema.</value>
   </data>
   <data name="Temas.Estado.PlantillaPuesta" xml:space="preserve">
     <value>Modelo «{0}» aplicado. Salve para mantê-lo.</value>
@@ -6921,7 +6921,7 @@ Isso não pode ser desfeito.</value>
     <value>Excluir de vez</value>
   </data>
   <data name="Papelera.Vaciar.Pregunta" xml:space="preserve">
-    <value>Esvaziar a lixeira? {0} item(ns) serão excluídos de vez.
+    <value>Esvaziar a lixeira? {0} {0:item será excluído|itens serão excluídos} de vez.
 
 Isso não pode ser desfeito.</value>
   </data>
@@ -10392,7 +10392,7 @@ Detalhe: {0}</value>
     <value>Entrar no ar na transmissão</value>
   </data>
   <data name="Principal.Salida.Apagar" xml:space="preserve">
-    <value>Desligar saída</value>
+    <value>Desligar</value>
   </data>
   <data name="Principal.Salida.ApagarTransmision" xml:space="preserve">
     <value>Desligar a transmissão</value>
@@ -10909,6 +10909,18 @@ Detalhe: {0}</value>
   </data>
   <data name="Nucleo.TusTemas" xml:space="preserve">
     <value>Seus temas</value>
+  </data>
+  <data name="Nucleo.ReunionAlabanza" xml:space="preserve">
+    <value>Louvor</value>
+  </data>
+  <data name="Nucleo.ReunionAnuncios" xml:space="preserve">
+    <value>Avisos</value>
+  </data>
+  <data name="Nucleo.ReunionPredica" xml:space="preserve">
+    <value>Pregação</value>
+  </data>
+  <data name="Nucleo.ReunionSeccion" xml:space="preserve">
+    <value>Seção</value>
   </data>
   <data name="Nucleo.TemaPrincipal" xml:space="preserve">
     <value>Tema principal</value>

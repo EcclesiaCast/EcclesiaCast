@@ -31,8 +31,8 @@ public sealed partial class SongLibraryRow(
     public bool CanSelect => songCount > 0;
 
     public string Name => single ? title : cloudOnlyCount > 0
-        ? string.Format(Textos.Canciones_Traer_BibliotecaSinDescargar, title, songCount, cloudOnlyCount)
-        : string.Format(Textos.Canciones_Traer_Biblioteca, title, songCount);
+        ? Plural.Format(Textos.Canciones_Traer_BibliotecaSinDescargar, title, songCount, cloudOnlyCount)
+        : Plural.Format(Textos.Canciones_Traer_Biblioteca, title, songCount);
 
     public string Detail => detail;
 
@@ -299,7 +299,7 @@ public sealed partial class SongImportViewModel : ObservableObject
         else
         {
             HeaderText = total > 0
-                ? string.Format(Textos.Canciones_Traer_Encontre, total, Rows.Count, SourceName)
+                ? Plural.Format(Textos.Canciones_Traer_Encontre, total, Rows.Count, SourceName)
                 : string.Format(Textos.Canciones_Traer_Vacias, SourceName);
             RootText = _roots[Source];
             CanImport = total > 0;
@@ -322,7 +322,7 @@ public sealed partial class SongImportViewModel : ObservableObject
         else
         {
             HeaderText = total > 0
-                ? string.Format(Textos.Canciones_Importar_PowerPoint_Encontre, total)
+                ? Plural.Format(Textos.Canciones_Importar_PowerPoint_Encontre, total)
                 : Textos.Canciones_Importar_PowerPoint_SinLetra;
             RootText = _roots[SongImportSource.PowerPoint];
         }
@@ -413,7 +413,7 @@ public sealed partial class SongImportViewModel : ObservableObject
 
         var title = song.Artist.Length > 0 ? $"{song.Title}  ·  {song.Artist}" : song.Title;
         return new SongLibraryRow(
-            title, string.Format(Textos.Canciones_Importar_PowerPoint_Detalle, file, song.Sections.Count), 1, 0,
+            title, Plural.Format(Textos.Canciones_Importar_PowerPoint_Detalle, file, song.Sections.Count), 1, 0,
             () => [new SongImportItem(song.Title, found.Path, () => song)],
             single: true)
         {
@@ -427,7 +427,7 @@ public sealed partial class SongImportViewModel : ObservableObject
         if (Rows.Count > 0)
         {
             HeaderText = total > 0
-                ? string.Format(Textos.Canciones_Traer_HolyricsEncontre, total)
+                ? Plural.Format(Textos.Canciones_Traer_HolyricsEncontre, total)
                 : Textos.Canciones_Traer_HolyricsSinCanciones;
             RootText = _roots[SongImportSource.Holyrics];
             CanImport = total > 0;
@@ -552,7 +552,7 @@ public sealed partial class SongImportViewModel : ObservableObject
 
         _roots[Source] = folder;
         ShowSource();
-        HeaderText = string.Format(Textos.Canciones_Traer_ImportarTodas, Total(Source), Rows.Count);
+        HeaderText = Plural.Format(Textos.Canciones_Traer_ImportarTodas, Total(Source), Rows.Count);
         return true;
     }
 
