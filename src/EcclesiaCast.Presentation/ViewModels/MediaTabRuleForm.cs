@@ -1,3 +1,4 @@
+using EcclesiaCast.Core.Localization;
 using System.Globalization;
 using EcclesiaCast.Core.Media;
 using EcclesiaCast.Presentation.Strings;
@@ -56,7 +57,7 @@ public sealed record MediaTabRuleForm(
 
     /// <summary>A length as the list shows it, in seconds («0,3», «1,5»).</summary>
     public static string TransitionLengthText(int milliseconds) =>
-        (milliseconds / 1000.0).ToString("0.#", CultureInfo.GetCultureInfo("es-AR"));
+        (milliseconds / 1000.0).ToString("0.#", Say.Formats ?? CultureInfo.GetCultureInfo("es-AR"));
 
     /// <summary>The logo at the end only makes sense for a foreground.</summary>
     public bool CanEndOnLogo => Mode == MediaTabMode.Foreground;

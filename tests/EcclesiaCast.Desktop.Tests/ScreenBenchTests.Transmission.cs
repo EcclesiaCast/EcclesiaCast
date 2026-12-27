@@ -44,7 +44,7 @@ public sealed partial class ScreenBenchTests
         window.FindControl<RadioButton>("TabAnnouncements")!.IsChecked = true;
         window.FindControl<RadioButton>("PartTransitions")!.IsChecked = true;
         window.FindControl<UniformGrid>("TransitionPresetPanel")!.Children.OfType<RadioButton>()
-            .First(b => (string)b.Content! == "Elegante")
+            .First(b => (string)b.Content! == Presentation.Strings.FactoryNames.Name(Presentation.Strings.FactoryKind.Transition, "Elegante"))
             .RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
         window.FindControl<Controls.NumericField>("MediaSeconds")!.Value = 0.8;
         window.FindControl<Controls.NumericField>("OverlaySeconds")!.Value = 0.5;

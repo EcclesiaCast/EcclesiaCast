@@ -188,6 +188,26 @@ Con el ritmo medido (3 o 4 tandas por semana) y la fase 3 todavía abierta
 - **Riesgos:** las fiestas; una versión de Windows en el medio (como la 1.5.0
   y la 1.6.0); y la I7 si las citas en otros idiomas traen casos raros.
 
+## Cómo quedó la parte 5 (26/12/2026, rama `claude/languages-5b-final`)
+
+- **Fechas, horas y números** que se ven siguen el idioma elegido (`UiLanguage.Apply`, `Say.Formats`). Lo que
+  se guarda, se compara o va en nombres de archivo no cambió. El reloj del escenario sigue en 24 horas.
+- **Plurales:** `Strings/Plural.cs`; en los archivos se escribe `{0} {0:canto|canti}`. El español quedó como
+  estaba, con «(s)».
+- **Prueba de recorte** (`Desktop.Tests/ClippingTests.cs`): dibuja cada pantalla en los cuatro idiomas y falla
+  si un texto queda cortado, partido a mitad de palabra, encimado o fuera de su lugar y en español no. Deja los
+  dibujos en `artifacts/idiomas/<idioma>/`; en `cortados-tambien-en-espanol.txt` anota lo que ya pasa en
+  español y en `iguales-<idioma>.txt` lo que se lee igual que en español. Tarda unos 3 minutos:
+  `dotnet test tests/EcclesiaCast.Desktop.Tests --filter FullyQualifiedName~ClippingTests`.
+
+### Qué falta para la puerta 6
+
+- Una persona de cada idioma que lo use y marque lo que suena raro (§5).
+- Nombres de teclas y textos por sistema (`KeyNames`, `SystemTexts`) en los otros idiomas.
+- Decidir la ayuda para importar Biblias (ver abajo lo que queda en español).
+- Revisar en la tabla de §4 la búsqueda de letras y «seguir la canción».
+- Probar en una Mac que la primera vez tome el idioma de macOS.
+
 ## Lo que queda en `textos-sueltos.txt` de Presentation
 
 Después de la parte 1 (26/12/2026) no queda ningún texto para traducir en `Presentation`. Lo que la prueba
@@ -209,7 +229,7 @@ Desde la primera mitad de la parte 5, lo que la interfaz nueva muestra de `Core`
 
 Queda en español:
 
-- Lo que se **guarda** en la biblioteca: rótulos de diapositivas y secciones («Título», «Pre-coro», «Sin título»), textos de ejemplo de una diapositiva nueva, «Mi diseño», «Mi escenario», «Tu diseño», «Tema propio de «…»», «(copia)», «Página web», «Imagen de Google», «Prédica» y «Sección» del plan de la reunión.
+- Lo que se **guarda** en la biblioteca: rótulos de diapositivas y secciones («Título», «Pre-coro», «Sin título»), textos de ejemplo de una diapositiva nueva, «Mi diseño», «Mi escenario», «Tu diseño», «Tema propio de «…»», «(copia)», «Página web», «Imagen de Google».
 - El diagnóstico y el resumen de uso que se envían al desarrollador (`Core/Diagnostics`, `ComputerInfo`, `ErrorJournal`, `ErrorOrigin`, `UsageStats`) y el tipo de comentario que viaja en el formulario.
 - La ayuda para importar Biblias (`Core/Bible/BibleImportHelp.cs`): los ejemplos de XML y JSON y el pedido para una inteligencia artificial. Es largo y falta decidirlo.
 - Errores de programación que nadie debería ver (excepciones internas) y los registros.

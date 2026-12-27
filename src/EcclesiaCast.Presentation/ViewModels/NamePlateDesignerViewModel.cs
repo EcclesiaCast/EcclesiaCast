@@ -51,13 +51,13 @@ public sealed class NamePlateDesignerViewModel
     public IReadOnlyList<string> FontNames { get; }
 
     /// <summary>The ways in, in the order of their box.</summary>
-    public static IReadOnlyList<string> EnterNames { get; } = [.. NamePlateMedia.Animations.Select(a => CoreTexts.NamePlateEnterName(a.Animation))];
+    public static IReadOnlyList<string> EnterNames => [.. NamePlateMedia.Animations.Select(a => CoreTexts.NamePlateEnterName(a.Animation))];
 
     /// <summary>The ways out, in the order of their box.</summary>
-    public static IReadOnlyList<string> ExitNames { get; } = [.. NamePlateMedia.Exits.Select(a => CoreTexts.NamePlateExitName(a.Exit))];
+    public static IReadOnlyList<string> ExitNames => [.. NamePlateMedia.Exits.Select(a => CoreTexts.NamePlateExitName(a.Exit))];
 
     /// <summary>The designs, in the order of <see cref="NamePlateDesign"/>: the index is the value.</summary>
-    public static IReadOnlyList<string> DesignNames { get; } =
+    public static IReadOnlyList<string> DesignNames =>
     [
         Textos.Placas_Diseno_Clasica, Textos.Placas_Diseno_FotoDegrade, Textos.Placas_Diseno_Bloques,
         Textos.Placas_Diseno_Tarjeta, Textos.Placas_Diseno_Evento, Textos.Placas_Diseno_Mensaje,
@@ -65,7 +65,7 @@ public sealed class NamePlateDesignerViewModel
     ];
 
     /// <summary>The icons, in the order of <see cref="NamePlateIcon"/>: the index is the value.</summary>
-    public static IReadOnlyList<string> IconNames { get; } =
+    public static IReadOnlyList<string> IconNames =>
     [
         Textos.Placas_Icono_Ninguno, Textos.Placas_Icono_Biblia, Textos.Placas_Icono_Musica,
         Textos.Placas_Icono_Navidad, Textos.Placas_Icono_Cruz, Textos.Placas_Icono_Corazon,

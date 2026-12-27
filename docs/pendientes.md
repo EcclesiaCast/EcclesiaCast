@@ -380,6 +380,10 @@ video «encima de todo» (no era por la pantalla de 1920×1200; se veía en el r
   (actualizar desde el catálogo, extra 13). Letras animadas propias y, quizá, paquetes pagos para
   canciones puntuales (extra 5; ojo con los derechos de cada canción).
 
+- **Idiomas, lo que quedó abierto** (26/12/2026; detalle en `plan-idiomas.md`): revisión por una persona de
+  cada idioma; a 1366 de ancho el botón «Apagar salida» ya queda apretado en español; en la barra de medios
+  «Announcements» se corta con puntos suspensivos; la ayuda para importar Biblias sigue en español.
+
 ## 4. Para versiones futuras
 
 - **Conectar con Beblia para bajar Biblias** (pedido de Alexis, 25/11/2026). Beblia

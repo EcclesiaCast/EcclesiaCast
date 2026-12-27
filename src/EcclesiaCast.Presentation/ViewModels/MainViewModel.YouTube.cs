@@ -109,7 +109,7 @@ public sealed partial class MainViewModel
 
         if (choice == 0)
         {
-            StatusText = string.Format(fromBrowser ? Textos.YouTube_Agregados_Navegador : Textos.YouTube_Agregados_Link, fresh.Count);
+            StatusText = Plural.Format(fromBrowser ? Textos.YouTube_Agregados_Navegador : Textos.YouTube_Agregados_Link, fresh.Count);
             _ = FillYouTubeTitlesAsync();
             return;
         }
@@ -356,7 +356,7 @@ public sealed partial class MainViewModel
         if (pages.FirstOrDefault(p => p.Id == _presentation.Background?.Id) is { } onScreen)
             _presentation.RefreshBackground(Resolved(onScreen).Clone(), ResolveFill(onScreen));
 
-        StatusText = string.Format(Textos.Medios_Documento_Redibujadas, pages.Count);
+        StatusText = Plural.Format(Textos.Medios_Documento_Redibujadas, pages.Count);
     }
 
     [RelayCommand]

@@ -1,3 +1,4 @@
+using EcclesiaCast.Core.Localization;
 using System.Globalization;
 
 namespace EcclesiaCast.Core.Displays;
@@ -78,7 +79,7 @@ public readonly record struct OutputArea(int X, int Y, int Width, int Height)
         if (w <= 32 && h <= 32)
             return $"{w}:{h}";
 
-        return ((double)width / height).ToString("0.00", CultureInfo.GetCultureInfo("es-AR")) + ":1";
+        return ((double)width / height).ToString("0.00", Say.Formats ?? CultureInfo.GetCultureInfo("es-AR")) + ":1";
     }
 
     private static int Gcd(int a, int b)

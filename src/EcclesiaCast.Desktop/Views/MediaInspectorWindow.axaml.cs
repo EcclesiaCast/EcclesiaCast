@@ -3,6 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
+using EcclesiaCast.Core.Localization;
 using EcclesiaCast.Core.Media;
 using EcclesiaCast.Desktop.Services;
 using EcclesiaCast.Presentation.Platform;
@@ -96,6 +97,8 @@ public sealed partial class MediaInspectorWindow : Window
                 ShowTabBrightness();
         };
         ArchiveDaysField.ValueChanged += (_, _) => UpdateEventNote();
+        if (Say.Formats is { } formats)
+            EventDatePicker.CustomDateFormatString = formats.DateTimeFormat.ShortDatePattern;
         EventDatePicker.SelectedDateChanged += (_, _) => UpdateEventNote();
         VolSlider.ValueChanged += (_, _) => VolumeLabel.Text = string.Format(Textos.Medios_Inspector_Volumen, VolSlider.Value);
 

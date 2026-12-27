@@ -48,8 +48,14 @@ public sealed partial class LooseTextTests
         var lines = new HashSet<int>();
         foreach (var element in XDocument.Load(path, LoadOptions.SetLineInfo).Descendants())
         {
+            // A style puts its text in Value, under the property it names.
             if (element.Name.LocalName == "Setter")
+            {
+                if (element.Attribute("Property")?.Value is { } property && Says.Contains(property)
+                    && element.Attribute("Value") is { } put && !put.Value.StartsWith('{') && put.Value.Any(char.IsLetter))
+                    lines.Add(((System.Xml.IXmlLineInfo)put).LineNumber);
                 continue;
+            }
 
             foreach (var attribute in element.Attributes().Where(a => Says.Contains(a.Name.LocalName)))
             {
@@ -170,6 +176,25 @@ public sealed partial class LooseTextTests
     }
 
     private static bool Regenerate => TextFileTests.Regenerate;
+
+    [Theory]
+    [InlineData("""<Setter Property="Content" Value="Guardar"/>""", 1)]
+    [InlineData("""<Setter Property="ToolTip.Tip" Value="Sacar la letra"/>""", 1)]
+    [InlineData("""<Setter Property="Content" Value="▶"/>""", 0)]
+    [InlineData("""<Setter Property="Classes" Value="sign"/>""", 0)]
+    public void The_counter_of_screens_counts_the_texts_of_styles(string setter, int expected)
+    {
+        var path = Path.GetTempFileName();
+        try
+        {
+            File.WriteAllText(path, $"<Style>{setter}</Style>");
+            Assert.Equal(expected, CountAxaml(path));
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+    }
 
     /// <summary>The counter sees what it has to see, and not what it must not.</summary>
     [Theory]

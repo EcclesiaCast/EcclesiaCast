@@ -1,4 +1,5 @@
 using System.Text.Json;
+using EcclesiaCast.Core.Localization;
 
 namespace EcclesiaCast.Core.Timing;
 
@@ -10,17 +11,17 @@ public static class MeetingPlan
 {
     public const int MaxMinutes = 600;
 
-    /// <summary>What a church starts with; each one is changed in the tab.</summary>
-    public static IReadOnlyList<MeetingSection> Default { get; } =
+    /// <summary>What a church starts with, in the program's language; each one is changed in the tab.</summary>
+    public static IReadOnlyList<MeetingSection> Default =>
     [
-        new("Alabanza", 25),
-        new("Anuncios", 5),
-        new("Prédica", 35),
+        new(Say.T("Alabanza"), 25),
+        new(Say.T("Anuncios"), 5),
+        new(Say.T("Prédica"), 35),
     ];
 
     /// <summary>A section as it is kept: a name (never empty) and minutes between 0 and <see cref="MaxMinutes"/>.</summary>
     public static MeetingSection Clean(MeetingSection section) =>
-        new(string.IsNullOrWhiteSpace(section.Name) ? "Sección" : section.Name.Trim(),
+        new(string.IsNullOrWhiteSpace(section.Name) ? Say.T("Sección") : section.Name.Trim(),
             Math.Clamp(section.Minutes, 0, MaxMinutes));
 
     public static string Serialize(IEnumerable<MeetingSection> sections) =>

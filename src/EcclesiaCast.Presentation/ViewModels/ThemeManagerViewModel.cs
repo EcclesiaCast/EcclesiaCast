@@ -936,11 +936,11 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
 
         var lines = new List<string>();
         if (survey.Own > 0)
-            lines.Add(string.Format(Textos.Temas_Aplicar_Propios, survey.Own));
+            lines.Add(Plural.Format(Textos.Temas_Aplicar_Propios, survey.Own));
         if (survey.Chosen > 0)
-            lines.Add(string.Format(Textos.Temas_Aplicar_Elegidos, survey.Chosen));
+            lines.Add(Plural.Format(Textos.Temas_Aplicar_Elegidos, survey.Chosen));
         if (survey.Designed > 0)
-            lines.Add(string.Format(Textos.Temas_Aplicar_Disenadas, survey.Designed));
+            lines.Add(Plural.Format(Textos.Temas_Aplicar_Disenadas, survey.Designed));
 
         var message =
             string.Format(Textos.Temas_Aplicar_Pregunta, name)
@@ -963,7 +963,7 @@ public sealed partial class ThemeManagerViewModel : ObservableObject
 
         SaveSelectedKeepingOpen();
         var changed = _songThemes.ApplyMainToAll(clear);
-        StatusText = string.Format(Textos.Temas_Aplicar_Listo, changed);
+        StatusText = Plural.Format(Textos.Temas_Aplicar_Listo, changed);
     }
 
     /// <summary>What «Dividir versículos largos» said when the fields were filled.</summary>

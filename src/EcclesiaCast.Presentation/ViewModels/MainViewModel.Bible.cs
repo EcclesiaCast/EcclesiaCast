@@ -508,7 +508,7 @@ public sealed partial class MainViewModel
 
         BibleStatusText = BibleSearchResults.Count == 0
             ? string.Format(Textos.Biblia_Estado_NingunVersiculo, words)
-            : string.Format(Textos.Biblia_Estado_Encontrados, BibleSearchResults.Count, words);
+            : Plural.Format(Textos.Biblia_Estado_Encontrados, BibleSearchResults.Count, words);
     }
 
     /// <summary>
@@ -708,8 +708,8 @@ public sealed partial class MainViewModel
 
         PreviewSlide = Slides.FirstOrDefault(s => s.JumpTarget is null)?.Slide;
         BibleStatusText = PreviewBeforeProject
-            ? string.Format(Textos.Biblia_Versiculos_ConPreview, verses.Count)
-            : string.Format(Textos.Biblia_Versiculos_SinPreview, verses.Count);
+            ? Plural.Format(Textos.Biblia_Versiculos_ConPreview, verses.Count)
+            : Plural.Format(Textos.Biblia_Versiculos_SinPreview, verses.Count);
     }
 
     /// <summary>A book's name in the version in use («Giovanni» in an Italian Bible).</summary>

@@ -186,10 +186,10 @@ public sealed partial class MainViewModel
 
         LoadAudioTracks();
 
-        var extra = (notAudio > 0 ? string.Format(Textos.Audio_NoEntraron, notAudio) : string.Empty)
-                    + (repeated > 0 ? string.Format(Textos.Audio_Repetidos, repeated) : string.Empty);
+        var extra = (notAudio > 0 ? Plural.Format(Textos.Audio_NoEntraron, notAudio) : string.Empty)
+                    + (repeated > 0 ? Plural.Format(Textos.Audio_Repetidos, repeated) : string.Empty);
         StatusText = added > 0
-            ? string.Format(Textos.Audio_Agregados, added, extra)
+            ? Plural.Format(Textos.Audio_Agregados, added, extra)
             : string.Format(Textos.Audio_NingunoAgregado, extra);
     }
 

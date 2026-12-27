@@ -44,8 +44,13 @@ public sealed partial class TextFileTests
     [GeneratedRegex(@"\{[^{}]*\}")]
     private static partial Regex Placeholder();
 
+    /// <summary>A date is written as each language does: «{0:d/M/yyyy}» in Spanish, «{0:d}» elsewhere.</summary>
+    [GeneratedRegex(@":(d|g|d/M/yyyy|dd/MM/yyyy HH:mm)\}")]
+    private static partial Regex DateShape();
+
+    /// <summary>«{0:verse|verses}» only chooses a word for the number «{0}» already shows.</summary>
     private static string Places(string text) =>
-        string.Join(" ", Placeholder().Matches(text).Select(m => m.Value).Order(StringComparer.Ordinal));
+        string.Join(" ", Placeholder().Matches(DateShape().Replace(text, "}")).Select(m => m.Value).Where(v => !v.Contains('|')).Order(StringComparer.Ordinal));
 
     [Fact]
     public void The_spanish_texts_have_no_repeated_or_empty_key()

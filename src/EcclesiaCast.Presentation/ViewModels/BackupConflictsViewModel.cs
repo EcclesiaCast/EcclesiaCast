@@ -139,7 +139,7 @@ public sealed partial class BackupConflictsViewModel : ObservableObject
     }
 
     /// <summary>What each row can do, in the order of <see cref="ConflictAction"/>.</summary>
-    public static IReadOnlyList<string> Actions { get; } =
+    public static IReadOnlyList<string> Actions =>
         [Textos.Copias_Conflictos_TraerComoCopia, Textos.Copias_Conflictos_ReemplazarLoQueTengo, Textos.Copias_Conflictos_NoTraer];
 
     public IReadOnlyList<string> ActionNames => Actions;

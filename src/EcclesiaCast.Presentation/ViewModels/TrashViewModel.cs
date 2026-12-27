@@ -119,7 +119,7 @@ public sealed partial class TrashViewModel : ObservableObject
     public bool EmptyAll()
     {
         var answer = Notice.Confirm(
-            string.Format(Textos.Papelera_Vaciar_Pregunta, Entries.Count),
+            Plural.Format(Textos.Papelera_Vaciar_Pregunta, Entries.Count),
             Textos.Papelera_Vaciar_Titulo, destructive: true);
         if (!answer)
             return false;

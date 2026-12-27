@@ -13827,6 +13827,22 @@ Detalle: {0}</value>
     <value>Tus temas</value>
     <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
   </data>
+  <data name="Nucleo.ReunionAlabanza" xml:space="preserve">
+    <value>Alabanza</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.ReunionAnuncios" xml:space="preserve">
+    <value>Anuncios</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.ReunionPredica" xml:space="preserve">
+    <value>Prédica</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.ReunionSeccion" xml:space="preserve">
+    <value>Sección</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
   <data name="Nucleo.TemaPrincipal" xml:space="preserve">
     <value>Tema principal</value>
     <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>

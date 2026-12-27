@@ -218,7 +218,7 @@ public sealed partial class CountdownViewModel : ObservableObject
     // ── Al llegar a cero ─────────────────────────────────────────
 
     /// <summary>Every action at zero, with the name the operator reads.</summary>
-    public static IReadOnlyList<CountdownEndChoice> EndChoices { get; } =
+    public static IReadOnlyList<CountdownEndChoice> EndChoices =>
         [.. Enum.GetValues<CountdownEndAction>().Select(a => new CountdownEndChoice(a, CoreTexts.CountdownEndName(a)))];
 
     /// <summary>What happens when it reaches zero.</summary>
