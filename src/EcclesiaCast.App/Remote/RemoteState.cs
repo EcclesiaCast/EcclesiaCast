@@ -28,6 +28,36 @@ public sealed record RemoteMedia(int Id, string Name, string Kind, string Tab, b
 /// <summary>«Dividir versículos largos» of the Bible theme in use; sent only while verses are open.</summary>
 public sealed record RemoteBibleSplit(bool On, int Chars);
 
+public sealed record RemoteMusicianChord(int Position, string Chord, string? Detail, bool DetailBefore);
+
+public sealed record RemoteMusicianLine(string Text, IReadOnlyList<RemoteMusicianChord> Chords);
+
+public sealed record RemoteMusicianSection(int Index, string Label, IReadOnlyList<RemoteMusicianLine> Lines);
+
+public sealed record RemoteMusicianSetlistItem(
+    int Index,
+    int SongId,
+    string Title,
+    string OriginalKey,
+    string Key,
+    int Transpose,
+    bool Active);
+
+public sealed record RemoteMusicianChart(
+    int SongId,
+    string Title,
+    string Artist,
+    string Key,
+    string TransposedKey,
+    string TimeSignature,
+    int? Bpm,
+    string Mode,
+    int? BeatsPerChord,
+    int Transpose,
+    int SlideIndex,
+    IReadOnlyList<RemoteMusicianSection> Sections,
+    IReadOnlyList<RemoteMusicianSetlistItem> Setlist);
+
 /// <summary>
 /// Everything the phone needs to draw itself. Sent as JSON on every poll, so
 /// it stays small: slide previews are trimmed and nothing binary travels.
@@ -75,6 +105,9 @@ public interface IRemoteHost
 
     /// <summary>The words on the projector, for the broadcast page.</summary>
     RemoteOutput GetOutput(OutputChannel channel);
+
+    /// <summary>The private chord chart for the musicians and the director.</summary>
+    RemoteMusicianChart GetMusicianChart();
 
     /// <summary>
     /// The file of a picture or video of the library, for the announcements page

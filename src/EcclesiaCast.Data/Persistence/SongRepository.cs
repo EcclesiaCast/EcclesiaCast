@@ -69,6 +69,11 @@ public sealed class SongRepository(string dbPath) : ISongRepository
         existing.Title = song.Title;
         existing.Artist = song.Artist;
         existing.Copyright = song.Copyright;
+        existing.Key = song.Key;
+        existing.TimeSignature = song.TimeSignature;
+        existing.Bpm = song.Bpm;
+        existing.Mode = song.Mode;
+        existing.BeatsPerChord = song.BeatsPerChord;
         ChangeTheme(db, existing, song.ThemeId);
 
         db.SongSections.RemoveRange(existing.Sections);

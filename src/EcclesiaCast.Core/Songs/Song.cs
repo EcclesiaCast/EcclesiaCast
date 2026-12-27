@@ -7,6 +7,21 @@ public sealed class Song
     public string Artist { get; set; } = string.Empty;
     public string? Copyright { get; set; }
 
+    /// <summary>Original key, for example "C", "Am" or "F#".</summary>
+    public string? Key { get; set; }
+
+    /// <summary>Time signature, for example "4/4" or "6/8".</summary>
+    public string? TimeSignature { get; set; }
+
+    /// <summary>Tempo in beats per minute.</summary>
+    public int? Bpm { get; set; }
+
+    /// <summary>Scale mode, for example "Ionian" or "Dorian".</summary>
+    public string? Mode { get; set; }
+
+    /// <summary>Optional number of beats assigned to each chord.</summary>
+    public int? BeatsPerChord { get; set; }
+
     /// <summary>
     /// A sermon or talk made in the design editor, not a song: it is stored the
     /// same way (slides, theme, background, playlist, trash, copies) but listed

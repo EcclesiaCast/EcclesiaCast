@@ -43,6 +43,9 @@ public sealed partial class MainViewModel
     /// <summary>True while OpenPlaylistItem loads content, so trackers aren't reset.</summary>
     private bool _openingPlaylistItem;
 
+    /// <summary>Transposition of the song currently opened from the setlist.</summary>
+    private int _currentSongTranspose;
+
     private void LoadPlaylists(int? keepId)
     {
         keepId ??= SelectedPlaylist?.Id;
@@ -604,6 +607,8 @@ public sealed partial class MainViewModel
                     return false;
                 }
 
+                _currentSongTranspose = item.TransposeSemitones;
+
                 // Choosing the song that is already selected changes nothing,
                 // so its slides have to be rebuilt by hand.
                 if (ReferenceEquals(SelectedSong, song))
@@ -627,6 +632,7 @@ public sealed partial class MainViewModel
                         SetPreviewIndex(index);
                     }
                 }
+
                 break;
 
             case PlaylistItemType.Media:
@@ -675,6 +681,36 @@ public sealed partial class MainViewModel
         }
 
         return true;
+    }
+
+    [RelayCommand]
+    private void TransposePlaylistItemDown(PlaylistItem? item) =>
+        ChangePlaylistItemTranspose(item, -1);
+
+    [RelayCommand]
+    private void TransposePlaylistItemUp(PlaylistItem? item) =>
+        ChangePlaylistItemTranspose(item, 1);
+
+    [RelayCommand]
+    private void ResetPlaylistItemTranspose(PlaylistItem? item) =>
+        ChangePlaylistItemTranspose(item, 0, reset: true);
+
+    private void ChangePlaylistItemTranspose(PlaylistItem? item, int delta, bool reset = false)
+    {
+        if (item is null || item.Type != PlaylistItemType.Song)
+            return;
+
+        var isCurrentSong = ReferenceEquals(item, SelectedPlaylistItem)
+                            && item.SongId == SelectedSong?.Id;
+        item.TransposeSemitones = reset
+            ? 0
+            : Math.Clamp(item.TransposeSemitones + delta, -11, 11);
+        if (isCurrentSong)
+            _currentSongTranspose = item.TransposeSemitones;
+        SavePlaylist();
+        StatusText = item.TransposeSemitones == 0
+            ? $"Transposición de «{item.Caption}» restablecida."
+            : $"«{item.Caption}» transpuesta {item.TransposeLabel} semitonos.";
     }
 
     /// <summary>

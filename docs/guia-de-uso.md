@@ -33,9 +33,17 @@ En la pestaña **Canciones**:
   **Importar archivo (.txt, .pro)…**. Crear desde cero abre una canción en
   blanco: pegá la letra, y **cada párrafo** (bloque separado por
   una línea en blanco) es una diapositiva. Opcionalmente, una línea `[Coro]` o
-  `[Estrofa 1]` no se proyecta, solo le pone nombre a los párrafos que siguen:
-  los botones **Coro**, **Estrofa**, **Puente** y **Final**, arriba de la letra,
-  la escriben por vos sobre el párrafo donde está el cursor.
+  `[Estrofa 1]` no se proyecta, solo le pone nombre a los párrafos que siguen.
+  Los botones agregan **Intro**, **Estrofa**, **Pre-Coro**, **Coro**,
+  **Estribillo**, **Puente**, **Interludio**, **Solo**, **Vamp**, **Coda**,
+  **Outro** y **Final** sobre el párrafo donde está el cursor.
+- En la letra se pueden escribir acordes con formato ChordPro, por ejemplo
+  `[A]Dios es [D]bueno` o `[AMaj7]`. Los acordes quedan ocultos en la proyección
+  y en las vistas públicas. Para notas de guitarra o piano junto al acorde,
+  usá `{crd}C#-D{/crd}` antes o después del acorde.
+- El editor guarda **Tonalidad**, **Compás**, **BPM**, **Modo** (Jónico, Dórico,
+  Mixolidio, Eólico o Pentatónico) y **Beats por acorde**. Estos datos se usan
+  por la vista privada de músicos y por el metrónomo del director.
 - **➕ → Traer de otro programa…** trae **todas** las canciones de ProPresenter o de
   EasyWorship de una vez. Arriba elegís el programa (cada opción dice cuántas
   canciones encontró); la ventana busca sola dónde está instalado (ProPresenter
@@ -731,7 +739,9 @@ En el panel **PLAYLIST**:
   la Biblia, cargá un pasaje y tocá **▶➕**; clic derecho en un medio →
   *Agregar a la playlist*.
 - **Clic** carga el ítem, **doble clic** lo proyecta. Clic derecho para
-  **subir/bajar/quitar**.
+  **subir/bajar/quitar**. En una canción, el menú también tiene **Transponer -1**,
+  **Transponer +1** y **Restablecer transposición**. La transposición queda guardada
+  sólo en ese ítem de la playlist.
 - Con la playlist en uso, las flechas **←→** siguen de largo: al terminar una
   canción, la flecha derecha pasa al siguiente ítem del culto.
 
@@ -965,6 +975,12 @@ dirección y un **PIN de cuatro dígitos**.
   **Sin fondo**, prender y apagar la **salida**, tocar cualquier **diapositiva**
   y cualquier ítem de la **playlist**. Arriba se ve la letra en vivo y la que
   sigue.
+- La ventana muestra además las direcciones privadas de **Vista de músicos** y
+  **Vista del director**. Abrilas en el navegador de los músicos; el PIN protege
+  los acordes y los metadatos. La vista del director agrega el metrónomo. Los
+  acordes no aparecen en la salida pública. En la vista del director, el
+  **Setlist** muestra la tonalidad calculada de cada canción según su
+  transposición en la playlist; la canción original conserva su tonalidad.
 - Con versículos abiertos aparece **Dividir versículos largos**, con su máximo de
   caracteres (**−** y **+**). Es lo mismo que la casilla **Dividir** de la
   computadora: lo que cambiás en un lado se ve en el otro.

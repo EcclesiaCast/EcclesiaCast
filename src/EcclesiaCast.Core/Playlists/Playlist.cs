@@ -36,6 +36,16 @@ public sealed class PlaylistItem
     // Song
     public int? SongId { get; set; }
 
+    /// <summary>Semitones applied only to this setlist item.</summary>
+    public int TransposeSemitones { get; set; }
+
+    public string TransposeLabel => TransposeSemitones switch
+    {
+        0 => string.Empty,
+        > 0 => $"+{TransposeSemitones}",
+        _ => TransposeSemitones.ToString(),
+    };
+
     // Bible passage
     public int? BibleVersionId { get; set; }
     public int? BookNumber { get; set; }
