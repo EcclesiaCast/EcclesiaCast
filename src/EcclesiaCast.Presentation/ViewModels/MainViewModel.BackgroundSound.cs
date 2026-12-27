@@ -61,7 +61,7 @@ public sealed partial class MainViewModel
             {
                 var tab = original.Category!;
                 SaveMediaTabRule(tab, TabRule(tab) with { Muted = false });
-                tabNote = string.Format(Textos.Audio_TambienPestana, tab);
+                tabNote = string.Format(Textos.Audio_TambienPestana, FactoryNames.Tab(tab));
             }
 
             _presentation.RefreshBackground(Resolved(original).Clone(), ResolveFill(original));

@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using CommunityToolkit.Mvvm.ComponentModel;
+using EcclesiaCast.Core.Localization;
 using EcclesiaCast.Data.Persistence;
 using EcclesiaCast.Presentation.Strings;
 
@@ -14,7 +15,7 @@ public sealed partial class BackupExportRow(string group, IReadOnlyList<LibraryF
 
     public long Size { get; } = files.Sum(file => file.TotalSize);
 
-    public string Title => Group;
+    public string Title => Say.T(Group);
 
     /// <summary>«12 archivos · 850 MB».</summary>
     public string Detail => string.Format(Textos.Copias_Guardar_Detalle,

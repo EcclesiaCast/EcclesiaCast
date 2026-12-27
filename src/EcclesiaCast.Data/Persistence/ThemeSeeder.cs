@@ -22,6 +22,10 @@ public static class ThemeSeeder
 
     private const string BibleSizeUpgradedKey = "theme.bible.size-upgraded";
 
+    /// <summary>The names the two first themes are saved with.</summary>
+    public const string SongThemeName = "Canciones";
+    public const string BibleThemeName = "Biblia";
+
     public static void EnsureDefaults(IThemeRepository themes, ISettingsStore settings)
     {
         if (GetDefaultId(settings, DefaultSongThemeKey) is null
@@ -30,7 +34,7 @@ public static class ThemeSeeder
             var song = themes.GetAll().FirstOrDefault(t => t.Kind == ThemeKind.Song)
                 ?? themes.Save(new SlideTheme
                 {
-                    Name = "Canciones",
+                    Name = SongThemeName,
                     Kind = ThemeKind.Song,
                     TransparentBackground = true,
                 });
@@ -43,7 +47,7 @@ public static class ThemeSeeder
             var bible = themes.GetAll().FirstOrDefault(t => t.Kind == ThemeKind.Bible)
                 ?? themes.Save(new SlideTheme
                 {
-                    Name = "Biblia",
+                    Name = BibleThemeName,
                     Kind = ThemeKind.Bible,
                     Bold = false,
                     MaxFontSize = BibleMaxFontSize,

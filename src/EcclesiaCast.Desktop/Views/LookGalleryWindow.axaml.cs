@@ -234,8 +234,8 @@ public sealed partial class LookGalleryWindow : Window
         }
 
         BigView.Slide = _samples.Count > 0 ? _samples[_model.Focus].Preview : null;
-        ShownName.Text = card.Name;
-        ShownDescription.Text = choice.Description;
+        ShownName.Text = FactoryNames.Look(choice);
+        ShownDescription.Text = FactoryNames.LookDescription(choice);
         ShownOnBadge.IsVisible = card.IsOn;
         ShownHovering.IsVisible = _hovered is not null && _hovered != Chosen;
         OwnDesignButtons.IsVisible = LookGalleryModel.ShowsOwnButtons(choice, _hovered is not null);

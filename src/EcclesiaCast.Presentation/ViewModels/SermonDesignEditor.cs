@@ -91,7 +91,7 @@ public sealed class SermonDesignEditor
     public const string RetouchedMark = "(retocado)"; // no se traduce: lo guarda la biblioteca, igual que Windows
 
     /// <summary>The three kinds of slide, in the order of the tabs, with their blocks of words.</summary>
-    public static IReadOnlyList<(string Title, IReadOnlyList<(SermonPartKind Kind, string Name)> Parts)> Kinds { get; } =
+    public static IReadOnlyList<(string Title, IReadOnlyList<(SermonPartKind Kind, string Name)> Parts)> Kinds =>
     [
         (Textos.DisenoSermon_DiapositivaTitulo, [(SermonPartKind.Title, Textos.DisenoSermon_ElTitulo)]),
         (Textos.DisenoSermon_DiapositivaPuntos,
@@ -135,7 +135,7 @@ public sealed class SermonDesignEditor
     public string Bar => _bar;
 
     /// <summary>«↺ Volver a «…»».</summary>
-    public string ResetText => string.Format(Textos.DisenoSermon_VolverA, _request.Design.Name);
+    public string ResetText => string.Format(Textos.DisenoSermon_VolverA, FactoryNames.Name(FactoryKind.SermonDesign, _request.Design.Name));
 
     /// <summary>
     /// True when the text is a colour the screen can draw and Windows reads

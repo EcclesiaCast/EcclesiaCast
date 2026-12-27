@@ -20,9 +20,9 @@ public sealed record MediaTabRuleForm(
     /// <summary>The lengths offered for the animation between media, in milliseconds.</summary>
     public static readonly IReadOnlyList<int> TransitionLengths = [300, 500, 800, 1000, 1500, 2000, 3000];
 
-    public static string Title(string tab) => string.Format(Textos.Medios_Regla_Titulo, tab);
+    public static string Title(string tab) => string.Format(Textos.Medios_Regla_Titulo, FactoryNames.Tab(tab));
 
-    public static string Heading(string tab) => string.Format(Textos.Medios_Regla_Encabezado, tab);
+    public static string Heading(string tab) => string.Format(Textos.Medios_Regla_Encabezado, FactoryNames.Tab(tab));
 
     /// <summary>Whether its media go out on OBS / vMix (the 📡 of the tab).</summary>
     public bool Stream { get; init; }

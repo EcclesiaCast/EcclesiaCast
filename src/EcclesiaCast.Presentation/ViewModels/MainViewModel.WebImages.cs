@@ -58,7 +58,7 @@ public sealed partial class MainViewModel
         else
             WebHost.Open("https://www.google.com/imghp?hl=es");
 
-        StatusText = string.Format(Textos.Web_Imagenes_Ayuda, SelectedMediaTab);
+        StatusText = string.Format(Textos.Web_Imagenes_Ayuda, FactoryNames.Tab(SelectedMediaTab));
     }
 
     /// <summary>The buttons of the image row: <paramref name="kind"/> is «images» or «gifs».</summary>
@@ -79,7 +79,7 @@ public sealed partial class MainViewModel
         NoteAction(string.Format(animated ? Textos.Web_Imagenes_BuscarGif : Textos.Web_Imagenes_BuscarImagenes, query));
         IsWebPanelOpen = true;
         WebHost.Open(WebImages.SearchUrl(query, animated, WebImageFreeOnly).AbsoluteUri);
-        StatusText = string.Format(Textos.Web_Imagenes_Buscando, query, SelectedMediaTab);
+        StatusText = string.Format(Textos.Web_Imagenes_Buscando, query, FactoryNames.Tab(SelectedMediaTab));
     }
 
     private void OnWebImageChosen(object? sender, WebImageChosen chosen) => _ = AddWebImageAsync(chosen);
@@ -134,7 +134,7 @@ public sealed partial class MainViewModel
             ImportMediaFiles([path]);
 
             if (size is { Width: < WebImages.SmallWidth } small)
-                StatusText = string.Format(Textos.Web_Imagenes_Chica, baseName, SelectedMediaTab, small.Width, small.Height);
+                StatusText = string.Format(Textos.Web_Imagenes_Chica, baseName, FactoryNames.Tab(SelectedMediaTab), small.Width, small.Height);
         }
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or IOException or UnauthorizedAccessException)
         {

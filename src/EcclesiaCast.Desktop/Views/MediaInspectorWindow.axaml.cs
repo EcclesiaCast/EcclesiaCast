@@ -162,8 +162,8 @@ public sealed partial class MediaInspectorWindow : Window
 
         ScalingBox.IsEnabled = _viewModel.CanChangeScaling;
 
-        CategoryBox.ItemsSource = _viewModel.Categories;
-        CategoryBox.Text = form.Category;
+        CategoryBox.ItemsSource = _viewModel.Categories.Select(FactoryNames.Tab).ToList();
+        CategoryBox.Text = FactoryNames.Tab(form.Category);
         ShowTabBrightness();
 
         BehaviorBox.SelectedIndex = form.BehaviorIndex;
@@ -188,7 +188,7 @@ public sealed partial class MediaInspectorWindow : Window
         EventDatePicker.SelectedDate?.Date,
         ArchiveDaysField.Value,
         NameBox.Text ?? string.Empty,
-        CategoryBox.Text ?? string.Empty,
+        FactoryNames.SavedTab(CategoryBox.Text, _viewModel.Categories),
         BehaviorBox.SelectedIndex,
         ScalingBox.SelectedIndex,
         EndBox.SelectedIndex,
@@ -263,7 +263,7 @@ public sealed partial class MediaInspectorWindow : Window
 
     private void ShowTabBrightness()
     {
-        var brightness = _tabBrightness(MediaInspectorViewModel.TabFor(CategoryBox.Text));
+        var brightness = _tabBrightness(MediaInspectorViewModel.TabFor(FactoryNames.SavedTab(CategoryBox.Text, _viewModel.Categories)));
         TabBrightnessNote.Text = MediaInspectorViewModel.TabBrightnessNote(brightness);
         Preview.TabBrightness = brightness;
     }

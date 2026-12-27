@@ -27,6 +27,8 @@ public static class CoreMessages
         {
             var key = (string)entry.Key;
             if (key.StartsWith("Nucleo.", StringComparison.Ordinal)
+                || key.StartsWith("Fabrica.Stage.", StringComparison.Ordinal)
+                || key.StartsWith("Fabrica.MediaTab.", StringComparison.Ordinal)
                 || (key.StartsWith("Fabrica.", StringComparison.Ordinal) && key.EndsWith(".Descripcion", StringComparison.Ordinal)))
                 index.TryAdd((string)entry.Value!, key);
         }

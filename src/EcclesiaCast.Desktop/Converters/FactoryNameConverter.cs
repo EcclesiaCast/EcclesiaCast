@@ -24,10 +24,10 @@ public sealed class FactoryNameConverter(Func<object, string> show) : IValueConv
 
     /// <summary>The name and the tip of a card of the gallery of looks, which says what kind it is.</summary>
     public static readonly IValueConverter LookName = new FactoryNameConverter(v =>
-        v is LookChoice look ? Named(look, FactoryNames.Name, look.Name) : string.Empty);
+        v is LookChoice look ? FactoryNames.Look(look) : string.Empty);
 
     public static readonly IValueConverter LookDescription = new FactoryNameConverter(v =>
-        v is LookChoice look ? Named(look, FactoryNames.Description, look.Description) : string.Empty);
+        v is LookChoice look ? FactoryNames.LookDescription(look) : string.Empty);
 
     public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture) =>
         value is null ? null : show(value);
@@ -37,11 +37,4 @@ public sealed class FactoryNameConverter(Func<object, string> show) : IValueConv
 
     private static IValueConverter Of(FactoryKind kind) =>
         new FactoryNameConverter(v => FactoryNames.Name(kind, v.ToString()!));
-
-    private static string Named(LookChoice look, Func<FactoryKind, string, string> show, string text) => look.Kind switch
-    {
-        LookKind.Design => show(FactoryKind.SermonDesign, text),
-        LookKind.Preset or LookKind.SharedTheme or LookKind.AsItIs => show(FactoryKind.Theme, text),
-        _ => text,
-    };
 }

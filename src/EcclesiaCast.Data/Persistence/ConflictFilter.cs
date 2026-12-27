@@ -67,7 +67,7 @@ public sealed class ConflictFilter
     /// </summary>
     public static IReadOnlyList<ConflictGroup> Groups(IReadOnlyCollection<RestoreConflict> conflicts)
     {
-        var groups = new List<ConflictGroup> { new(null, "Todo", conflicts.Count) };
+        var groups = new List<ConflictGroup> { new(null, Say.T("Todo"), conflicts.Count) };
         void Add(ConflictKind kind, string label)
         {
             var count = conflicts.Count(conflict => conflict.Kind == kind);
@@ -75,10 +75,10 @@ public sealed class ConflictFilter
                 groups.Add(new ConflictGroup(kind.ToString(), label, count));
         }
 
-        Add(ConflictKind.Song, "Canciones");
-        Add(ConflictKind.Sermon, "Sermones");
-        Add(ConflictKind.Bible, "Biblias");
-        Add(ConflictKind.Theme, "Temas");
+        Add(ConflictKind.Song, Say.T("Canciones"));
+        Add(ConflictKind.Sermon, Say.T("Sermones"));
+        Add(ConflictKind.Bible, Say.T("Biblias"));
+        Add(ConflictKind.Theme, Say.T("Temas"));
         foreach (var tab in conflicts
                      .Where(conflict => conflict.Kind == ConflictKind.Media)
                      .GroupBy(conflict => LibraryMerge.TabName(conflict.Tab), StringComparer.OrdinalIgnoreCase)

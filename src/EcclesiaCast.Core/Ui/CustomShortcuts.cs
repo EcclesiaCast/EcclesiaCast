@@ -145,7 +145,7 @@ public static class ShortcutCatalog
     ];
 
     public static ShortcutAction ForStageLayout(string layoutName) =>
-        new(StageLayoutPrefix + layoutName, Say.F("Poner el escenario «{0}»", layoutName), StageGroup);
+        new(StageLayoutPrefix + layoutName, Say.F("Poner el escenario «{0}»", Say.T(layoutName)), StageGroup);
 
     /// <summary>The stage layouts first (one per layout), then the fixed ones.</summary>
     public static IReadOnlyList<ShortcutAction> All(IEnumerable<string> stageLayoutNames)

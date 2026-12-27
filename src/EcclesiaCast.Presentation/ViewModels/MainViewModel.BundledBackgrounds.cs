@@ -84,8 +84,8 @@ public sealed partial class MainViewModel
 
             Log.Information("Fondos de ejemplo traídos a la biblioteca: {Count}", added);
             return added == 1
-                ? string.Format(Textos.FondosEjemplo_AgregadoUno, BundledBackgrounds.Tab)
-                : string.Format(Textos.FondosEjemplo_Agregados, added, BundledBackgrounds.Tab);
+                ? string.Format(Textos.FondosEjemplo_AgregadoUno, FactoryNames.Tab(BundledBackgrounds.Tab))
+                : string.Format(Textos.FondosEjemplo_Agregados, added, FactoryNames.Tab(BundledBackgrounds.Tab));
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
@@ -120,8 +120,8 @@ public sealed partial class MainViewModel
         LoadMedia();
         Log.Information("Paquete de fondos agregado: {Count}", files.Count);
         StatusText = files.Count == 1
-            ? string.Format(Textos.FondosEjemplo_BajadoUno, BackgroundPack.Tab)
-            : string.Format(Textos.FondosEjemplo_Bajados, files.Count, BackgroundPack.Tab);
+            ? string.Format(Textos.FondosEjemplo_BajadoUno, FactoryNames.Tab(BackgroundPack.Tab))
+            : string.Format(Textos.FondosEjemplo_Bajados, files.Count, FactoryNames.Tab(BackgroundPack.Tab));
     }
 
     private bool _downloadingBackgroundPack;
@@ -138,7 +138,7 @@ public sealed partial class MainViewModel
             return;
 
         if (!Notice.Confirm(
-                string.Format(Textos.FondosEjemplo_Bajar_Pregunta, BackgroundPack.Tab),
+                string.Format(Textos.FondosEjemplo_Bajar_Pregunta, FactoryNames.Tab(BackgroundPack.Tab)),
                 Textos.FondosEjemplo_Bajar_Boton, Textos.Actualizar_AhoraNo, title: Textos.FondosEjemplo_Bajar_Titulo))
             return;
 

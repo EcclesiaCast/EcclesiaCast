@@ -79,8 +79,8 @@ public sealed partial class MainViewModel
         _settings.Set(BroadcastContent.MediaTabKey(tab), value ? "1" : "0");
         RefreshStreamMediaTabs();
         StatusText = value
-            ? string.Format(Textos.Transmision_Pestana_Sale, tab)
-            : string.Format(Textos.Transmision_Pestana_NoSale, tab);
+            ? string.Format(Textos.Transmision_Pestana_Sale, FactoryNames.Tab(tab))
+            : string.Format(Textos.Transmision_Pestana_NoSale, FactoryNames.Tab(tab));
     }
 
     partial void OnStreamMediaTabChanged(bool value)

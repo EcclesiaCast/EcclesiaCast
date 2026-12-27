@@ -111,7 +111,7 @@ public sealed partial class BackupConflictsViewModel : ObservableObject
         // The different ones first: they are the ones to decide.
         _filter = ConflictFilter.Default(conflicts);
         KindOptions = ConflictFilter.Groups(conflicts)
-            .Select(group => new BackupConflictKindOption(group.Key, $"{group.Label} ({group.Count})"))
+            .Select(group => new BackupConflictKindOption(group.Key, $"{FactoryNames.Tab(group.Label)} ({group.Count})"))
             .ToList();
         _selectedKind = KindOptions[0];
         SamenessOptions =

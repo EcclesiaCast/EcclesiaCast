@@ -70,8 +70,8 @@ public sealed partial class MainViewModel
 
         SaveMediaTabRule(tab, rule with { Brightness = amount });
         StatusText = amount == 0
-            ? string.Format(Textos.Medios_Brillo_Normal, tab)
-            : string.Format(Textos.Medios_Brillo_Cambiado, tab, amount.ToString("+0;−0"));
+            ? string.Format(Textos.Medios_Brillo_Normal, FactoryNames.Tab(tab))
+            : string.Format(Textos.Medios_Brillo_Cambiado, FactoryNames.Tab(tab), amount.ToString("+0;−0"));
     }
 
     [RelayCommand]

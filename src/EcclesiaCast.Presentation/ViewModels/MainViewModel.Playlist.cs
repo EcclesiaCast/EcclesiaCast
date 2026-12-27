@@ -425,8 +425,8 @@ public sealed partial class MainViewModel
             return;
 
         NoteAction(moving.Count == 1
-            ? string.Format(Textos.Playlist_Accion_MoverUno, moving[0].Name, tab)
-            : string.Format(Textos.Playlist_Accion_MoverVarios, moving.Count, tab));
+            ? string.Format(Textos.Playlist_Accion_MoverUno, moving[0].Name, FactoryNames.Tab(tab))
+            : string.Format(Textos.Playlist_Accion_MoverVarios, moving.Count, FactoryNames.Tab(tab)));
         // They go to the end of the tab they land in, in the order they had.
         var next = Core.Media.MediaOrder.Next(_allMedia);
         foreach (var item in moving)
@@ -438,8 +438,8 @@ public sealed partial class MainViewModel
 
         LoadMedia();
         StatusText = moving.Count == 1
-            ? string.Format(Textos.Playlist_PasoUno, moving[0].Name, tab)
-            : string.Format(Textos.Playlist_PasaronVarios, moving.Count, tab);
+            ? string.Format(Textos.Playlist_PasoUno, moving[0].Name, FactoryNames.Tab(tab))
+            : string.Format(Textos.Playlist_PasaronVarios, moving.Count, FactoryNames.Tab(tab));
     }
 
     /// <summary>
@@ -456,8 +456,8 @@ public sealed partial class MainViewModel
             return;
 
         NoteAction(moving.Count == 1
-            ? string.Format(Textos.Medios_Orden_MoverUno, dragged[0].Name, SelectedMediaTab)
-            : string.Format(Textos.Medios_Orden_MoverVarios, moving.Count, SelectedMediaTab));
+            ? string.Format(Textos.Medios_Orden_MoverUno, dragged[0].Name, FactoryNames.Tab(SelectedMediaTab))
+            : string.Format(Textos.Medios_Orden_MoverVarios, moving.Count, FactoryNames.Tab(SelectedMediaTab)));
 
         // Only this tab's cards are numbered again; the others keep theirs,
         // since the order only counts among the cards of one tab.
@@ -473,8 +473,8 @@ public sealed partial class MainViewModel
         LoadMedia();
         var first = reordered.ToList().FindIndex(moving.Contains) + 1;
         StatusText = moving.Count == 1
-            ? string.Format(Textos.Medios_Orden_PasoUno, dragged[0].Name, first, SelectedMediaTab)
-            : string.Format(Textos.Medios_Orden_PasaronVarios, moving.Count, first, SelectedMediaTab);
+            ? string.Format(Textos.Medios_Orden_PasoUno, dragged[0].Name, first, FactoryNames.Tab(SelectedMediaTab))
+            : string.Format(Textos.Medios_Orden_PasaronVarios, moving.Count, first, FactoryNames.Tab(SelectedMediaTab));
     }
 
     [RelayCommand]

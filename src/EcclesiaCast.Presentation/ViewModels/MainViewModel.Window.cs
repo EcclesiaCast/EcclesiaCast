@@ -94,7 +94,7 @@ public sealed partial class MainViewModel
         if (_allMedia.Any(m => m.Type == MediaType.Window && m.Path == path
                                && string.Equals(m.Category, tab, StringComparison.OrdinalIgnoreCase)))
         {
-            StatusText = string.Format(Textos.Ventana_YaEsta, tab);
+            StatusText = string.Format(Textos.Ventana_YaEsta, FactoryNames.Tab(tab));
             return;
         }
 
@@ -110,7 +110,7 @@ public sealed partial class MainViewModel
             EndBehavior = VideoEndBehavior.Stop,
         });
         LoadMedia();
-        StatusText = string.Format(Textos.Ventana_Guardada, window.Title, tab);
+        StatusText = string.Format(Textos.Ventana_Guardada, window.Title, FactoryNames.Tab(tab));
     }
 
     /// <summary>

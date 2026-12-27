@@ -164,8 +164,8 @@ public sealed partial class MainViewModel
         var rule = TabRule(tab);
         SaveMediaTabRule(tab, rule with { Muted = !rule.Muted });
         StatusText = rule.Muted
-            ? string.Format(Textos.Medios_Pestana_AhoraSuena, tab)
-            : string.Format(Textos.Medios_Pestana_Silenciada, tab);
+            ? string.Format(Textos.Medios_Pestana_AhoraSuena, FactoryNames.Tab(tab))
+            : string.Format(Textos.Medios_Pestana_Silenciada, FactoryNames.Tab(tab));
     }
 
     private void SaveMediaTabs(IEnumerable<string> tabs) =>
@@ -181,8 +181,8 @@ public sealed partial class MainViewModel
 
         _settings.Set(ContinuousKey(SelectedMediaTab), value ? "1" : "0");
         StatusText = value
-            ? string.Format(Textos.Medios_Continuo_Si, SelectedMediaTab)
-            : string.Format(Textos.Medios_Continuo_No, SelectedMediaTab);
+            ? string.Format(Textos.Medios_Continuo_Si, FactoryNames.Tab(SelectedMediaTab))
+            : string.Format(Textos.Medios_Continuo_No, FactoryNames.Tab(SelectedMediaTab));
     }
 
     /// <summary>True while the tab's own setting is being read into the checkbox.</summary>
@@ -229,7 +229,7 @@ public sealed partial class MainViewModel
         _randomBackgroundSongId = 0;
 
         StatusText = value
-            ? string.Format(Textos.Medios_Azar_Si, SelectedMediaTab)
+            ? string.Format(Textos.Medios_Azar_Si, FactoryNames.Tab(SelectedMediaTab))
             : Textos.Medios_Azar_No;
     }
 
@@ -251,7 +251,7 @@ public sealed partial class MainViewModel
         var pool = BackgroundPool(SelectedMediaTab);
         if (pool.Count == 0)
         {
-            StatusText = string.Format(Textos.Medios_Azar_SinFondos, SelectedMediaTab);
+            StatusText = string.Format(Textos.Medios_Azar_SinFondos, FactoryNames.Tab(SelectedMediaTab));
             return;
         }
 
@@ -637,7 +637,7 @@ public sealed partial class MainViewModel
             return;
         }
 
-        NoteAction(string.Format(Textos.Medios_Pestana_Renombrar_Accion, tab, name));
+        NoteAction(string.Format(Textos.Medios_Pestana_Renombrar_Accion, FactoryNames.Tab(tab), name));
         foreach (var item in _allMedia.Where(m => string.Equals(m.Category, tab, StringComparison.OrdinalIgnoreCase)).ToList())
         {
             item.Category = name;
@@ -678,7 +678,7 @@ public sealed partial class MainViewModel
 
         SaveMediaTabs(MediaTabs.Select(t => string.Equals(t, tab, StringComparison.OrdinalIgnoreCase) ? name : t));
         LoadMedia(string.Equals(SelectedMediaTab, tab, StringComparison.OrdinalIgnoreCase) ? name : null);
-        StatusText = string.Format(Textos.Medios_Pestana_Renombrada, tab, name);
+        StatusText = string.Format(Textos.Medios_Pestana_Renombrada, FactoryNames.Tab(tab), name);
     }
 
     /// <summary>
@@ -696,14 +696,14 @@ public sealed partial class MainViewModel
             .ToList();
 
         var answer = _textPrompt.Choose(
-            string.Format(Textos.Medios_Pestana_Eliminar_Titulo, tab),
+            string.Format(Textos.Medios_Pestana_Eliminar_Titulo, FactoryNames.Tab(tab)),
             Textos.Medios_Pestana_Eliminar_Aviso
             + (items.Count > 0 ? Plural.Format(Textos.Medios_Pestana_Eliminar_Cuantos, items.Count) : string.Empty),
             [Textos.Medios_Pestana_Eliminar_Boton]);
         if (answer != 0)
             return;
 
-        NoteAction(string.Format(Textos.Medios_Pestana_Eliminar_Titulo, tab));
+        NoteAction(string.Format(Textos.Medios_Pestana_Eliminar_Titulo, FactoryNames.Tab(tab)));
         foreach (var item in items)
             RemoveMediaCore(item);
 
@@ -715,7 +715,7 @@ public sealed partial class MainViewModel
         LoadMedia(string.Equals(SelectedMediaTab, tab, StringComparison.OrdinalIgnoreCase)
             ? MediaTabs.FirstOrDefault(t => !string.Equals(t, tab, StringComparison.OrdinalIgnoreCase))
             : null);
-        StatusText = string.Format(Textos.Medios_Pestana_Eliminada, tab);
+        StatusText = string.Format(Textos.Medios_Pestana_Eliminada, FactoryNames.Tab(tab));
     }
 
     /// <summary>Right click on a tab → «Configurar…»: where everything in it goes, and what follows.</summary>
@@ -744,7 +744,7 @@ public sealed partial class MainViewModel
             SetPresentationTab(tab, presentation);
             if (presentation)
             {
-                StatusText = string.Format(Textos.Medios_Pestana_EsPresentacion, tab);
+                StatusText = string.Format(Textos.Medios_Pestana_EsPresentacion, FactoryNames.Tab(tab));
                 return;
             }
         }
@@ -760,11 +760,11 @@ public sealed partial class MainViewModel
 
         StatusText = rule.Mode switch
         {
-            MediaTabMode.Background => string.Format(Textos.Medios_Modo_Fondo, tab),
+            MediaTabMode.Background => string.Format(Textos.Medios_Modo_Fondo, FactoryNames.Tab(tab)),
             MediaTabMode.Foreground => rule.LogoAtEnd
-                ? string.Format(Textos.Medios_Modo_PrimerPlanoLogo, tab)
-                : string.Format(Textos.Medios_Modo_PrimerPlano, tab),
-            _ => string.Format(Textos.Medios_Modo_CadaUno, tab),
+                ? string.Format(Textos.Medios_Modo_PrimerPlanoLogo, FactoryNames.Tab(tab))
+                : string.Format(Textos.Medios_Modo_PrimerPlano, FactoryNames.Tab(tab)),
+            _ => string.Format(Textos.Medios_Modo_CadaUno, FactoryNames.Tab(tab)),
         };
         if (rule.Muted)
             StatusText += Textos.Medios_Modo_SinSonido;
@@ -773,7 +773,7 @@ public sealed partial class MainViewModel
     [RelayCommand]
     private void ImportMedia()
     {
-        var files = _dialogs.OpenFiles(new OpenFileRequest(string.Format(Textos.Medios_Agregar_Titulo, SelectedMediaTab),
+        var files = _dialogs.OpenFiles(new OpenFileRequest(string.Format(Textos.Medios_Agregar_Titulo, FactoryNames.Tab(SelectedMediaTab)),
         [
             new FileFilter(Textos.Medios_Filtro_Todos,
             [
@@ -884,7 +884,7 @@ public sealed partial class MainViewModel
             ? Plural.Format(Textos.Medios_Agregar_ConDocumentos, added, documents.Count, ignored, gifNote)
             : added == 0 && skipped > 0 && animatedGifs.Count == 0
                 ? Keys(Textos.Medios_Agregar_Nada)
-                : Plural.Format(Textos.Medios_Agregar_Agregados, added, SelectedMediaTab, ignored, gifNote);
+                : Plural.Format(Textos.Medios_Agregar_Agregados, added, FactoryNames.Tab(SelectedMediaTab), ignored, gifNote);
         _ = RefreshVideoThumbnailsAsync();
 
         if (animatedGifs.Count > 0)
@@ -965,7 +965,7 @@ public sealed partial class MainViewModel
         RefreshLightCopies();
 
         StatusText = kept == 0
-            ? Plural.Format(Textos.Medios_Gif_Convertidos, converted, tab)
+            ? Plural.Format(Textos.Medios_Gif_Convertidos, converted, FactoryNames.Tab(tab))
             : Plural.Format(Textos.Medios_Gif_ConvertidosYFallidos, converted, kept);
     }
 
@@ -1257,7 +1257,7 @@ public sealed partial class MainViewModel
             ? failure
             : lastTab is null
                 ? Textos.Medios_Documento_Ninguno
-                : Plural.Format(Textos.Medios_Documento_Agregadas, pagesAdded, lastTab);
+                : Plural.Format(Textos.Medios_Documento_Agregadas, pagesAdded, FactoryNames.Tab(lastTab));
     }
 
     /// <summary>

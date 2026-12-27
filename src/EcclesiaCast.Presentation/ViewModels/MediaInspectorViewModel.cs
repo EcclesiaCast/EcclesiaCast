@@ -177,8 +177,8 @@ public sealed class MediaInspectorViewModel
 
         var day = MediaExpiry.MovesOn(chosen, (int)archiveDays)!.Value;
         return day <= today
-            ? string.Format(Textos.Medios_Inspector_FechaPasada, MediaExpiry.ArchiveTab)
-            : string.Format(Textos.Medios_Inspector_PasaA, MediaExpiry.ArchiveTab,
+            ? string.Format(Textos.Medios_Inspector_FechaPasada, FactoryNames.Tab(MediaExpiry.ArchiveTab))
+            : string.Format(Textos.Medios_Inspector_PasaA, FactoryNames.Tab(MediaExpiry.ArchiveTab),
                 Say.Formats is null ? MediaExpiry.Format(day) : day.ToString("d", Say.Formats));
     }
 

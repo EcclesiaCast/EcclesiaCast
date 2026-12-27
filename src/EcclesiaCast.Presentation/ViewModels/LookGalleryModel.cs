@@ -89,7 +89,7 @@ public sealed class LookGalleryModel
     {
         var putNow = !CanUse(choice);
         return new LookGalleryApply(
-            putNow ? Textos.Galeria_YaEstaPuesto : string.Format(Textos.Galeria_Usar, choice.Name),
+            putNow ? Textos.Galeria_YaEstaPuesto : string.Format(Textos.Galeria_Usar, FactoryNames.Look(choice)),
             !putNow,
             putNow ? Textos.Galeria_EsElQueTiene
             : _request.InEditor ? Textos.Galeria_SeVeEnElEditor

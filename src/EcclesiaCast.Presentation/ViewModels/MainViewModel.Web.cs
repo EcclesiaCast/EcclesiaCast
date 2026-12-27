@@ -300,14 +300,14 @@ public sealed partial class MainViewModel
             });
             _lastWebPhoto = null;
             LoadMedia();
-            StatusText = string.Format(Textos.Web_Guardar_FotoGuardada, photo.Name, tab);
+            StatusText = string.Format(Textos.Web_Guardar_FotoGuardada, photo.Name, FactoryNames.Tab(tab));
             return;
         }
 
         if (_allMedia.Any(m => m.Type == MediaType.Web && m.Path == address
                                && string.Equals(m.Category, tab, StringComparison.OrdinalIgnoreCase)))
         {
-            StatusText = string.Format(Textos.Web_Guardar_YaEsta, tab);
+            StatusText = string.Format(Textos.Web_Guardar_YaEsta, FactoryNames.Tab(tab));
             return;
         }
 
@@ -327,7 +327,7 @@ public sealed partial class MainViewModel
             EndBehavior = VideoEndBehavior.Stop,
         });
         LoadMedia();
-        StatusText = string.Format(Textos.Web_Guardar_Guardada, name, tab);
+        StatusText = string.Format(Textos.Web_Guardar_Guardada, name, FactoryNames.Tab(tab));
     }
 
     /// <summary>The card's picture: a photo of the page, made small like the other posters. Null if it could not be taken.</summary>

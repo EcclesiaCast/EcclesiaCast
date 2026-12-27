@@ -61,9 +61,9 @@ public partial class MainViewModel
         {
             var layout = _stageLayouts.FirstOrDefault(l => l.Name == name);
             if (layout is null)
-                StatusText = string.Format(Textos.Atajos_EscenarioNoExiste, gesture, name);
+                StatusText = string.Format(Textos.Atajos_EscenarioNoExiste, gesture, FactoryNames.Name(FactoryKind.Stage, name));
             else if (ReferenceEquals(layout, ActiveStageLayout))
-                StatusText = string.Format(Textos.Atajos_EscenarioYaPuesto, layout.Name);
+                StatusText = string.Format(Textos.Atajos_EscenarioYaPuesto, FactoryNames.Name(FactoryKind.Stage, layout.Name));
             else
                 SelectStageLayout(layout);
             return true;

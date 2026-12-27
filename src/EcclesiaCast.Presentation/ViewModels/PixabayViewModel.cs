@@ -242,7 +242,7 @@ public sealed partial class PixabayViewModel : ObservableObject
             StatusText = (added, failed) switch
             {
                 (0, 0) => Textos.Medios_Pixabay_YaTenias,
-                (_, 0) => string.Format(Textos.Medios_Pixabay_Listo, added, _main.SelectedMediaTab),
+                (_, 0) => string.Format(Textos.Medios_Pixabay_Listo, added, FactoryNames.Tab(_main.SelectedMediaTab)),
                 (0, _) => Textos.Pixabay_NoSePudoBajar,
                 _ => string.Format(Textos.Medios_Pixabay_ConFallos, added, failed),
             };

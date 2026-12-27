@@ -14441,4 +14441,40 @@ Detalle: {0}</value>
     <value>La placa de video dejó de responder</value>
     <comment>Mensaje o rótulo de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
   </data>
+  <data name="Nucleo.Todo" xml:space="preserve">
+    <value>Todo</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.Canciones" xml:space="preserve">
+    <value>Canciones</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.Sermones" xml:space="preserve">
+    <value>Sermones</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.Biblias" xml:space="preserve">
+    <value>Biblias</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.Temas" xml:space="preserve">
+    <value>Temas</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Nucleo.Tema" xml:space="preserve">
+    <value>Tema</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
+  <data name="Fabrica.Theme.Canciones" xml:space="preserve">
+    <value>Canciones</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Fabrica.Theme.Biblia" xml:space="preserve">
+    <value>Biblia</value>
+    <comment>Nombre o descripción que trae el programa; se traduce sólo al mostrarlo.</comment>
+  </data>
+  <data name="Nucleo.TipoBiblia" xml:space="preserve">
+    <value>Biblia</value>
+    <comment>Mensaje de Core que se ve en pantalla (se busca por este texto, ver Say).</comment>
+  </data>
 </root>

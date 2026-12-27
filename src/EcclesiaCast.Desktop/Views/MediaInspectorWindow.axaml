@@ -2,6 +2,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:media="using:EcclesiaCast.Core.Media"
         xmlns:controls="using:EcclesiaCast.Desktop.Controls"
+        xmlns:conv="using:EcclesiaCast.Desktop.Converters"
         xmlns:t="using:EcclesiaCast.Desktop.Texts"
         x:Class="EcclesiaCast.Desktop.Views.MediaInspectorWindow"
         Title="{t:T Medios.Inspector.Titulo}"
@@ -311,7 +312,7 @@
                             <DataTemplate x:DataType="media:MediaItem">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="{Binding Name}"/>
-                                    <TextBlock Text="{Binding Category, StringFormat='  · {0}'}"
+                                    <TextBlock Text="{Binding Category, Converter={x:Static conv:FactoryNameConverter.MediaTab}, StringFormat='  · {0}'}"
                                                Foreground="{StaticResource FaintBrush}"/>
                                 </StackPanel>
                             </DataTemplate>

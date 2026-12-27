@@ -11371,4 +11371,31 @@ Mïëñţŕãš ţãñţõ, ëñ ľã pãñţãľľã qüëđó ñëĝŕõ. ~~~~
   <data name="Nucleo.PlacaVideoSinRespuesta" xml:space="preserve">
     <value>[Ľã pľãçã đë vïđëõ đëjó đë ŕëšpõñđëŕ ~~~~~~~~~~~]</value>
   </data>
+  <data name="Nucleo.Todo" xml:space="preserve">
+    <value>[Ţõđõ ~~]</value>
+  </data>
+  <data name="Nucleo.Canciones" xml:space="preserve">
+    <value>[Çãñçïõñëš ~~~]</value>
+  </data>
+  <data name="Nucleo.Sermones" xml:space="preserve">
+    <value>[Šëŕmõñëš ~~~]</value>
+  </data>
+  <data name="Nucleo.Biblias" xml:space="preserve">
+    <value>[Ɓïƀľïãš ~~~]</value>
+  </data>
+  <data name="Nucleo.Temas" xml:space="preserve">
+    <value>[Ţëmãš ~~]</value>
+  </data>
+  <data name="Nucleo.Tema" xml:space="preserve">
+    <value>[Ţëmã ~~]</value>
+  </data>
+  <data name="Fabrica.Theme.Canciones" xml:space="preserve">
+    <value>[Çãñçïõñëš ~~~]</value>
+  </data>
+  <data name="Fabrica.Theme.Biblia" xml:space="preserve">
+    <value>[Ɓïƀľïã ~~]</value>
+  </data>
+  <data name="Nucleo.TipoBiblia" xml:space="preserve">
+    <value>[Ɓïƀľïã ~~]</value>
+  </data>
 </root>

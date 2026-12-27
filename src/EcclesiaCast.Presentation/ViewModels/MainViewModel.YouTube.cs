@@ -126,7 +126,7 @@ public sealed partial class MainViewModel
         StatusText = downloaded == fresh.Count
             ? StatusText
             : canPlayOnline
-                ? string.Format(Textos.YouTube_Bajados, downloaded, fresh.Count, tab)
+                ? string.Format(Textos.YouTube_Bajados, downloaded, fresh.Count, FactoryNames.Tab(tab))
                 : string.Format(System.Globalization.CultureInfo.CurrentCulture,
                     Textos.Medios_YouTube_SinBajarSinReproducir, downloaded, fresh.Count, tab);
     }

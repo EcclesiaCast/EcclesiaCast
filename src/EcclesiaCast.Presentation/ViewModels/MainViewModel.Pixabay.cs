@@ -120,7 +120,7 @@ public sealed partial class MainViewModel : Services.IPixabayLibrary
         cancel.ThrowIfCancellationRequested();
         if (ready.Count > 0)
         {
-            NoteAction(Plural.Format(Textos.Medios_Pixabay_Accion, ready.Count, SelectedMediaTab));
+            NoteAction(Plural.Format(Textos.Medios_Pixabay_Accion, ready.Count, FactoryNames.Tab(SelectedMediaTab)));
             ImportMediaFiles(ready);
             Log.Information("Fondos de Pixabay agregados: {Count} (fallaron {Failed})", ready.Count, failed);
         }

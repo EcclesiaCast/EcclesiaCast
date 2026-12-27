@@ -11371,4 +11371,31 @@ Detail: {0}</value>
   <data name="Nucleo.PlacaVideoSinRespuesta" xml:space="preserve">
     <value>The video card stopped responding</value>
   </data>
+  <data name="Nucleo.Todo" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="Nucleo.Canciones" xml:space="preserve">
+    <value>Songs</value>
+  </data>
+  <data name="Nucleo.Sermones" xml:space="preserve">
+    <value>Sermons</value>
+  </data>
+  <data name="Nucleo.Biblias" xml:space="preserve">
+    <value>Bibles</value>
+  </data>
+  <data name="Nucleo.Temas" xml:space="preserve">
+    <value>Themes</value>
+  </data>
+  <data name="Nucleo.Tema" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="Fabrica.Theme.Canciones" xml:space="preserve">
+    <value>Songs</value>
+  </data>
+  <data name="Fabrica.Theme.Biblia" xml:space="preserve">
+    <value>Bible</value>
+  </data>
+  <data name="Nucleo.TipoBiblia" xml:space="preserve">
+    <value>Bible</value>
+  </data>
 </root>

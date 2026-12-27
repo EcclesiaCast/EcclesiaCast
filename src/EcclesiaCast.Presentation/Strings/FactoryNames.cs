@@ -6,6 +6,7 @@ using EcclesiaCast.Core.Remote;
 using EcclesiaCast.Core.Songs;
 using EcclesiaCast.Core.Stage;
 using EcclesiaCast.Core.Themes;
+using EcclesiaCast.Data.Persistence;
 
 namespace EcclesiaCast.Presentation.Strings;
 
@@ -33,7 +34,7 @@ public static class FactoryNames
     {
         [FactoryKind.NamePlate] = [.. NamePlateStyle.Presets.Select(s => s.Name)],
         [FactoryKind.Countdown] = [.. CountdownStyle.Presets.Select(s => s.Name)],
-        [FactoryKind.Theme] = [.. ThemePresets.All.Select(p => p.Name)],
+        [FactoryKind.Theme] = [.. ThemePresets.All.Select(p => p.Name), ThemeSeeder.SongThemeName, ThemeSeeder.BibleThemeName],
         [FactoryKind.SermonDesign] = [.. SermonDesigns.Known.Select(d => d.Name)],
         [FactoryKind.Broadcast] = [.. BroadcastPresets.All.Select(p => p.Name)],
         [FactoryKind.Transition] = [.. BroadcastTransitionPresets.All.Select(p => p.Name)],
@@ -54,6 +55,30 @@ public static class FactoryNames
 
     public static string Name(FactoryKind kind, string name) =>
         name is not null && Names[kind].Contains(name) ? TextLookup.Get(Key(kind, name)) : name!;
+
+    /// <summary>A media tab, in a message: the ones the program starts with are said in its language.</summary>
+    public static string Tab(string tab) => Name(FactoryKind.MediaTab, tab);
+
+    /// <summary>The tab a name shown or typed stands for: one of <paramref name="tabs"/> as it is, or the saved name of the one shown so.</summary>
+    public static string SavedTab(string? shown, IEnumerable<string> tabs)
+    {
+        var typed = shown?.Trim() ?? string.Empty;
+        return tabs.Contains(typed, StringComparer.OrdinalIgnoreCase)
+            ? typed
+            : Names[FactoryKind.MediaTab].FirstOrDefault(tab => string.Equals(Tab(tab), typed, StringComparison.OrdinalIgnoreCase)) ?? typed;
+    }
+
+    /// <summary>The name of a card of the gallery of looks, which says what kind it is.</summary>
+    public static string Look(LookChoice look) => OfLook(look, Name, look.Name);
+
+    public static string LookDescription(LookChoice look) => OfLook(look, Description, look.Description);
+
+    private static string OfLook(LookChoice look, Func<FactoryKind, string, string> show, string text) => look.Kind switch
+    {
+        LookKind.Design => show(FactoryKind.SermonDesign, text),
+        LookKind.Preset or LookKind.SharedTheme or LookKind.AsItIs => show(FactoryKind.Theme, text),
+        _ => text,
+    };
 
     /// <summary>The description that goes with a name of the program; any other text stays.</summary>
     public static string Description(FactoryKind kind, string description) =>

@@ -119,7 +119,7 @@ public sealed partial class MainViewModel
         var pages = PresentationPages.For(tab, _allMedia);
         if (pages.Count == 0)
         {
-            StatusText = string.Format(Textos.Presentacion_SinImagenes, tab);
+            StatusText = string.Format(Textos.Presentacion_SinImagenes, FactoryNames.Tab(tab));
             return false;
         }
 
@@ -129,7 +129,7 @@ public sealed partial class MainViewModel
             && Slides.Count == pages.Count;
         if (!alreadyOpen)
         {
-            NoteAction(string.Format(Textos.Presentacion_Accion_Abrir, tab));
+            NoteAction(string.Format(Textos.Presentacion_Accion_Abrir, FactoryNames.Tab(tab)));
 
             // The same clearing as loading a song: the song list stops
             // pointing at what the grid no longer shows.
@@ -149,7 +149,7 @@ public sealed partial class MainViewModel
             IsPresentationOpen = true;
             GridTitle = "📑 " + tab;
             BuildPageCards(pages);
-            StatusText = Plural.Format(Textos.Presentacion_Abierta, tab, pages.Count);
+            StatusText = Plural.Format(Textos.Presentacion_Abierta, FactoryNames.Tab(tab), pages.Count);
 
             // The grid was left (a song went in) while a page of this tab
             // stayed on the screen: coming back, that page is the live one,
@@ -352,7 +352,7 @@ public sealed partial class MainViewModel
         var pages = PresentationPages.For(tab, _allMedia);
         if (pages.Count == 0)
         {
-            StatusText = string.Format(Textos.Presentacion_NadaParaAgregar, tab);
+            StatusText = string.Format(Textos.Presentacion_NadaParaAgregar, FactoryNames.Tab(tab));
             return;
         }
 
@@ -366,6 +366,6 @@ public sealed partial class MainViewModel
             MediaId = pages[0].Id,
         });
         SavePlaylist();
-        StatusText = string.Format(Textos.Presentacion_Agregada, tab);
+        StatusText = string.Format(Textos.Presentacion_Agregada, FactoryNames.Tab(tab));
     }
 }

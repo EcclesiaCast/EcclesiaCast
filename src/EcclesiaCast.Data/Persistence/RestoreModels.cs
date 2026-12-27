@@ -141,11 +141,11 @@ public sealed class RestoreConflict
     {
         ConflictKind.Song => Say.T("Canción"),
         ConflictKind.Sermon => Say.T("Sermón"),
-        ConflictKind.Bible => "Biblia",
-        ConflictKind.Theme => "Tema",
+        ConflictKind.Bible => Say.T("Biblia"),
+        ConflictKind.Theme => Say.T("Tema"),
         ConflictKind.Logo => "Logo",
         ConflictKind.Music => Say.T("Música"),
-        _ => string.IsNullOrWhiteSpace(Tab) ? Say.T("Medio") : Say.F("Medio · {0}", Tab),
+        _ => string.IsNullOrWhiteSpace(Tab) ? Say.T("Medio") : Say.F("Medio · {0}", Say.T(Tab)),
     };
 }
 
