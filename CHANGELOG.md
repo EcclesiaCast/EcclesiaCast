@@ -24,6 +24,8 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Corregido
 
+- **Contador de uso (servicio y panel):** rechaza los avisos de versiones anteriores a la 1.4.0, que no
+  tenían contador, y el panel no muestra los «1.0.0» que ya entraron: eran de las pruebas automáticas.
 - **Control desde el celular y salida para OBS: una página web ajena ya no puede mandar órdenes.** El
   servidor sólo responde si se lo llama por una dirección IP, por «localhost» o por el nombre de la PC,
   y sólo acepta órdenes de sus propias páginas. Si usabas otra dirección (por ejemplo un nombre puesto

@@ -3,7 +3,7 @@
 import { DatabaseSync } from "node:sqlite";
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
-import contador, { validar, paisDe, nombreDePais, pedidoDeFondos, mejorArchivo, vistaPrevia, resumirPixabay, esVersionDePrueba,
+import contador, { validar, paisDe, nombreDePais, pedidoDeFondos, mejorArchivo, vistaPrevia, resumirPixabay, esVersionDePrueba, tieneContador, resumen,
   leerReleases, resumirWeb, descargasPorSemana, lunesDe, ultimoFinDeSemana, panelDatos, claveDelPedido } from "./worker.js";
 import { RELEASES, HITS, REFERENCIAS, ejemplo } from "./ejemplos.mjs";
 
@@ -47,6 +47,20 @@ assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM uso WHERE instalacion = ?
 assert.equal(esVersionDePrueba("1.4.0-prueba.4"), true);
 assert.equal(esVersionDePrueba("1.5.0+abc-def"), false); // el «-» de los datos de compilación no cuenta
 assert.equal(esVersionDePrueba("1.5.0"), false);
+
+// El contador salió en la 1.4.0: un aviso de una versión anterior es de las pruebas automáticas.
+for (const imposible of ["1.0.0", "1.0.0+382762f3", "1.3.1", "0.0.0", "cualquiera"])
+  assert.equal((await avisar({ instalacion: tercero, dia: hoy, version: imposible }, "US")).status, 400, imposible);
+assert.equal(sqlite.prepare("SELECT COUNT(*) AS n FROM uso WHERE instalacion = ?").get(tercero).n, 0);
+for (const real of ["1.4.0", "1.6.2", "1.10.0", "2.0.0"]) assert.equal(tieneContador(real), true, real);
+
+// Y las filas que ya habían entrado como «1.0.0» no se ven en el resumen.
+{
+  const antes = JSON.stringify(await resumen(DB));
+  sqlite.prepare("INSERT INTO uso (dia, instalacion, version, pais) VALUES (?, ?, '1.0.0', 'US')").run(hoy, tercero);
+  assert.equal(JSON.stringify(await resumen(DB)), antes);
+  sqlite.prepare("DELETE FROM uso WHERE instalacion = ?").run(tercero);
+}
 
 // El nombre de la iglesia es opcional: sin nombre queda vacío; si lo ponen después el mismo día, se actualiza.
 assert.equal(sqlite.prepare("SELECT iglesia FROM uso WHERE instalacion = ?").get(uno).iglesia, "");

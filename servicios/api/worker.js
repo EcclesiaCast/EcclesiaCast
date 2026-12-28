@@ -27,7 +27,18 @@ const VERSION = /^[0-9A-Za-z.+\-]{1,40}$/;
 export function esVersionDePrueba(version) {
   return String(version ?? "").split("+")[0].includes("-");
 }
-const REALES = "(SELECT * FROM uso WHERE version NOT LIKE '%-%')";
+
+// El contador apareció en la 1.4.0: ninguna versión anterior puede avisar. Lo
+// que dice «1.0.0» es el programa compilado sin número de versión (es el que
+// pone .NET), o sea, las pruebas automáticas: el 28/12/2026 sumaron casi 2.000
+// instalaciones inventadas.
+export function tieneContador(version) {
+  const partes = /^(\d+)\.(\d+)\.\d+/.exec(String(version ?? ""));
+  if (!partes) return false;
+  const [mayor, menor] = [Number(partes[1]), Number(partes[2])];
+  return mayor > 1 || (mayor === 1 && menor >= 4);
+}
+const REALES = "(SELECT * FROM uso WHERE version NOT LIKE '%-%' AND version <> '1.0.0')";
 
 /** Revisa lo que mandó el programa. Devuelve la fila a guardar, o null si algo no cuadra. */
 export function validar(cuerpo, ahora = new Date()) {
@@ -36,7 +47,7 @@ export function validar(cuerpo, ahora = new Date()) {
   const dia = String(cuerpo.dia ?? "");
   const version = String(cuerpo.version ?? "").split("+")[0];
   if (!INSTALACION.test(instalacion) || !DIA.test(dia) || !VERSION.test(version)) return null;
-  if (esVersionDePrueba(version)) return null;
+  if (esVersionDePrueba(version) || !tieneContador(version)) return null;
 
   // El día lo pone la PC de la iglesia: se acepta el de hoy en cualquier
   // huso horario (un día antes o después de hoy en UTC), nada más.

@@ -160,6 +160,11 @@ el aviso** (y ni siquiera inventa su número) cuando:
 Además, el servicio **rechaza** los avisos con versión de prueba, y el resumen
 **no muestra** las filas viejas de versiones de prueba que hayan quedado de antes.
 
+También rechaza las versiones anteriores a la 1.4.0, que no tenían contador, y no
+muestra las filas «1.0.0»: es el número que queda cuando el programa se compila
+sin versión, como en las pruebas automáticas (el 28/12/2026 las de Mac sumaron
+casi 2.000 instalaciones que no existían).
+
 ## Empezar de cero
 
 Para que los números arranquen limpios (por ejemplo, cuando sale la 1.5.0),
