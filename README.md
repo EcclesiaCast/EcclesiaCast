@@ -77,7 +77,7 @@ este repositorio (`.github/workflows/release.yml`).
 
 ## Contribuir
 
-Se agradecen issues y pull requests: leé [CONTRIBUTING.md](CONTRIBUTING.md).
+Las ideas y los avisos de fallas son bienvenidos en los [issues](https://github.com/EcclesiaCast/EcclesiaCast/issues). Si querés programar algo, contanos primero la idea y esperá el OK: leé [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licencia
 
