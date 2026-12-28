@@ -1,5 +1,6 @@
 using System.Globalization;
 using EcclesiaCast.Core.Abstractions;
+using EcclesiaCast.Core.Updates;
 
 namespace EcclesiaCast.Core.Diagnostics;
 
@@ -26,7 +27,8 @@ public sealed record UsagePing(string Install, string Day, string Version, strin
 /// <param name="IsInstalled">
 /// Runs from where the installer put it. The installer always leaves its
 /// uninstaller («unins000.exe») next to the program; a copy run from a loose
-/// folder (a build, an unzipped test) has none.
+/// folder (a build, an unzipped test) has none. On a Mac, runs from inside
+/// EcclesiaCast.app (see <see cref="InstalledAt"/>).
 /// </param>
 public sealed record UsageCopy(bool IsDevelopmentBuild, bool IsPreRelease, bool UsesTestLibrary, bool IsInstalled)
 {
@@ -43,6 +45,16 @@ public sealed record UsageCopy(bool IsDevelopmentBuild, bool IsPreRelease, bool 
             IsPreReleaseVersion(version),
             !string.IsNullOrWhiteSpace(testLibrary),
             uninstallerNextToProgram);
+
+    /// <summary>
+    /// Whether the program runs from an installed copy. The Mac has no
+    /// uninstaller to tell it by: there it is being inside an .app, which the
+    /// automatic tests are not. Without that check, every test that projected
+    /// something counted as a new church (28/12/2026: almost 2,000).
+    /// </summary>
+    /// <param name="programPath">The program that is running (the test runner, in the tests).</param>
+    public static bool InstalledAt(string? programPath, bool isWindows, bool uninstallerNextToProgram) =>
+        isWindows ? uninstallerNextToProgram : MacAppPlace.BundleOf(programPath) is not null;
 
     /// <summary>A version with a «-» before its build data is a test one; an unreadable one counts as a test too.</summary>
     public static bool IsPreReleaseVersion(string? version)

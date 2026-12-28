@@ -34,10 +34,10 @@ public static class UsageReporter
             AppInfo.Version,
             AppInfo.IsDevelopmentBuild,
             Environment.GetEnvironmentVariable("ECCLESIACAST_DATA_DIR"),
-            // Only the Windows installer leaves an uninstaller to tell an
-            // installed copy by; the Mac one has nothing of the kind.
-            !OperatingSystem.IsWindows()
-            || File.Exists(Path.Combine(AppContext.BaseDirectory, UsageCopy.UninstallerFile)));
+            UsageCopy.InstalledAt(
+                Environment.ProcessPath,
+                OperatingSystem.IsWindows(),
+                File.Exists(Path.Combine(AppContext.BaseDirectory, UsageCopy.UninstallerFile))));
         if (!copy.Counts)
             Log.Information("Esta copia no se cuenta en el uso: {Copy}", copy);
         return copy;

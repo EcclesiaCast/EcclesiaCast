@@ -119,6 +119,20 @@ public class UsageCountTests
         Assert.False(UsageCount.ShouldSend(new Settings(), Sunday, copy));
     }
 
+    [Theory]
+    [InlineData("/Applications/EcclesiaCast.app/Contents/MacOS/EcclesiaCast.Desktop", true)]
+    [InlineData("/Users/runner/work/EcclesiaCast/tests/EcclesiaCast.Desktop.Tests/bin/Release/net10.0/EcclesiaCast.Desktop.Tests", false)]
+    [InlineData("/Users/runner/.dotnet/dotnet", false)]
+    [InlineData(null, false)]
+    public void On_a_Mac_only_the_app_is_installed_and_the_tests_are_not(string? program, bool installed) =>
+        Assert.Equal(installed, UsageCopy.InstalledAt(program, isWindows: false, uninstallerNextToProgram: false));
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void On_Windows_the_uninstaller_tells_an_installed_copy(bool uninstaller) =>
+        Assert.Equal(uninstaller, UsageCopy.InstalledAt(@"C:\EcclesiaCast\EcclesiaCast.exe", isWindows: true, uninstaller));
+
     [Fact]
     public void A_copy_that_does_not_count_never_draws_an_installation_number()
     {
