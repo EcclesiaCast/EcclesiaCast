@@ -3,6 +3,35 @@
 ¡Gracias por querer ayudar! EcclesiaCast es software libre (GPL-3.0) hecho para
 que cualquier iglesia pueda proyectar sus servicios sin pagar licencias.
 
+## Antes de programar, hablemos
+
+EcclesiaCast tiene un orden: hay un plan, tareas en curso y cosas que decidimos
+no hacer. Respetamos el tiempo y el trabajo de todos, y esperamos el mismo
+respeto por el nuestro.
+
+1. **Contanos tu idea antes de programarla**, en un
+   [issue](https://github.com/EcclesiaCast/EcclesiaCast/issues) o a
+   somos.ecclesiacast@gmail.com.
+2. **Esperá nuestra respuesta.** Puede ser «sí», «más adelante» o «no va con el
+   proyecto».
+3. **Con el OK, mandá cambios chicos**, de un solo tema y probados. Los pull
+   requests están limitados a colaboradores: cuando aprobemos tu idea, te
+   decimos cómo mandarla.
+
+Lo que llegue sin haberlo hablado puede no aceptarse y descartarse, aunque esté
+bien hecho.
+
+## Si hacés tu propia versión
+
+La licencia lo permite. Te pedimos que:
+
+- Se siga llamando **EcclesiaCast, con un agregado tuyo**: «EcclesiaCast-Pepito»,
+  «EcclesiaCast-Fénix». Así se sabe de dónde sale y que no es la oficial.
+- Digas que el programa original está en <https://ecclesiacast.org>.
+- Atiendas vos las consultas y las fallas de esa versión.
+
+Los detalles están en [MARCA.md](MARCA.md).
+
 ## Poner el proyecto en marcha
 
 Necesitás **Windows** y el **SDK de .NET 8**:
@@ -41,6 +70,8 @@ Dos reglas que sostienen el diseño:
 - Antes de abrir un PR: `dotnet build` y `dotnet test` en verde.
 
 ## Buenas primeras contribuciones
+
+También estas: avisanos antes de empezar, por si alguien ya está en eso.
 
 - Importadores de otros formatos de canciones (OpenSong, OpenLyrics).
 - Traducciones de la interfaz.
