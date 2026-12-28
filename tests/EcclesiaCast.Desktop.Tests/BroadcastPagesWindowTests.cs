@@ -83,7 +83,7 @@ public sealed class BroadcastPagesWindowTests
         var clipboard = new RecordingClipboard();
         var window = Shown(server, clipboard);
         using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(10) };
-        var name = Environment.MachineName;
+        var name = StreamAddress.NetworkName(Environment.MachineName, OperatingSystem.IsMacOS());
 
         // The general page: on this computer, by name and by number.
         foreach (var (button, box, host) in new[]

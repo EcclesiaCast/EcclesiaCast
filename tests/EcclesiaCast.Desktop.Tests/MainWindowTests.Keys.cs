@@ -4,6 +4,7 @@ using Avalonia.Headless.XUnit;
 using Avalonia.Input;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using EcclesiaCast.Desktop.Services;
 
 namespace EcclesiaCast.Desktop.Tests;
 
@@ -62,7 +63,7 @@ public sealed partial class MainWindowTests
         open.Window.DataContext = open.Sample.Build();
         Dispatcher.UIThread.RunJobs();
         // Those four and Ctrl+, (the settings; on a Mac the native menu brings it).
-        Assert.Equal(OperatingSystem.IsMacOS() ? 4 : 5, bindings.Count(b => b.Gesture.KeyModifiers == KeyModifiers.Control));
+        Assert.Equal(CommandKey.IsMac ? 4 : 5, bindings.Count(b => b.Gesture.KeyModifiers == KeyModifiers.Control));
         Assert.Same(((Presentation.ViewModels.MainViewModel)open.Window.DataContext!).SearchEverythingCommand, For(Key.K));
     }
 
