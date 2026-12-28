@@ -7,6 +7,14 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Agregado
 
+- **Acordes y vista privada para músicos:** Las canciones pueden guardar acordes con formato
+  ChordPro (`[AMaj7]`), detalles de guitarra o piano entre `{crd}{/crd}`, tonalidad, compás, BPM,
+  modo y beats por acorde. La vista de músicos se abre desde el control remoto, queda protegida por
+  el PIN y no muestra los acordes en pantalla, escenario, vista previa ni salida web pública. La
+  vista del director agrega un metrónomo ajustado al BPM y al compás.
+- **Más etiquetas de estructura y transposición por canción:** El editor suma Intro, Pre-Coro,
+  Estribillo, Interludio, Solo, Vamp, Coda y Outro. Cada canción del setlist puede transponerse por
+  separado sin modificar la canción original.
 - **Ocho diseños nuevos de placas de nombre («lower thirds»):** Foto y degradé, Bloques, Tarjeta con
   foto, Evento, Mensaje de hoy, Canción, Redes con QR y Elegante. Se eligen en «Estilo», en la
   pestaña Placas, y salen igual en el proyector y en la transmisión.

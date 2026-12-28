@@ -16,6 +16,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
@@ -58,13 +59,50 @@
                       ToolTip="'(Tema principal)' sigue al tema principal de las canciones. Para retocar el tema de esta canción: clic derecho en la canción → Tema de esta canción…"/>
         </StackPanel>
 
-        <TextBlock Grid.Row="3" Text="Letra *" FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,16,0,4"/>
-        <TextBlock Grid.Row="4"
+        <Grid Grid.Row="3" Margin="0,12,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="0.9*"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="0.8*"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="0.7*"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="1.1*"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="0.9*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Tonalidad" FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,4"/>
+                <TextBox x:Name="KeyBox" Background="{StaticResource SurfaceAltBrush}" Foreground="White"
+                         BorderBrush="{StaticResource LineBrush}" CaretBrush="White" Padding="8,6" FontSize="13"/>
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+                <TextBlock Text="Compás" FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,4"/>
+                <ComboBox x:Name="TimeSignatureCombo" IsEditable="True" FontSize="13"/>
+            </StackPanel>
+            <StackPanel Grid.Column="4">
+                <TextBlock Text="BPM" FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,4"/>
+                <TextBox x:Name="BpmBox" Background="{StaticResource SurfaceAltBrush}" Foreground="White"
+                         BorderBrush="{StaticResource LineBrush}" CaretBrush="White" Padding="8,6" FontSize="13"/>
+            </StackPanel>
+            <StackPanel Grid.Column="6">
+                <TextBlock Text="Modo" FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,4"/>
+                <ComboBox x:Name="ModeCombo" DisplayMemberPath="Label" FontSize="13"/>
+            </StackPanel>
+            <StackPanel Grid.Column="8">
+                <TextBlock Text="Beats/acorde" FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,4"/>
+                <TextBox x:Name="BeatsPerChordBox" Background="{StaticResource SurfaceAltBrush}" Foreground="White"
+                         BorderBrush="{StaticResource LineBrush}" CaretBrush="White" Padding="8,6" FontSize="13"/>
+            </StackPanel>
+        </Grid>
+
+        <TextBlock Grid.Row="4" Text="Letra *" FontSize="12" Foreground="{StaticResource MutedBrush}" Margin="0,16,0,4"/>
+        <TextBlock Grid.Row="5"
                    FontSize="11" Foreground="{StaticResource FaintBrush}"
                    TextWrapping="Wrap" Margin="0,0,0,6"
                    Text="Cada párrafo es una diapositiva: separá las diapositivas con una línea en blanco. Para marcar el coro y las estrofas, poné el cursor en el párrafo y tocá un botón: agrega arriba una línea como [Coro] o [Estrofa 1], que no se proyecta y le pone nombre a los párrafos que siguen."/>
 
-        <StackPanel Grid.Row="5" Orientation="Horizontal" Margin="0,0,0,8">
+        <WrapPanel Grid.Row="6" Margin="0,0,0,8">
             <TextBlock Text="Marcar como:" FontSize="12" Foreground="{StaticResource MutedBrush}"
                        VerticalAlignment="Center" Margin="0,0,8,0"/>
             <Button Content="Coro" Tag="Coro" Click="Tag_Click" Focusable="False"
@@ -79,9 +117,33 @@
             <Button Content="Final" Tag="Final" Click="Tag_Click" Focusable="False"
                     Style="{StaticResource DarkButton}" Padding="12,5" FontSize="12" Margin="6,0,0,0"
                     ToolTip="Pone [Final] arriba del párrafo donde está el cursor"/>
-        </StackPanel>
+            <Button Content="Intro" Tag="Intro" Click="Tag_Click" Focusable="False"
+                    Style="{StaticResource DarkButton}" Padding="12,5" FontSize="12" Margin="6,0,0,0"
+                    ToolTip="Pone [Intro] arriba del párrafo donde está el cursor"/>
+            <Button Content="Pre-Coro" Tag="Pre-Coro" Click="Tag_Click" Focusable="False"
+                    Style="{StaticResource DarkButton}" Padding="12,5" FontSize="12" Margin="6,0,0,0"
+                    ToolTip="Pone [Pre-Coro] arriba del párrafo donde está el cursor"/>
+            <Button Content="Estribillo" Tag="Estribillo" Click="Tag_Click" Focusable="False"
+                    Style="{StaticResource DarkButton}" Padding="12,5" FontSize="12" Margin="6,0,0,0"
+                    ToolTip="Pone [Estribillo] arriba del párrafo donde está el cursor"/>
+            <Button Content="Interludio" Tag="Interludio" Click="Tag_Click" Focusable="False"
+                    Style="{StaticResource DarkButton}" Padding="12,5" FontSize="12" Margin="6,0,0,0"
+                    ToolTip="Pone [Interludio] arriba del párrafo donde está el cursor"/>
+            <Button Content="Solo" Tag="Solo" Click="Tag_Click" Focusable="False"
+                    Style="{StaticResource DarkButton}" Padding="12,5" FontSize="12" Margin="6,0,0,0"
+                    ToolTip="Pone [Solo] arriba del párrafo donde está el cursor"/>
+            <Button Content="Vamp" Tag="Vamp" Click="Tag_Click" Focusable="False"
+                    Style="{StaticResource DarkButton}" Padding="12,5" FontSize="12" Margin="6,0,0,0"
+                    ToolTip="Pone [Vamp] arriba del párrafo donde está el cursor"/>
+            <Button Content="Coda" Tag="Coda" Click="Tag_Click" Focusable="False"
+                    Style="{StaticResource DarkButton}" Padding="12,5" FontSize="12" Margin="6,0,0,0"
+                    ToolTip="Pone [Coda] arriba del párrafo donde está el cursor"/>
+            <Button Content="Outro" Tag="Outro" Click="Tag_Click" Focusable="False"
+                    Style="{StaticResource DarkButton}" Padding="12,5" FontSize="12" Margin="6,0,0,0"
+                    ToolTip="Pone [Outro] arriba del párrafo donde está el cursor"/>
+        </WrapPanel>
 
-        <TextBox Grid.Row="6"
+        <TextBox Grid.Row="7"
                  x:Name="LyricsBox"
                  AcceptsReturn="True" TextWrapping="Wrap"
                  VerticalScrollBarVisibility="Auto"
@@ -91,7 +153,7 @@
                  services:SpellChecking.Enabled="True"
                  ToolTip="Las palabras dudosas se subrayan en rojo · clic derecho para las sugerencias o para agregarlas al diccionario"/>
 
-        <DockPanel Grid.Row="7" Margin="0,16,0,0">
+        <DockPanel Grid.Row="8" Margin="0,16,0,0">
             <TextBlock x:Name="ErrorText"
                        Foreground="#E08A8A" FontSize="12"
                        VerticalAlignment="Center"/>

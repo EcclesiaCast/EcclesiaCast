@@ -1830,6 +1830,16 @@
                                                               Command="{Binding PlacementTarget.Tag.MovePlaylistItemDownCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
                                                               CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
                                                     <Separator/>
+                                                    <MenuItem Header="Transponer -1"
+                                                              Command="{Binding PlacementTarget.Tag.TransposePlaylistItemDownCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                                              CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                                                    <MenuItem Header="Transponer +1"
+                                                              Command="{Binding PlacementTarget.Tag.TransposePlaylistItemUpCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                                              CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                                                    <MenuItem Header="Restablecer transposición"
+                                                              Command="{Binding PlacementTarget.Tag.ResetPlaylistItemTransposeCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                                              CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                                                    <Separator/>
                                                     <MenuItem Header="Quitar de la playlist"
                                                               Command="{Binding PlacementTarget.Tag.RemovePlaylistItemCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
                                                               CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
@@ -1860,6 +1870,8 @@
                                     <DataTemplate>
                                         <DockPanel>
                                             <TextBlock x:Name="icon" Text="🎵" FontSize="11" Margin="0,0,6,0" Foreground="White"/>
+                                            <TextBlock Text="{Binding TransposeLabel}" FontSize="11" Margin="0,0,6,0"
+                                                       Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold"/>
                                             <TextBlock Text="{Binding Caption}" FontSize="12" Foreground="White"
                                                        TextTrimming="CharacterEllipsis"/>
                                         </DockPanel>

@@ -104,4 +104,14 @@ public class LyricsTagsTests
         Assert.Equal("[Estrofa 1]\r\n", edit.ApplyTo(""));
         Assert.Equal(13, edit.Caret);
     }
+
+    [Fact]
+    public void Extended_structure_tags_keep_their_label()
+    {
+        var preChorus = LyricsTags.Insert("Dios", 0, LyricsTags.PreChorus).ApplyTo("Dios");
+        var refrain = LyricsTags.Insert("Dios", 0, LyricsTags.Refrain).ApplyTo("Dios");
+
+        Assert.StartsWith("[Pre-Coro]" + Environment.NewLine, preChorus);
+        Assert.StartsWith("[Estribillo]" + Environment.NewLine, refrain);
+    }
 }

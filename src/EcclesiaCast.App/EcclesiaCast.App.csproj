@@ -30,6 +30,7 @@
   <ItemGroup>
     <!-- El logo de EcclesiaCast con el nombre: el logo por defecto (tanda Q de la 1.6.1) -->
     <Resource Include="Assets\logo-ecclesiacast.png" />
+    <Content Include="Assets\chords\*.png" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>

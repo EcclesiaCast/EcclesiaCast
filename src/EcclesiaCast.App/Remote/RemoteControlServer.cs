@@ -8,6 +8,7 @@ using System.Text.Json.Serialization;
 using System.Windows;
 using System.Windows.Threading;
 using EcclesiaCast.Core.Remote;
+using EcclesiaCast.Core.Songs;
 using Serilog;
 
 namespace EcclesiaCast.App.Remote;
@@ -289,6 +290,12 @@ public sealed class RemoteControlServer : IDisposable
             return;
         }
 
+        if (method == "GET" && path == "/musicos")
+        {
+            await WriteAsync(stream, 200, "text/html; charset=utf-8", MusicianPage.Html, cancellation);
+            return;
+        }
+
         // The streaming page and its data. It is the same PIN, carried in the
         // URL the operator copies into OBS, because a Browser Source has
         // nowhere to type one.
@@ -439,6 +446,41 @@ public sealed class RemoteControlServer : IDisposable
             var state = await OnUiThread(() => _host.GetState());
             await WriteAsync(stream, 200, "application/json; charset=utf-8",
                 JsonSerializer.Serialize(state, Json), cancellation);
+            return;
+        }
+
+        if (path == "/api/musicos" && method == "GET")
+        {
+            var check = CheckPin(QueryValue(target, "pin"), caller);
+            if (!check.Ok)
+            {
+                await WriteDeniedAsync(stream, check, cancellation);
+                return;
+            }
+
+            var chart = await OnUiThread(() => _host.GetMusicianChart());
+            await WriteAsync(stream, 200, "application/json; charset=utf-8",
+                JsonSerializer.Serialize(chart, Json), cancellation);
+            return;
+        }
+
+        if (path == "/api/acorde" && method == "GET")
+        {
+            var check = CheckPin(QueryValue(target, "pin"), caller, stream: true);
+            if (!check.Ok)
+            {
+                await WriteDeniedAsync(stream, check, cancellation);
+                return;
+            }
+
+            var file = ChordImagePath(QueryValue(target, "chord"));
+            if (file is null)
+            {
+                await WriteAsync(stream, 404, "text/plain", "No encontrado", cancellation);
+                return;
+            }
+
+            await WriteFileAsync(stream, file, range, cancellation);
             return;
         }
 
@@ -635,6 +677,17 @@ public sealed class RemoteControlServer : IDisposable
         }
 
         return null;
+    }
+
+    private static string? ChordImagePath(string? chord)
+    {
+        var root = chord?.Split('/', 2)[0].Trim();
+        if (!ChordParser.IsChord(root))
+            return null;
+
+        var fileName = root!.ToLowerInvariant().Replace("#", "s") + "_g.fw.png";
+        var path = Path.Combine(AppContext.BaseDirectory, "Assets", "chords", fileName);
+        return File.Exists(path) ? path : null;
     }
 
     /// <summary>
