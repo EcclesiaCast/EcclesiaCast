@@ -7,6 +7,17 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Agregado
 
+- **Notas para músicos y director:** Las vistas web de músicos y director muestran el mensaje
+  de «Notas» que se activa desde el programa, en una barra encima de la canción. Se oculta al
+  quitar las notas.
+- **Acordes y vista privada para músicos:** Las canciones pueden guardar acordes con formato
+  ChordPro (`[AMaj7]`), detalles de guitarra o piano entre `{crd}{/crd}`, tonalidad, compás, BPM,
+  modo y beats por acorde. La vista de músicos se abre desde el control remoto, queda protegida por
+  el PIN y no muestra los acordes en pantalla, escenario, vista previa ni salida web pública. La
+  vista del director agrega un metrónomo ajustado al BPM y al compás.
+- **Más etiquetas de estructura y transposición por canción:** El editor suma Intro, Pre-Coro,
+  Estribillo, Interludio, Solo, Vamp, Coda y Outro. Cada canción del setlist puede transponerse por
+  separado sin modificar la canción original.
 - **Ocho diseños nuevos de placas de nombre («lower thirds»):** Foto y degradé, Bloques, Tarjeta con
   foto, Evento, Mensaje de hoy, Canción, Redes con QR y Elegante. Se eligen en «Estilo», en la
   pestaña Placas, y salen igual en el proyector y en la transmisión.
@@ -24,6 +35,9 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Corregido
 
+- **Lectura de las diapositivas en el organizador:** Nueva opción «Oscurecer fondos» en
+  las tarjetas de diapositivas. Sólo oscurece el fondo de la grilla para facilitar la lectura;
+  la salida proyectada sigue igual.
 - **Control desde el celular y salida para OBS: una página web ajena ya no puede mandar órdenes.** El
   servidor sólo responde si se lo llama por una dirección IP, por «localhost» o por el nombre de la PC,
   y sólo acepta órdenes de sus propias páginas. Si usabas otra dirección (por ejemplo un nombre puesto

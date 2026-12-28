@@ -26,6 +26,7 @@ public partial class RemoteControlWindow : Window
 
         AddressBox.Text = server.Address;
         PinText.Text = server.Pin;
+        UpdateMusicianAddresses();
         NameNote.Text =
             "Si el celular deja de encontrar la computadora (el router le cambió la dirección), volvé a escanear este código. " +
             $"También podés probar con el nombre de la PC: {server.NameAddress} (suele funcionar en iPhone y en Android recientes).";
@@ -51,12 +52,20 @@ public partial class RemoteControlWindow : Window
             bitmap.Freeze();
             QrImage.Source = bitmap;
         }
+
         catch (Exception ex)
         {
             // Without the code the address is still typeable, so this is not fatal.
             Log.Warning(ex, "No se pudo generar el código QR del control remoto");
             QrImage.Visibility = Visibility.Collapsed;
         }
+    }
+
+    private void UpdateMusicianAddresses()
+    {
+        var baseAddress = $"{_server.Address}/musicos?pin={_server.Pin}";
+        MusicianAddressBox.Text = baseAddress;
+        DirectorAddressBox.Text = baseAddress + "&director=1";
     }
 
     private void Stop_Click(object sender, RoutedEventArgs e)
@@ -78,6 +87,7 @@ public partial class RemoteControlWindow : Window
         var pin = _server.ChangePin();
         _pinChanged(pin);
         PinText.Text = pin;
+        UpdateMusicianAddresses();
     }
 
     private void Done_Click(object sender, RoutedEventArgs e) => Close();

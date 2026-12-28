@@ -1830,6 +1830,16 @@
                                                               Command="{Binding PlacementTarget.Tag.MovePlaylistItemDownCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
                                                               CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
                                                     <Separator/>
+                                                    <MenuItem Header="Transponer -1"
+                                                              Command="{Binding PlacementTarget.Tag.TransposePlaylistItemDownCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                                              CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                                                    <MenuItem Header="Transponer +1"
+                                                              Command="{Binding PlacementTarget.Tag.TransposePlaylistItemUpCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                                              CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                                                    <MenuItem Header="Restablecer transposición"
+                                                              Command="{Binding PlacementTarget.Tag.ResetPlaylistItemTransposeCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                                              CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
+                                                    <Separator/>
                                                     <MenuItem Header="Quitar de la playlist"
                                                               Command="{Binding PlacementTarget.Tag.RemovePlaylistItemCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
                                                               CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
@@ -1860,6 +1870,8 @@
                                     <DataTemplate>
                                         <DockPanel>
                                             <TextBlock x:Name="icon" Text="🎵" FontSize="11" Margin="0,0,6,0" Foreground="White"/>
+                                            <TextBlock Text="{Binding TransposeLabel}" FontSize="11" Margin="0,0,6,0"
+                                                       Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold"/>
                                             <TextBlock Text="{Binding Caption}" FontSize="12" Foreground="White"
                                                        TextTrimming="CharacterEllipsis"/>
                                         </DockPanel>
@@ -2280,7 +2292,8 @@
                                                                 <controls:SlideThumbnail x:Name="cardSlide"
                                                                                          Slide="{Binding Slide}"
                                                                                          Backdrop="{Binding DataContext.SlideCardBackdrop, ElementName=SlideGrid}"
-                                                                                         BackdropBrightness="{Binding DataContext.SlideCardBrightness, ElementName=SlideGrid}"/>
+                                                                                         BackdropBrightness="{Binding DataContext.SlideCardBrightness, ElementName=SlideGrid}"
+                                                                                         DarkenBackdrop="{Binding DataContext.DarkenSlideCards, ElementName=SlideGrid}"/>
                                                                 <!-- Las tarjetas de capítulo anterior/siguiente: sólo el texto -->
                                                                 <TextBlock x:Name="cardText" Text="{Binding PreviewText}" Margin="9"
                                                                            Visibility="Collapsed"
@@ -2421,6 +2434,10 @@
                                   FontSize="11" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center"
                                   IsChecked="{Binding PreviewBeforeProject}" Click="PreviewFirst_Click"
                                   ToolTip="Prendido: un clic en una diapositiva sólo la muestra en PREVIEW, y se proyecta con doble clic o Enter. Las flechas siguen pasando lo que está en pantalla."/>
+                        <CheckBox Content="Oscurecer fondos" DockPanel.Dock="Left"
+                                  FontSize="11" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center"
+                                  Margin="14,0,0,0" IsChecked="{Binding DarkenSlideCards}"
+                                  ToolTip="Oscurece el fondo sólo en estas tarjetas, para leer mejor el texto. No cambia la salida proyectada."/>
                     </DockPanel>
                     <controls:WebPanel x:Name="WebPanelView" Grid.RowSpan="3" Visibility="Collapsed"/>
                 </Grid>

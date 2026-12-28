@@ -51,6 +51,23 @@
             </StackPanel>
         </Border>
 
+        <TextBlock Text="Vista privada para músicos"
+                   FontSize="13" FontWeight="SemiBold" Foreground="White"
+                   Margin="0,16,0,6"/>
+        <TextBlock Text="Copiá esta dirección al navegador de cada músico:"
+                   FontSize="11" Foreground="{StaticResource FaintBrush}" TextWrapping="Wrap"/>
+        <TextBox x:Name="MusicianAddressBox" IsReadOnly="True"
+                 Background="{StaticResource SurfaceAltBrush}" Foreground="White"
+                 BorderBrush="{StaticResource LineBrush}" FontSize="11"
+                 Padding="8,6" Margin="0,6,0,0"/>
+        <TextBlock Text="Para el director, con metrónomo:"
+                   FontSize="11" Foreground="{StaticResource FaintBrush}" TextWrapping="Wrap"
+                   Margin="0,10,0,0"/>
+        <TextBox x:Name="DirectorAddressBox" IsReadOnly="True"
+                 Background="{StaticResource SurfaceAltBrush}" Foreground="White"
+                 BorderBrush="{StaticResource LineBrush}" FontSize="11"
+                 Padding="8,6" Margin="0,6,0,0"/>
+
         <TextBlock x:Name="NameNote" FontSize="11" Foreground="{StaticResource FaintBrush}"
                    TextWrapping="Wrap" Margin="0,14,0,0"/>
 

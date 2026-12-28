@@ -13,12 +13,16 @@ public sealed partial class MainViewModel
 {
     private const string SlidesZoomKey = "view.slides.zoom";
     private const string MediaZoomKey = "view.media.zoom";
+    private const string DarkenSlideCardsKey = "view.slides.darken";
 
     [ObservableProperty]
     private double _slideCardScale = CardZoom.Default;
 
     [ObservableProperty]
     private double _mediaCardScale = CardZoom.Default;
+
+    [ObservableProperty]
+    private bool _darkenSlideCards;
 
     public double SlideCardWidth => 220 * SlideCardScale;
 
@@ -52,6 +56,12 @@ public sealed partial class MainViewModel
         QueueCardZoomSave();
     }
 
+    partial void OnDarkenSlideCardsChanged(bool value)
+    {
+        if (_cardZoomReady)
+            _settings.Set(DarkenSlideCardsKey, value ? "1" : "0");
+    }
+
     /// <summary>
     /// Saves a moment after the operator lets go of the slider. Every save
     /// opens the database, so one write per slider step would be too many.
@@ -75,6 +85,7 @@ public sealed partial class MainViewModel
 
         SlideCardScale = CardZoom.Parse(_settings.Get(SlidesZoomKey), CardZoom.SlidesMin, CardZoom.SlidesMax);
         MediaCardScale = CardZoom.Parse(_settings.Get(MediaZoomKey), CardZoom.MediaMin, CardZoom.MediaMax);
+        DarkenSlideCards = _settings.Get(DarkenSlideCardsKey) == "1";
         _cardZoomReady = true;
     }
 
