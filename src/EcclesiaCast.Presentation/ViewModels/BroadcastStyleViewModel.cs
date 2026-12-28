@@ -120,7 +120,7 @@ public sealed class BroadcastStyleViewModel
             ControlsEnabled = !s.FollowProjector,
             ShowsBackgroundColor = s.Background == BroadcastBackground.Color,
             ShowsBackgroundFile = s.Background == BroadcastBackground.File,
-            BackgroundFileName = string.IsNullOrEmpty(s.BackgroundFile) ? Textos.Transmision_Estilos_NingunArchivo : Path.GetFileName(s.BackgroundFile),
+            BackgroundFileName = string.IsNullOrEmpty(s.BackgroundFile) ? Textos.Transmision_Estilos_NingunArchivo : EcclesiaCast.Core.IO.PortablePath.FileName(s.BackgroundFile),
         };
     }
 
@@ -390,7 +390,7 @@ public sealed class BroadcastStyleViewModel
         if (!style.FollowProjector)
         {
             var node = JsonSerializer.SerializeToNode(style, Json)!.AsObject();
-            node["backgroundFile"] = Path.GetFileName(style.BackgroundFile);
+            node["backgroundFile"] = EcclesiaCast.Core.IO.PortablePath.FileName(style.BackgroundFile);
             node["backgroundUrl"] = backgroundUrl(style);
             output["style"] = node;
         }

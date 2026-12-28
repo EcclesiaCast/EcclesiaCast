@@ -37,7 +37,7 @@ public static class WebCaptures
     /// <summary>True for a file the program made as a photo (not something else dropped in its folder).</summary>
     public static bool IsCapture(string path)
     {
-        var name = System.IO.Path.GetFileName(path);
+        var name = IO.PortablePath.FileName(path);
         return name.StartsWith(Prefix, StringComparison.OrdinalIgnoreCase)
                && name.EndsWith(Extension, StringComparison.OrdinalIgnoreCase);
     }

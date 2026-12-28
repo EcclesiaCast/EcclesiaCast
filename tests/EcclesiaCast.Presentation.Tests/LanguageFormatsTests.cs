@@ -20,7 +20,7 @@ public class LanguageFormatsTests
         {
             UiLanguage.Apply(language);
 
-            Assert.Contains(date.Replace(' ', ' '), string.Format(Textos.Papelera_BorradaEl, Day).Replace(' ', ' '));
+            Assert.Contains(date, string.Format(Textos.Papelera_BorradaEl, Day).Replace('\u202f', ' ').Replace('\u00a0', ' '));
             Assert.Equal(number, 1.5.ToString("0.#"));
             // A number typed with either mark is still read.
             Assert.True(NumberText.TryParse("1,5", out var comma) && comma == 1.5);

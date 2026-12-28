@@ -115,7 +115,7 @@ public sealed partial class MainViewModel
     /// <summary>«logo.png», «🎞 intro.mp4» or «Sin imagen», beside the «Elegir…» button.</summary>
     public string NamePlateImageLabel => NamePlateImagePath is { Length: > 0 } path
         ? GifImporter.IsConverted(path) ? Textos.Placas_Imagen_Gif
-        : (NamePlateMedia.IsVideo(path) ? "🎞 " : "🖼 ") + System.IO.Path.GetFileName(path)
+        : (NamePlateMedia.IsVideo(path) ? "🎞 " : "🖼 ") + EcclesiaCast.Core.IO.PortablePath.FileName(path)
         : CanUseNamePlateImage ? Textos.Placas_SinImagen : Textos.Placas_ConQrSinImagen;
 
     /// <summary>0: the picture on the left of the words; 1: on the right.</summary>

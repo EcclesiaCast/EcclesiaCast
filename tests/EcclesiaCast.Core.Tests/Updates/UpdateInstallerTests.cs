@@ -238,6 +238,10 @@ public class UpdateInstallerTests : IDisposable
     [Fact]
     public void Clean_up_leaves_a_file_that_is_in_use_for_next_time()
     {
+        // Only Windows holds on to a file in use; a Mac deletes it all the same.
+        if (!OperatingSystem.IsWindows())
+            return;
+
         Directory.CreateDirectory(_folder);
         using var held = new FileStream(Path.Combine(_folder, "setup.exe"), FileMode.Create, FileAccess.Write, FileShare.None);
 

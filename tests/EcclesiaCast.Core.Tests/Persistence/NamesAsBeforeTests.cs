@@ -252,13 +252,15 @@ public sealed class NamesAsBeforeTests : IDisposable
     // ── The same copy added twice ────────────────────────────────────────
 
     /// <summary>
-    /// A copy with every kind (and Mac names and paths) added twice: the second
+    /// A copy of the other system with every kind (and Mac names) added twice: the second
     /// time everything is «igual» and nothing comes again. Playlists have no
     /// «ya está» in WPF either: they come again as «(copia)».
     /// </summary>
     [Fact]
     public void Adding_the_same_copy_twice_brings_nothing_again_but_its_playlists()
     {
+        // The files are on the other computer: here they are nobody's.
+        string There(string path) => OperatingSystem.IsWindows() ? path : @"C:" + path.Replace('/', '\\');
         var song = AddSong(_copy.Path, CancionMac + " del alba", "letra");
         AddSong(_copy.Path, "Cuán grande es Él", "Señor mi Dios");
         new SongRepository(_copy.Path).Save(new Song
@@ -270,14 +272,14 @@ public sealed class NamesAsBeforeTests : IDisposable
             [new ParsedBook(1, "Génesis", [new ParsedVerse(1, 1, "En el principio")])]));
         new ThemeRepository(_copy.Path).Save(new SlideTheme
         {
-            Name = "Cielo " + CancionMac, Kind = ThemeKind.Song, BackgroundImagePath = "/Users/iglesia/Pictures/cielo.jpg",
+            Name = "Cielo " + CancionMac, Kind = ThemeKind.Song, BackgroundImagePath = There("/Users/iglesia/Pictures/cielo.jpg"),
         });
         new MediaRepository(_copy.Path).Add(new MediaItem
         {
-            Name = CancionMac, Category = "Fondos", Path = "/Users/iglesia/Movies/" + CancionMac + ".mp4", Type = MediaType.Video,
+            Name = CancionMac, Category = "Fondos", Path = There("/Users/iglesia/Movies/" + CancionMac + ".mp4"), Type = MediaType.Video,
         });
-        new LogoRepository(_copy.Path).Save(new Logo { Name = "Logo " + CancionMac, Kind = LogoKind.Image, Path = "/Users/iglesia/logo.png" });
-        new AudioRepository(_copy.Path).Add(new AudioTrack { Name = "Ofrenda " + CancionMac, Path = "/Volumes/Pendrive/ofrenda.mp3" });
+        new LogoRepository(_copy.Path).Save(new Logo { Name = "Logo " + CancionMac, Kind = LogoKind.Image, Path = There("/Users/iglesia/logo.png") });
+        new AudioRepository(_copy.Path).Add(new AudioTrack { Name = "Ofrenda " + CancionMac, Path = There("/Volumes/Pendrive/ofrenda.mp3") });
         new PlaylistRepository(_copy.Path).Save(new Playlist
         {
             Name = "Domingo",

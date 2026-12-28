@@ -31,8 +31,8 @@ public class LibraryPackageTests : IDisposable
     [InlineData("..", "archivo")]
     [InlineData(".", "archivo")]
     [InlineData("", "archivo")]
-    [InlineData("a<b.png", "a_b.png")]
-    [InlineData("a|b.mp4", "a_b.mp4")]
+    [InlineData("a/b.png", "a_b.png")]
+    [InlineData(@"a\b.mp4", "a_b.mp4")]
     public void A_file_name_from_a_copy_is_only_trusted_as_a_plain_name(string name, string expected) =>
         Assert.Equal(expected, LibraryPackage.SafeFileName(name));
 
@@ -50,7 +50,7 @@ public class LibraryPackageTests : IDisposable
     private MediaItem AddMedia(string path, string category, MediaType type = MediaType.Image, string? thumbnail = null) =>
         new MediaRepository(_database.Path).Add(new MediaItem
         {
-            Name = Path.GetFileNameWithoutExtension(path),
+            Name = Path.GetFileNameWithoutExtension(LibraryPackage.RememberedName(path)),
             Path = path,
             Type = type,
             Category = category,
@@ -416,6 +416,8 @@ public class LibraryPackageTests : IDisposable
     [Theory]
     [InlineData("", "archivo")]
     [InlineData("..", "archivo")]
+    [InlineData("a<b.png", "a_b.png")]
+    [InlineData("a|b.mp4", "a_b.mp4")]
     [InlineData("C:fuera.jpg", "C_fuera.jpg")]
     [InlineData("¿Qué?.jpg", "¿Qué_.jpg")]
     [InlineData("CON.jpg", "_CON.jpg")]

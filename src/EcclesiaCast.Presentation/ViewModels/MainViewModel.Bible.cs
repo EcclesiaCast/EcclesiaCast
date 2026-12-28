@@ -1337,8 +1337,7 @@ public sealed partial class MainViewModel
         if (target is null)
             return;
 
-        var invalid = Path.GetInvalidFileNameChars();
-        var fileName = new string(target.Name.Select(c => invalid.Contains(c) ? '_' : c).ToArray());
+        var fileName = new string(target.Name.Select(c => EcclesiaCast.Core.IO.FileNameRules.IsInvalid(c) ? '_' : c).ToArray());
         var path = _dialogs.SaveFile(new SaveFileRequest(Textos.Biblia_Exportar_Titulo,
             [new FileFilter(Textos.Biblia_Exportar_Filtro, ["*.json"])])
         {

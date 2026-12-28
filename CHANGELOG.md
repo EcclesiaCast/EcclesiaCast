@@ -7,6 +7,8 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Versión para Mac (en preparación)
 
+- En Mac, el fondo de la transmisión y el de las placas que vienen de una biblioteca de Windows muestran sólo el
+  nombre del archivo, y no toda su ruta.
 - En la interfaz nueva, las fechas y los números siguen el idioma elegido, los plurales ya no salen con «(s)» en
   portugués, inglés e italiano, y se acomodaron los textos que quedaban cortados, partidos o en español. En
   español no cambia nada. Falta que lo revise una persona de cada idioma.

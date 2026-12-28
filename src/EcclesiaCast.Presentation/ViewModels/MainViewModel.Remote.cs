@@ -358,7 +358,7 @@ public sealed partial class MainViewModel
             Emphasis: withBoxes ? null : EmphasisOf(slide, theme, over),
             Media: parts.Media && let ? OnAirMedia() : null,
             Style: channel != OutputChannel.Plates && style is { FollowProjector: false }
-                ? style with { BackgroundFile = Path.GetFileName(style.BackgroundFile) }
+                ? style with { BackgroundFile = EcclesiaCast.Core.IO.PortablePath.FileName(style.BackgroundFile) }
                 : null,
             Blank: _presentation.State != OutputState.Content,
             Label: OnAir switch
