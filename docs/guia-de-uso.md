@@ -520,9 +520,10 @@ En la barra **MEDIOS**, abajo:
   buscar no hace falta cuenta. Uno que quedó por internet se baja después con
   **clic derecho → Descargar para uso local**: así no dependés de internet durante el
   servicio. La copia queda en la pestaña que tengas abierta. La primera vez, EcclesiaCast
-  baja solo lo que necesita para descargar (no hay que instalar nada). Con
-  ffmpeg (`winget install ffmpeg`) se baja hasta 1080p (en H.264, que se ve nítido en
-  cualquier computadora). Se descargan videos de a uno, no listas de reproducción enteras.
+  baja solo lo que necesita para descargar (no hay que instalar nada). Para llegar a
+  1080p, tocá **Activar 1080p** en la ventana de la descarga: el programa baja solo ffmpeg
+  (unos 110 MB, una única vez) y el video empieza de nuevo en la mejor calidad (en H.264,
+  que se ve nítido en cualquier computadora). Se descargan videos de a uno, no listas de reproducción enteras.
   Descargá solo videos
   propios o con licencia que lo permita.
 - Si YouTube **no deja pasar un video** fuera de su página (pasa con muchos videos
@@ -532,8 +533,9 @@ En la barra **MEDIOS**, abajo:
 > Al apagar la salida, el video se **pausa** y retoma donde estaba cuando la
 > volvés a prender.
 
-> **Videos pesados (4K o de 60 cuadros por segundo):** si tenés ffmpeg
-> instalado (`winget install ffmpeg`), EcclesiaCast les hace solo una **copia
+> **Videos pesados (4K o de 60 cuadros por segundo):** si tocaste
+> **Activar 1080p** al descargar un video de YouTube (o ya tenés ffmpeg
+> instalado), EcclesiaCast les hace solo una **copia
 > liviana** en 1080p y a 30 cuadros, que se ve igual en el proyector y le
 > cuesta varias veces menos a la computadora (un 4K a 60 bajó de 107 % a 20 %
 > de un núcleo). Tu biblioteca sigue apuntando siempre al archivo original:
