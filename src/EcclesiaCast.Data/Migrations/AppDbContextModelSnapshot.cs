@@ -336,6 +336,9 @@ namespace EcclesiaCast.Data.Migrations
                     b.Property<int?>("SongId")
                         .HasColumnType("INTEGER");
 
+                    b.Property<int>("TransposeSemitones")
+                        .HasColumnType("INTEGER");
+
                     b.Property<int>("Type")
                         .HasColumnType("INTEGER");
 
@@ -374,13 +377,25 @@ namespace EcclesiaCast.Data.Migrations
                     b.Property<string>("Copyright")
                         .HasColumnType("TEXT");
 
+                    b.Property<int?>("Bpm")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("BeatsPerChord")
+                        .HasColumnType("INTEGER");
+
                     b.Property<DateTime?>("DeletedAt")
                         .HasColumnType("TEXT");
 
                     b.Property<bool>("IsSermon")
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("Key")
+                        .HasColumnType("TEXT");
+
                     b.Property<DateTime?>("LastProjectedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Mode")
                         .HasColumnType("TEXT");
 
                     b.Property<int?>("ThemeId")
@@ -388,6 +403,9 @@ namespace EcclesiaCast.Data.Migrations
 
                     b.Property<string>("Title")
                         .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("TimeSignature")
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");

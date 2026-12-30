@@ -191,41 +191,6 @@ public static class MusicianPage
       setTimeout(() => tip.remove(), 4000);
     }
 
-    function pianoSvg(chord) {
-      const root = chordRoot(chord);
-      const scale = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
-      const flats = {'Db':'C#','Eb':'D#','Fb':'E','Gb':'F#','Ab':'G#','Bb':'A#','Cb':'B'};
-      const start = scale.indexOf(flats[root] || root);
-      const quality = chord.slice(root.length);
-      const minor = /m/i.test(quality) && !/maj/i.test(quality);
-      const tones = start < 0 ? [] : [0, minor ? 3 : 4, 7].map(i => (start + i) % 12);
-      let white = -1;
-      const rectangles = scale.map((note,index) => {
-        const black = note.includes('#');
-        if (!black) {
-          white++;
-          return `<rect x="${white*34}" y="4" width="32" height="150" rx="3" fill="${tones.includes(index) ? '#ffb347' : '#fff'}" stroke="#111"/>`;
-        }
-        const before = scale.slice(0,index).filter(n => !n.includes('#')).length;
-        return `<rect x="${before*34-10}" y="4" width="20" height="92" rx="2" fill="${tones.includes(index) ? '#ffb347' : '#222'}" stroke="#111"/>`;
-      }).join('');
-      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" width="260" height="160" viewBox="0 0 260 160">${rectangles}<text x="130" y="152" text-anchor="middle" fill="#111" font-family="sans-serif" font-size="18">${chord}</text></svg>`
-      );
-    }
-
-    function cuatroSvg(chord) {
-      const strings = [0,1,2,3].map(i =>
-        `<line x1="${28+i*42}" y1="25" x2="${28+i*42}" y2="135" stroke="#333" stroke-width="2"/>`
-      ).join('');
-      const frets = [0,1,2,3,4].map(i =>
-        `<line x1="20" y1="${25+i*27}" x2="154" y2="${25+i*27}" stroke="#777" stroke-width="2"/>`
-      ).join('');
-      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180"><rect width="180" height="180" rx="10" fill="#fff"/>${strings}${frets}<circle cx="91" cy="79" r="10" fill="#ffb347"/><text x="90" y="167" text-anchor="middle" fill="#111" font-family="sans-serif" font-size="18">${chord}</text></svg>`
-      );
-    }
-
     function showChordModal(chord) {
       const instrument = document.getElementById('instrumentSelect').value;
       const modal = document.getElementById('modalOverlay');
@@ -238,9 +203,9 @@ public static class MusicianPage
         image.style.display = 'none';
         fallback.style.display = 'block';
       };
-      image.src = instrument === 'guitar'
-        ? '/api/acorde?pin=' + encodeURIComponent(pin) + '&chord=' + encodeURIComponent(chord)
-        : instrument === 'piano' ? pianoSvg(chord) : cuatroSvg(chord);
+      image.src = '/api/acorde?pin=' + encodeURIComponent(pin)
+        + '&chord=' + encodeURIComponent(chord)
+        + '&instrument=' + encodeURIComponent(instrument);
       modal.classList.add('open');
     }
 
@@ -269,16 +234,16 @@ public static class MusicianPage
       chords.className = 'chords';
       let cursor = 0;
       for (const chord of line.chords || []) {
-        if (chord.position > cursor)
-          chords.append(document.createTextNode(' '.repeat(chord.position - cursor)));
-        else if (chord.position === cursor && cursor > 0)
-          chords.append(document.createTextNode(' '));
+        const target = chord.position > cursor ? chord.position : cursor + 1;
+        chords.append(document.createTextNode(' '.repeat(target - cursor)));
+        cursor = target;
 
         if (chord.detail && chord.detailBefore) {
           const detail = document.createElement('span');
           detail.className = 'detail';
           detail.textContent = '(' + chord.detail + ')';
           chords.append(detail);
+          cursor += detail.textContent.length;
         }
 
         const mark = document.createElement('button');
@@ -288,14 +253,16 @@ public static class MusicianPage
         mark.textContent = chord.chord;
         mark.onclick = event => handleChordClick(event, chord.chord, mark);
         chords.append(mark);
+        cursor += chord.chord.length;
 
         if (chord.detail && !chord.detailBefore) {
           const detail = document.createElement('span');
           detail.className = 'detail';
           detail.textContent = '(' + chord.detail + ')';
           chords.append(detail);
+          cursor += detail.textContent.length;
         }
-        cursor = chord.position;
+
       }
 
       const lyrics = document.createElement('div');

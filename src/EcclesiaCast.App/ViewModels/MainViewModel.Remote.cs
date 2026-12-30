@@ -31,6 +31,7 @@ public sealed partial class MainViewModel
 
     private const string RemotePinKey = "remote.pin";
     private const string RemoteObsPinKey = "remote.obsPin";
+    private const string RemoteMusicianPinKey = "remote.musicianPin";
     private const string RemotePortKey = "remote.port";
     private const string RemoteEnabledKey = "remote.enabled";
 
@@ -95,7 +96,19 @@ public sealed partial class MainViewModel
             _settings.Set(RemoteObsPinKey, obsPin);
         }
 
-        if (!_remote.Start(port, pin, obsPin))
+        var musicianPin = _settings.Get(RemoteMusicianPinKey);
+        if (!RemotePin.IsValid(musicianPin))
+        {
+            do { musicianPin = RemotePin.Generate(); } while (musicianPin == pin || musicianPin == obsPin);
+            _settings.Set(RemoteMusicianPinKey, musicianPin);
+        }
+        else if (musicianPin == pin || musicianPin == obsPin)
+        {
+            do { musicianPin = RemotePin.Generate(musicianPin); } while (musicianPin == pin || musicianPin == obsPin);
+            _settings.Set(RemoteMusicianPinKey, musicianPin);
+        }
+
+        if (!_remote.Start(port, pin, obsPin, musicianPin))
             return false;
 
         // Si el puerto elegido estaba ocupado y se usó otro, no se pisa el
@@ -133,7 +146,10 @@ public sealed partial class MainViewModel
             return;
         }
 
-        var window = new Views.RemoteControlWindow(_remote!, newPin => _settings.Set(RemotePinKey, newPin))
+        var window = new Views.RemoteControlWindow(
+            _remote!,
+            newPin => _settings.Set(RemotePinKey, newPin),
+            newPin => _settings.Set(RemoteMusicianPinKey, newPin))
         {
             Owner = Application.Current.MainWindow,
         };

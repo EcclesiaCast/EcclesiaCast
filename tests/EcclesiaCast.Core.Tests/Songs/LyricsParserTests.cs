@@ -40,6 +40,15 @@ public class LyricsParserTests
     }
 
     [Fact]
+    public void A_standalone_chord_line_is_not_a_section_tag()
+    {
+        var sections = LyricsParser.Parse("[C]\nDios es bueno");
+
+        var section = Assert.Single(sections);
+        Assert.Equal("[C]\nDios es bueno", section.Text);
+    }
+
+    [Fact]
     public void Unlabeled_slides_are_numbered()
     {
         var sections = LyricsParser.Parse("Uno\n\nDos");

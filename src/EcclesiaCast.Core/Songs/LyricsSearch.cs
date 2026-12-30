@@ -56,6 +56,7 @@ public static class LyricsSearch
         if (string.IsNullOrWhiteSpace(text))
             return string.Empty;
 
+        text = ChordParser.ToPublicText(text);
         var builder = new StringBuilder(text.Length);
         var space = false;
         foreach (var raw in text)

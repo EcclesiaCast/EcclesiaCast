@@ -18,6 +18,16 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - **Más etiquetas de estructura y transposición por canción:** El editor suma Intro, Pre-Coro,
   Estribillo, Interludio, Solo, Vamp, Coda y Outro. Cada canción del setlist puede transponerse por
   separado sin modificar la canción original.
+
+### Corregido
+
+- **PIN de músicos separado y búsqueda con acordes:** La vista privada de músicos usa su propio PIN
+  independiente del control remoto. Buscar texto dentro de letras con acordes ya ignora los
+  marcadores como `[Amaj7]`. Las líneas de acordes sueltas ya no se confunden con etiquetas de
+  sección y la vista de músicos evita que un acorde largo tape al siguiente.
+- **Imágenes reales de acordes:** El visor web ya carga las imágenes de `Assets/chords` según el
+  instrumento, sin inventar diagramas SVG. Los bemoles se resuelven a sus equivalentes sostenidos
+  para reutilizar las imágenes disponibles (por ejemplo, `Bb` usa la imagen de `A#`).
 - **Ocho diseños nuevos de placas de nombre («lower thirds»):** Foto y degradé, Bloques, Tarjeta con
   foto, Evento, Mensaje de hoy, Canción, Redes con QR y Elegante. Se eligen en «Estilo», en la
   pestaña Placas, y salen igual en el proyector y en la transmisión.

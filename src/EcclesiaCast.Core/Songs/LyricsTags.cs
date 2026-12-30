@@ -24,6 +24,14 @@ public static partial class LyricsTags
     public const string Verse = "Estrofa";
     public const string Bridge = "Puente";
     public const string Ending = "Final";
+    public const string Intro = "Intro";
+    public const string PreChorus = "Pre-Coro";
+    public const string Refrain = "Estribillo";
+    public const string Interlude = "Interludio";
+    public const string Solo = "Solo";
+    public const string Vamp = "Vamp";
+    public const string Coda = "Coda";
+    public const string Outro = "Outro";
 
     [GeneratedRegex(@"^\s*\[[^\]]+\]\s*$")]
     private static partial Regex TagLine();

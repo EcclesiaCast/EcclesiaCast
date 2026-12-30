@@ -12,7 +12,7 @@
 #define AppPublisher "EcclesiaCast"
 #define AppUrl "https://github.com/EcclesiaCast/EcclesiaCast"
 #ifndef AppVersion
-  #define AppVersion "1.0.0"
+  #define AppVersion "1.6.4-Musician"
 #endif
 
 [Setup]

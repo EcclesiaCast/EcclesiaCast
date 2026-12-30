@@ -47,7 +47,7 @@ public static partial class LyricsParser
             var line = raw.Trim();
 
             var match = TagLine().Match(line);
-            if (match.Success)
+            if (match.Success && !ChordParser.IsChord(match.Groups["label"].Value))
             {
                 Flush();
                 label = match.Groups["label"].Value.Trim();
