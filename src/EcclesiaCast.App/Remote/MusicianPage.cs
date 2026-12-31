@@ -234,16 +234,16 @@ public static class MusicianPage
       chords.className = 'chords';
       let cursor = 0;
       for (const chord of line.chords || []) {
-        const target = chord.position > cursor ? chord.position : cursor + 1;
-        chords.append(document.createTextNode(' '.repeat(target - cursor)));
-        cursor = target;
+        if (chord.position > cursor)
+          chords.append(document.createTextNode(' '.repeat(chord.position - cursor)));
+        else if (chord.position === cursor && cursor > 0)
+          chords.append(document.createTextNode(' '));
 
         if (chord.detail && chord.detailBefore) {
           const detail = document.createElement('span');
           detail.className = 'detail';
           detail.textContent = '(' + chord.detail + ')';
           chords.append(detail);
-          cursor += detail.textContent.length;
         }
 
         const mark = document.createElement('button');
@@ -253,16 +253,14 @@ public static class MusicianPage
         mark.textContent = chord.chord;
         mark.onclick = event => handleChordClick(event, chord.chord, mark);
         chords.append(mark);
-        cursor += chord.chord.length;
 
         if (chord.detail && !chord.detailBefore) {
           const detail = document.createElement('span');
           detail.className = 'detail';
           detail.textContent = '(' + chord.detail + ')';
           chords.append(detail);
-          cursor += detail.textContent.length;
         }
-
+        cursor = chord.position;
       }
 
       const lyrics = document.createElement('div');

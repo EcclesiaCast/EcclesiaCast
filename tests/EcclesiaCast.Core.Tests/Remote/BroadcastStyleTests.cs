@@ -41,7 +41,9 @@ public class BroadcastStyleTests
             Assert.True(style.Bold);
             Assert.True(style.ShowLabel);
             Assert.Equal(70, style.WidthPercent);
-            Assert.Equal(6, style.MarginPercent);
+            Assert.Equal(4, style.MarginPercent);
+            Assert.Equal(BroadcastTextAlign.Center, style.TextAlign);
+            Assert.Equal(BroadcastBoxHorizontalAlign.Center, style.BoxHorizontalAlign);
             Assert.Equal(BroadcastBackground.None, style.Background);
             Assert.Equal("#000000", style.BackgroundColor);
             Assert.Equal(string.Empty, style.BackgroundFile);
@@ -70,6 +72,8 @@ public class BroadcastStyleTests
             ShowLabel = false,
             WidthPercent = 55,
             MarginPercent = 3,
+            TextAlign = BroadcastTextAlign.Right,
+            BoxHorizontalAlign = BroadcastBoxHorizontalAlign.Left,
             Background = BroadcastBackground.File,
             BackgroundColor = "#112233",
             BackgroundFile = @"C:\Fondos\escenario.mp4",

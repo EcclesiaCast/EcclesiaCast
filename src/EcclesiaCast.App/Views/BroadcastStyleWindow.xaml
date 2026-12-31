@@ -209,6 +209,15 @@
                             <RadioButton x:Name="PosBottom" Content="Inferior" Tag="Bottom" GroupName="Pos"
                                          Style="{StaticResource Choice}" Checked="Control_Changed"/>
                         </StackPanel>
+                        <TextBlock Style="{StaticResource FieldLabel}" Text="Posición horizontal de la caja" Margin="0,8,0,4"/>
+                        <StackPanel Orientation="Horizontal">
+                            <RadioButton x:Name="BoxLeft" Content="Izquierda" Tag="Left" GroupName="BoxHorizontalAlign"
+                                         Style="{StaticResource Choice}" Checked="Control_Changed"/>
+                            <RadioButton x:Name="BoxCenter" Content="Centro" Tag="Center" GroupName="BoxHorizontalAlign"
+                                         Style="{StaticResource Choice}" Checked="Control_Changed"/>
+                            <RadioButton x:Name="BoxRight" Content="Derecha" Tag="Right" GroupName="BoxHorizontalAlign"
+                                         Style="{StaticResource Choice}" Checked="Control_Changed"/>
+                        </StackPanel>
 
                         <TextBlock Style="{StaticResource Section}" Text="2 · Placa"/>
                         <UniformGrid Columns="4">
@@ -261,6 +270,17 @@
                             <CheckBox x:Name="BoldCheck" Content="Negrita" Checked="Control_Changed" Unchecked="Control_Changed"/>
                             <CheckBox x:Name="UpperCheck" Content="MAYÚSCULAS" Checked="Control_Changed" Unchecked="Control_Changed"/>
                         </WrapPanel>
+                        <TextBlock Style="{StaticResource FieldLabel}" Text="Alineación" Margin="0,8,0,4"/>
+                        <StackPanel Orientation="Horizontal">
+                            <RadioButton x:Name="TextLeft" Content="Izquierda" Tag="Left" GroupName="TextAlign"
+                                         Style="{StaticResource Choice}" Checked="Control_Changed"/>
+                            <RadioButton x:Name="TextCenter" Content="Centro" Tag="Center" GroupName="TextAlign"
+                                         Style="{StaticResource Choice}" Checked="Control_Changed"/>
+                            <RadioButton x:Name="TextRight" Content="Derecha" Tag="Right" GroupName="TextAlign"
+                                         Style="{StaticResource Choice}" Checked="Control_Changed"/>
+                            <RadioButton x:Name="TextJustify" Content="Justificar" Tag="Justify" GroupName="TextAlign"
+                                         Style="{StaticResource Choice}" Checked="Control_Changed"/>
+                        </StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
                             <TextBlock Style="{StaticResource FieldLabel}" Text="Color del texto" Width="80"/>
                             <Button x:Name="TextColorButton" Style="{StaticResource Swatch}" Click="PickColor_Click" Tag="Text"/>

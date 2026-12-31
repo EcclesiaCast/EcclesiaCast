@@ -155,6 +155,8 @@ public partial class BroadcastStyleWindow : Window
         OpacitySlider.Value = s.PlateOpacity;
         WidthSlider.Value = s.WidthPercent;
         MarginSlider.Value = s.MarginPercent;
+        Pick(s.BoxHorizontalAlign.ToString(), BoxLeft, BoxCenter, BoxRight);
+        Pick(s.TextAlign.ToString(), TextLeft, TextCenter, TextRight, TextJustify);
         LabelCheck.IsChecked = s.ShowLabel;
         LabelSizeSlider.Value = s.LabelSize;
         Pick(s.LabelAlign.ToString(), LabLeft, LabCenter, LabRight);
@@ -203,6 +205,8 @@ public partial class BroadcastStyleWindow : Window
         PlateOpacity = (int)OpacitySlider.Value,
         WidthPercent = (int)WidthSlider.Value,
         MarginPercent = (int)MarginSlider.Value,
+        BoxHorizontalAlign = Chosen(Current.BoxHorizontalAlign, BoxLeft, BoxCenter, BoxRight),
+        TextAlign = Chosen(Current.TextAlign, TextLeft, TextCenter, TextRight, TextJustify),
         ShowLabel = LabelCheck.IsChecked == true,
         LabelSize = (int)LabelSizeSlider.Value,
         LabelAlign = Chosen(Current.LabelAlign, LabLeft, LabCenter, LabRight),

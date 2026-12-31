@@ -7,6 +7,9 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Agregado
 
+- **Alineación horizontal en estilos de transmisión:** Los estilos de OBS y vMix permiten colocar
+  la caja a izquierda, centro o derecha y alinear el texto dentro de ella a izquierda, centro,
+  derecha o justificado, de forma independiente.
 - **Notas para músicos y director:** Las vistas web de músicos y director muestran el mensaje
   de «Notas» que se activa desde el programa, en una barra encima de la canción. Se oculta al
   quitar las notas.
@@ -21,6 +24,9 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Corregido
 
+- **Espaciado de acordes y diagramas internos:** La vista de músicos vuelve a respetar las posiciones
+  originales de los acordes sin agregar espacios por la longitud visible de notas anteriores. Los
+  diagramas de acordes se generan internamente en SVG y ya no requieren cargar imágenes desde Assets.
 - **PIN de músicos separado y búsqueda con acordes:** La vista privada de músicos usa su propio PIN
   independiente del control remoto. Buscar texto dentro de letras con acordes ya ignora los
   marcadores como `[Amaj7]`. Las líneas de acordes sueltas ya no se confunden con etiquetas de

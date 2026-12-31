@@ -11,6 +11,12 @@ public enum BroadcastPosition { Top, Center, Bottom }
 /// <summary>Where the label sits along the plate.</summary>
 public enum BroadcastLabelAlign { Left, Center, Right }
 
+/// <summary>Horizontal alignment of the words, independent from their vertical position.</summary>
+public enum BroadcastTextAlign { Left, Center, Right, Justify }
+
+/// <summary>Horizontal placement of the whole text box, independent from text alignment.</summary>
+public enum BroadcastBoxHorizontalAlign { Left, Center, Right }
+
 /// <summary>The plate drawn behind (or around) the words of a layer of the stream.</summary>
 public enum BroadcastPlate { None, Tab, Glass, Solid, Gradient, Halo, Fillet, Line }
 
@@ -72,11 +78,17 @@ public sealed record BroadcastStyle
     /// <summary>True to put the label under the plate instead of over it.</summary>
     public bool LabelBelow { get; init; }
 
+    /// <summary>Horizontal alignment of the words, independent from the vertical position.</summary>
+    public BroadcastTextAlign TextAlign { get; init; } = BroadcastTextAlign.Center;
+
+    /// <summary>Horizontal placement of the whole box, independent from text alignment.</summary>
+    public BroadcastBoxHorizontalAlign BoxHorizontalAlign { get; init; } = BroadcastBoxHorizontalAlign.Center;
+
     /// <summary>The widest the plate may get, as a percentage of the screen.</summary>
     public int WidthPercent { get; init; } = 70;
 
     /// <summary>Distance kept from the edge of the screen, as a percentage.</summary>
-    public int MarginPercent { get; init; } = 6;
+    public int MarginPercent { get; init; } = 4;
 
     public BroadcastBackground Background { get; init; } = BroadcastBackground.None;
 
@@ -161,6 +173,8 @@ public sealed record BroadcastStyle
         Plate = Enum.IsDefined(Plate) ? Plate : BroadcastPlate.Tab,
         Background = Enum.IsDefined(Background) ? Background : BroadcastBackground.None,
         LabelAlign = Enum.IsDefined(LabelAlign) ? LabelAlign : BroadcastLabelAlign.Center,
+        TextAlign = Enum.IsDefined(TextAlign) ? TextAlign : BroadcastTextAlign.Center,
+        BoxHorizontalAlign = Enum.IsDefined(BoxHorizontalAlign) ? BoxHorizontalAlign : BroadcastBoxHorizontalAlign.Center,
         LabelSize = Math.Clamp(LabelSize, MinLabelSize, MaxLabelSize),
         Box = Enum.IsDefined(Box) ? Box : BroadcastBox.Auto,
         BoxAngle = ((BoxAngle % 360) + 360) % 360,
@@ -238,6 +252,8 @@ public sealed record BroadcastStyle
         "fontsize" => value.ValueKind == JsonValueKind.Number ? style with { FontSize = value.GetDouble() } : style,
         "widthpercent" => value.ValueKind == JsonValueKind.Number && value.TryGetInt32(out var w) ? style with { WidthPercent = w } : style,
         "marginpercent" => value.ValueKind == JsonValueKind.Number && value.TryGetInt32(out var m) ? style with { MarginPercent = m } : style,
+        "textalign" => Enum.TryParse<BroadcastTextAlign>(Text(value), true, out var ta) ? style with { TextAlign = ta } : style,
+        "boxhorizontalalign" => Enum.TryParse<BroadcastBoxHorizontalAlign>(Text(value), true, out var bha) ? style with { BoxHorizontalAlign = bha } : style,
         "bold" => IsBool(value) ? style with { Bold = value.GetBoolean() } : style,
         "uppercase" => IsBool(value) ? style with { Uppercase = value.GetBoolean() } : style,
         "showlabel" => IsBool(value) ? style with { ShowLabel = value.GetBoolean() } : style,

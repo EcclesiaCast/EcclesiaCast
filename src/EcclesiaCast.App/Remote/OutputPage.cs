@@ -927,9 +927,16 @@ public static class OutputPage
 
               var own = !!st.box && st.box !== 'auto';
               var m = st.marginPercent || 0;
+              var boxHorizontalAlign = st.boxHorizontalAlign || 'center';
+              var textAlign = st.textAlign || 'center';
               stage.className = 'p-' + pos + ' k-' + kind + ' l-' + (st.labelAlign || 'center') + (st.labelBelow ? ' v-below' : '') + (own ? ' box-own' : '');
               label.style.fontSize = (0.36 * (st.labelSize || 100) / 100).toFixed(3) + 'em';
               stage.style.padding = m + 'vh ' + m + 'vw ' + (s.overlay && pos === 'bottom' ? Math.max(m, 14) : m) + 'vh';
+              stage.style.alignItems = boxHorizontalAlign === 'left' ? 'flex-start' : boxHorizontalAlign === 'right' ? 'flex-end' : 'center';
+              stage.style.textAlign = textAlign;
+              swrap.style.width = textAlign === 'justify' ? 'min(' + st.widthPercent + 'vw, 100%)' : '';
+              plate.style.width = textAlign === 'justify' ? '100%' : '';
+              plate.style.textAlign = textAlign;
               stage.style.setProperty('--accent', st.accentColor);
               stage.style.setProperty('--onaccent', onColor(st.accentColor));
               stage.style.setProperty('--plate', rgba(st.plateColor, op));
@@ -955,7 +962,9 @@ public static class OutputPage
               stage.style.fontFamily = "'" + (st.fontFamily || 'Segoe UI') + "', 'Segoe UI', sans-serif";
               stage.style.fontWeight = st.bold ? '700' : '400';
               stage.style.textTransform = st.uppercase ? 'uppercase' : 'none';
+              swrap.style.width = textAlign === 'justify' ? 'min(' + st.widthPercent + 'vw, 100%)' : '';
               swrap.style.maxWidth = 'min(' + st.widthPercent + 'vw, 100%)';
+              swrap.style.textAlign = textAlign;
 
               setText(smain, text, s.mainMarks);
               show(ssecondary, !!s.secondaryText);
