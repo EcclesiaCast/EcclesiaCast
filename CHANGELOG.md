@@ -15,6 +15,13 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
     clásicas).
   - La pestaña Placas suma «Etiqueta» y «Enlace QR» en los diseños que los dibujan.
   - Llevan imagen (no video). Si ya tenías estilos propios, los nuevos se agregan a tu lista.
+- **Pantallas LED de cualquier tamaño (Ajustes → Pantallas → «Pantalla LED»).** Las controladoras
+  reciben 1920×1080 y muestran sólo un rectángulo del tamaño de la pantalla (por ejemplo 1152×768).
+  Escribís ese tamaño, y si hace falta dónde empieza, y la imagen va ahí con su forma: el resto de
+  la salida queda negro. El panel LIVE toma la misma forma. Se guarda por cada salida.
+  - **Patrón de prueba:** un borde rojo, las esquinas, una grilla y un círculo, con el tamaño en el
+    medio. Si falta un lado, la imagen está cortada o corrida para ese lado; si el círculo se ve
+    ovalado, la controladora estira la imagen. En los números, ↑ y ↓ suman o restan 1 (con Shift, 10).
 
 ### Cambiado
 
