@@ -17,15 +17,22 @@ public partial class RemoteControlWindow : Window
 {
     private readonly RemoteControlServer _server;
     private readonly Action<string> _pinChanged;
+    private readonly Action<string> _musicianPinChanged;
 
-    public RemoteControlWindow(RemoteControlServer server, Action<string> pinChanged)
+    public RemoteControlWindow(
+        RemoteControlServer server,
+        Action<string> pinChanged,
+        Action<string> musicianPinChanged)
     {
         InitializeComponent();
         _server = server;
         _pinChanged = pinChanged;
+        _musicianPinChanged = musicianPinChanged;
 
         AddressBox.Text = server.Address;
         PinText.Text = server.Pin;
+        MusicianPinText.Text = server.MusicianPin;
+        UpdateMusicianAddresses();
         NameNote.Text =
             "Si el celular deja de encontrar la computadora (el router le cambió la dirección), volvé a escanear este código. " +
             $"También podés probar con el nombre de la PC: {server.NameAddress} (suele funcionar en iPhone y en Android recientes).";
@@ -51,12 +58,20 @@ public partial class RemoteControlWindow : Window
             bitmap.Freeze();
             QrImage.Source = bitmap;
         }
+
         catch (Exception ex)
         {
             // Without the code the address is still typeable, so this is not fatal.
             Log.Warning(ex, "No se pudo generar el código QR del control remoto");
             QrImage.Visibility = Visibility.Collapsed;
         }
+    }
+
+    private void UpdateMusicianAddresses()
+    {
+        var baseAddress = $"{_server.Address}/musicos?pin={_server.MusicianPin}";
+        MusicianAddressBox.Text = baseAddress;
+        DirectorAddressBox.Text = baseAddress + "&director=1";
     }
 
     private void Stop_Click(object sender, RoutedEventArgs e)
@@ -78,6 +93,22 @@ public partial class RemoteControlWindow : Window
         var pin = _server.ChangePin();
         _pinChanged(pin);
         PinText.Text = pin;
+        UpdateMusicianAddresses();
+    }
+
+    private void ChangeMusicianPin_Click(object sender, RoutedEventArgs e)
+    {
+        var confirmed = Notice.Confirm(
+            "Se genera un PIN nuevo para la vista privada de músicos. Las direcciones de celulares y OBS no se tocan.",
+            yes: "Cambiar el PIN",
+            title: "Cambiar el PIN de músicos");
+        if (!confirmed)
+            return;
+
+        var pin = _server.ChangeMusicianPin();
+        _musicianPinChanged(pin);
+        MusicianPinText.Text = pin;
+        UpdateMusicianAddresses();
     }
 
     private void Done_Click(object sender, RoutedEventArgs e) => Close();

@@ -8,6 +8,7 @@ using System.Text.Json.Serialization;
 using System.Windows;
 using System.Windows.Threading;
 using EcclesiaCast.Core.Remote;
+using EcclesiaCast.Core.Songs;
 using Serilog;
 
 namespace EcclesiaCast.App.Remote;
@@ -64,6 +65,9 @@ public sealed class RemoteControlServer : IDisposable
     /// <summary>Four digits the phone has to send with every request.</summary>
     public string Pin { get; private set; } = string.Empty;
 
+    /// <summary>Four digits used only by the private musician view.</summary>
+    public string MusicianPin { get; private set; } = string.Empty;
+
     /// <summary>
     /// The PIN carried in the OBS / vMix addresses. It is not the phone's: it
     /// only opens the streaming pages, so whoever sets up OBS (or sees its
@@ -106,7 +110,7 @@ public sealed class RemoteControlServer : IDisposable
     {
         lock (_limiterLock)
         {
-            do { Pin = RemotePin.Generate(Pin); } while (Pin == ObsPin);
+            do { Pin = RemotePin.Generate(Pin); } while (Pin == ObsPin || Pin == MusicianPin);
             _limiter.Clear();
         }
 
@@ -114,12 +118,25 @@ public sealed class RemoteControlServer : IDisposable
         return Pin;
     }
 
+    /// <summary>A new PIN for the private musician view only.</summary>
+    public string ChangeMusicianPin()
+    {
+        lock (_limiterLock)
+        {
+            do { MusicianPin = RemotePin.Generate(MusicianPin); } while (MusicianPin == Pin || MusicianPin == ObsPin);
+            _limiter.Clear();
+        }
+
+        Log.Information("Control remoto: se cambió el PIN de músicos");
+        return MusicianPin;
+    }
+
     /// <summary>A new PIN for the OBS / vMix addresses only; the phone's is left as it is.</summary>
     public string ChangeObsPin()
     {
         lock (_limiterLock)
         {
-            do { ObsPin = RemotePin.Generate(ObsPin); } while (ObsPin == Pin);
+            do { ObsPin = RemotePin.Generate(ObsPin); } while (ObsPin == Pin || ObsPin == MusicianPin);
             _limiter.Clear();
         }
 
@@ -131,13 +148,14 @@ public sealed class RemoteControlServer : IDisposable
         !string.IsNullOrEmpty(pin) && string.Equals(candidate, pin, StringComparison.Ordinal);
 
     /// <summary>Starts listening. Returns false when no port could be opened.</summary>
-    public bool Start(int preferredPort, string pin, string obsPin)
+    public bool Start(int preferredPort, string pin, string obsPin, string musicianPin)
     {
         if (IsRunning)
             return true;
 
         Pin = pin;
         ObsPin = obsPin;
+        MusicianPin = musicianPin;
 
         // Turning the remote off and on again is the way out for a volunteer
         // who locked their own phone out: it hands out a new PIN anyway.
@@ -286,6 +304,12 @@ public sealed class RemoteControlServer : IDisposable
         if (method == "GET" && path is "/" or "/index.html")
         {
             await WriteAsync(stream, 200, "text/html; charset=utf-8", RemotePage.Html, cancellation);
+            return;
+        }
+
+        if (method == "GET" && path == "/musicos")
+        {
+            await WriteAsync(stream, 200, "text/html; charset=utf-8", MusicianPage.Html, cancellation);
             return;
         }
 
@@ -439,6 +463,43 @@ public sealed class RemoteControlServer : IDisposable
             var state = await OnUiThread(() => _host.GetState());
             await WriteAsync(stream, 200, "application/json; charset=utf-8",
                 JsonSerializer.Serialize(state, Json), cancellation);
+            return;
+        }
+
+        if (path == "/api/musicos" && method == "GET")
+        {
+            var check = CheckMusicianPin(QueryValue(target, "pin"), caller);
+            if (!check.Ok)
+            {
+                await WriteDeniedAsync(stream, check, cancellation);
+                return;
+            }
+
+            var chart = await OnUiThread(() => _host.GetMusicianChart());
+            await WriteAsync(stream, 200, "application/json; charset=utf-8",
+                JsonSerializer.Serialize(chart, Json), cancellation);
+            return;
+        }
+
+        if (path == "/api/acorde" && method == "GET")
+        {
+            var check = CheckMusicianPin(QueryValue(target, "pin"), caller);
+            if (!check.Ok)
+            {
+                await WriteDeniedAsync(stream, check, cancellation);
+                return;
+            }
+
+            var file = ChordImagePath(
+                QueryValue(target, "chord"),
+                QueryValue(target, "instrument"));
+            if (file is null)
+            {
+                await WriteAsync(stream, 404, "text/plain", "No encontrado", cancellation);
+                return;
+            }
+
+            await WriteFileAsync(stream, file, range, cancellation);
             return;
         }
 
@@ -611,6 +672,26 @@ public sealed class RemoteControlServer : IDisposable
         }
     }
 
+    private PinCheck CheckMusicianPin(string? candidate, string caller)
+    {
+        var now = DateTimeOffset.UtcNow;
+
+        lock (_limiterLock)
+        {
+            if (_limiter.RetryAfter(caller, now, candidate) is { } wait)
+                return new PinCheck(false, (int)Math.Ceiling(wait.TotalSeconds));
+
+            if (Matches(candidate, MusicianPin))
+            {
+                _limiter.RecordSuccess(caller, candidate!, forgetFailures: true);
+                return new PinCheck(true, 0);
+            }
+
+            _limiter.RecordFailure(caller, candidate, now);
+            return new PinCheck(false, 0);
+        }
+    }
+
     /// <summary>A wrong PIN (<c>RetryAfterSeconds</c> 0) or a client serving its wait.</summary>
     private readonly record struct PinCheck(bool Ok, int RetryAfterSeconds);
 
@@ -636,6 +717,62 @@ public sealed class RemoteControlServer : IDisposable
 
         return null;
     }
+
+    private static readonly IReadOnlyDictionary<string, string> FlatToSharp = new Dictionary<string, string>
+    {
+        ["Db"] = "C#",
+        ["Eb"] = "D#",
+        ["Fb"] = "E",
+        ["Gb"] = "F#",
+        ["Ab"] = "G#",
+        ["Bb"] = "A#",
+        ["Cb"] = "B",
+    };
+
+    private static string? ChordImagePath(string? chord, string? instrument)
+    {
+        var root = chord?.Split('/', 2)[0].Trim();
+        if (!ChordParser.IsChord(root))
+            return null;
+
+        var instrumentLetter = instrument?.ToLowerInvariant() switch
+        {
+            "guitar" => "g",
+            "piano" => "p",
+            "cuatro" => "c",
+            _ => null,
+        };
+        if (instrumentLetter is null)
+            return null;
+
+        var match = System.Text.RegularExpressions.Regex.Match(
+            root!,
+            @"^(?<note>[A-G](?:#|b)?)(?<quality>.*)$",
+            System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        if (!match.Success)
+            return null;
+
+        var note = match.Groups["note"].Value;
+        var quality = match.Groups["quality"].Value;
+        if (FlatToSharp.TryGetValue(Capitalize(note), out var sharp))
+            note = sharp;
+
+        var normalized = note.ToLowerInvariant()
+            .Replace("#", "s")
+            + quality.ToLowerInvariant();
+        var directory = Path.Combine(AppContext.BaseDirectory, "Assets", "chords");
+        var canonical = Path.Combine(directory, $"{normalized}_{instrumentLetter}.png");
+        if (File.Exists(canonical))
+            return canonical;
+
+        var legacy = Path.Combine(directory, $"{normalized}_{instrumentLetter}.fw.png");
+        return File.Exists(legacy) ? legacy : null;
+    }
+
+    private static string Capitalize(string value) =>
+        value.Length == 0
+            ? value
+            : char.ToUpperInvariant(value[0]) + value[1..];
 
     /// <summary>
     /// The view model lives on the UI thread; every call hops onto it. Without

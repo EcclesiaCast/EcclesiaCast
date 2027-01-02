@@ -33,7 +33,10 @@ public sealed partial class MainViewModel
             case TourActions.Broadcast when StartRemote():
                 return new Views.BroadcastWindow(_remote!, _settings, newPin => _settings.Set(RemoteObsPinKey, newPin)) { Owner = owner };
             case TourActions.Remote when StartRemote():
-                return new Views.RemoteControlWindow(_remote!, newPin => _settings.Set(RemotePinKey, newPin)) { Owner = owner };
+                return new Views.RemoteControlWindow(
+                    _remote!,
+                    newPin => _settings.Set(RemotePinKey, newPin),
+                    newPin => _settings.Set(RemoteMusicianPinKey, newPin)) { Owner = owner };
             default:
                 return null;
         }

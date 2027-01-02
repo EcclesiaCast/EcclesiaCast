@@ -48,6 +48,7 @@ public sealed class PlaylistRepository(string dbPath) : IPlaylistRepository
                 Type = i.Type,
                 Caption = i.Caption,
                 SongId = i.SongId,
+                TransposeSemitones = i.TransposeSemitones,
                 BibleVersionId = i.BibleVersionId,
                 BookNumber = i.BookNumber,
                 Chapter = i.Chapter,

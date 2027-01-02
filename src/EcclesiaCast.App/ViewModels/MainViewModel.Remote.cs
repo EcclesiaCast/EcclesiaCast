@@ -31,6 +31,7 @@ public sealed partial class MainViewModel
 
     private const string RemotePinKey = "remote.pin";
     private const string RemoteObsPinKey = "remote.obsPin";
+    private const string RemoteMusicianPinKey = "remote.musicianPin";
     private const string RemotePortKey = "remote.port";
     private const string RemoteEnabledKey = "remote.enabled";
 
@@ -95,7 +96,19 @@ public sealed partial class MainViewModel
             _settings.Set(RemoteObsPinKey, obsPin);
         }
 
-        if (!_remote.Start(port, pin, obsPin))
+        var musicianPin = _settings.Get(RemoteMusicianPinKey);
+        if (!RemotePin.IsValid(musicianPin))
+        {
+            do { musicianPin = RemotePin.Generate(); } while (musicianPin == pin || musicianPin == obsPin);
+            _settings.Set(RemoteMusicianPinKey, musicianPin);
+        }
+        else if (musicianPin == pin || musicianPin == obsPin)
+        {
+            do { musicianPin = RemotePin.Generate(musicianPin); } while (musicianPin == pin || musicianPin == obsPin);
+            _settings.Set(RemoteMusicianPinKey, musicianPin);
+        }
+
+        if (!_remote.Start(port, pin, obsPin, musicianPin))
             return false;
 
         // Si el puerto elegido estaba ocupado y se usó otro, no se pisa el
@@ -133,7 +146,10 @@ public sealed partial class MainViewModel
             return;
         }
 
-        var window = new Views.RemoteControlWindow(_remote!, newPin => _settings.Set(RemotePinKey, newPin))
+        var window = new Views.RemoteControlWindow(
+            _remote!,
+            newPin => _settings.Set(RemotePinKey, newPin),
+            newPin => _settings.Set(RemoteMusicianPinKey, newPin))
         {
             Owner = Application.Current.MainWindow,
         };
@@ -209,6 +225,96 @@ public sealed partial class MainViewModel
                 ? new RemoteBibleSplit(BibleSplitOn, (int)BibleSplitChars)
                 : null);
     }
+
+    RemoteMusicianChart IRemoteHost.GetMusicianChart()
+    {
+        var setlist = MusicianSetlist();
+        var notes = _presentation.StageNotes;
+        var song = SelectedSong;
+        if (song is null || song.IsSermon)
+            return EmptyMusicianChart(setlist, notes);
+
+        var transpose = _currentSongTranspose;
+        var sections = song.Sections
+            .Select((section, index) =>
+            {
+                var chart = ChordParser.Parse(section.Text);
+                var lines = chart.Lines
+                    .Select(line => new RemoteMusicianLine(
+                        line.Text,
+                        line.Chords
+                            .Select(chord => new RemoteMusicianChord(
+                                chord.Position,
+                                ChordTransposer.Transpose(chord.Chord, transpose),
+                                chord.Detail is null
+                                    ? null
+                                    : ChordParser.TransposeDetail(chord.Detail, transpose),
+                                chord.DetailBefore))
+                            .ToList()))
+                    .ToList();
+                return new RemoteMusicianSection(index, section.Label, lines);
+            })
+            .ToList();
+
+        var activeSlide = IsGridOnAir && LiveSlideIndex >= 0
+            ? LiveSlideIndex
+            : PreviewSlideIndex;
+        var activeSectionId = activeSlide >= 0
+            ? Slides.ElementAtOrDefault(activeSlide)?.SectionId ?? 0
+            : 0;
+        var activeSection = activeSectionId == 0
+            ? -1
+            : song.Sections.FindIndex(section => section.Id == activeSectionId);
+
+        var key = SongMetadata.NormalizeKey(song.Key);
+        return new RemoteMusicianChart(
+            song.Id,
+            song.Title,
+            song.Artist,
+            key ?? string.Empty,
+            key is null ? string.Empty : ChordTransposer.Transpose(key, transpose),
+            song.TimeSignature ?? "4/4",
+            song.Bpm,
+            SongModes.Normalize(song.Mode) ?? string.Empty,
+            song.BeatsPerChord,
+            transpose,
+            activeSection,
+            sections,
+            setlist,
+            notes);
+    }
+
+    private IReadOnlyList<RemoteMusicianSetlistItem> MusicianSetlist() =>
+        PlaylistItems
+            .Select((item, index) =>
+            {
+                if (item.Type != PlaylistItemType.Song || item.SongId is not int songId)
+                    return null;
+
+                var song = _songs.Get(songId);
+                if (song is null || song.IsSermon)
+                    return null;
+
+                var originalKey = SongMetadata.NormalizeKey(song.Key);
+                return new RemoteMusicianSetlistItem(
+                    index,
+                    song.Id,
+                    song.Title,
+                    originalKey ?? string.Empty,
+                    originalKey is null
+                        ? string.Empty
+                        : ChordTransposer.Transpose(originalKey, item.TransposeSemitones),
+                    item.TransposeSemitones,
+                    index == _currentPlaylistIndex);
+            })
+            .OfType<RemoteMusicianSetlistItem>()
+            .ToList();
+
+    private static RemoteMusicianChart EmptyMusicianChart(
+        IReadOnlyList<RemoteMusicianSetlistItem>? setlist = null,
+        string? notes = null) =>
+        new(0, string.Empty, string.Empty, string.Empty, string.Empty,
+            "4/4", null, string.Empty, null, 0, -1, [], setlist ?? [], notes);
 
     /// <summary>What the last phone search found, so a result can be opened by its place in the list.</summary>
     private IReadOnlyList<SearchHit> _remoteHits = [];

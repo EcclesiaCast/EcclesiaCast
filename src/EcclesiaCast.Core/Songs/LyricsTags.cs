@@ -24,21 +24,29 @@ public static partial class LyricsTags
     public const string Verse = "Estrofa";
     public const string Bridge = "Puente";
     public const string Ending = "Final";
+    public const string Intro = "Intro";
+    public const string PreChorus = "Pre-Coro";
+    public const string Refrain = "Estribillo";
+    public const string Interlude = "Interludio";
+    public const string Solo = "Solo";
+    public const string Vamp = "Vamp";
+    public const string Coda = "Coda";
+    public const string Outro = "Outro";
 
     [GeneratedRegex(@"^\s*\[[^\]]+\]\s*$")]
     private static partial Regex TagLine();
 
-    [GeneratedRegex(@"^\s*\[\s*Estrofa(?:\s+(?<n>\d+))?\s*\]\s*$", RegexOptions.IgnoreCase)]
-    private static partial Regex VerseLine();
-
     /// <summary>
-    /// «Estrofa N» for the next verse: one more than the highest already in
-    /// the text. A line left out with <paramref name="skipLineAt"/> (the tag
+    /// «Kind N» for the next tag: one more than the highest already in the
+    /// text. A line left out with <paramref name="skipLineAt"/> (the tag
     /// about to be replaced) does not count.
     /// </summary>
-    public static string NextVerse(string? lyrics, int skipLineAt = -1)
+    public static string NextTag(string? lyrics, string kind, int skipLineAt = -1)
     {
         var text = lyrics ?? string.Empty;
+        var taggedLine = new Regex(
+            $@"^\s*\[\s*{Regex.Escape(kind)}(?:\s+(?<n>\d+))?\s*\]\s*$",
+            RegexOptions.IgnoreCase);
         var highest = 0;
         var start = 0;
         while (start <= text.Length)
@@ -46,7 +54,7 @@ public static partial class LyricsTags
             var end = LineEnd(text, start);
             if (start != skipLineAt)
             {
-                var match = VerseLine().Match(Line(text, start));
+                var match = taggedLine.Match(Line(text, start));
                 if (match.Success)
                 {
                     var number = match.Groups["n"].Success && int.TryParse(match.Groups["n"].Value, out var n) ? n : 1;
@@ -59,13 +67,16 @@ public static partial class LyricsTags
             start = end + 1;
         }
 
-        return $"{Verse} {highest + 1}";
+        return $"{kind} {highest + 1}";
     }
+
+    public static string NextVerse(string? lyrics, int skipLineAt = -1) =>
+        NextTag(lyrics, Verse, skipLineAt);
 
     /// <summary>
     /// Puts the tag for <paramref name="kind"/> (one of the constants above)
-    /// on a line of its own above the paragraph the cursor is in; «Estrofa»
-    /// numbers itself. A paragraph that already starts with a tag has it
+    /// on a line of its own above the paragraph the cursor is in. Tag labels
+    /// number themselves. A paragraph that already starts with a tag has it
     /// replaced. On a blank line the tag goes right there, with a blank line
     /// before it when the line above has text, and the cursor is left below
     /// it, ready to type.
@@ -77,7 +88,7 @@ public static partial class LyricsTags
         var nl = text.Contains("\r\n") ? "\r\n" : text.Contains('\n') ? "\n" : newLine ?? Environment.NewLine;
 
         string Tag(int skip = -1) =>
-            "[" + (kind == Verse ? NextVerse(text, skip) : kind) + "]";
+            "[" + (kind == Intro || kind == Outro ? kind : NextTag(text, kind, skip)) + "]";
 
         var line = LineStart(text, caret);
         if (Line(text, line).Trim().Length == 0)

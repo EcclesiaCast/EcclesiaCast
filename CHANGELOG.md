@@ -7,6 +7,36 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Agregado
 
+- **Alineación horizontal en estilos de transmisión:** Los estilos de OBS y vMix permiten colocar
+  la caja a izquierda, centro o derecha y alinear el texto dentro de ella a izquierda, centro,
+  derecha o justificado, de forma independiente.
+- **Notas para músicos y director:** Las vistas web de músicos y director muestran el mensaje
+  de «Notas» que se activa desde el programa, en una barra encima de la canción. Se oculta al
+  quitar las notas.
+- **Acordes y vista privada para músicos:** Las canciones pueden guardar acordes con formato
+  ChordPro (`[AMaj7]`), detalles de guitarra o piano entre `{crd}{/crd}`, tonalidad, compás, BPM,
+  modo y beats por acorde. La vista de músicos se abre desde el control remoto, queda protegida por
+  el PIN y no muestra los acordes en pantalla, escenario, vista previa ni salida web pública. La
+  vista del director agrega un metrónomo ajustado al BPM y al compás.
+- **Más etiquetas de estructura y transposición por canción:** El editor suma Intro, Pre-Coro,
+  Estribillo, Interludio, Solo, Vamp, Coda y Outro. Cada canción del setlist puede transponerse por
+  separado sin modificar la canción original.
+
+### Corregido
+
+- **Numeración automática de etiquetas de canciones:** Los botones de estructura generan
+  etiquetas numeradas por separado, como `[Coro 1]`, `[Puente 1]` o `[Estribillo 1]`. Intro y Outro
+  conservan su etiqueta sin número.
+- **Espaciado de acordes y diagramas internos:** La vista de músicos vuelve a respetar las posiciones
+  originales de los acordes sin agregar espacios por la longitud visible de notas anteriores. Los
+  diagramas de acordes se generan internamente en SVG y ya no requieren cargar imágenes desde Assets.
+- **PIN de músicos separado y búsqueda con acordes:** La vista privada de músicos usa su propio PIN
+  independiente del control remoto. Buscar texto dentro de letras con acordes ya ignora los
+  marcadores como `[Amaj7]`. Las líneas de acordes sueltas ya no se confunden con etiquetas de
+  sección y la vista de músicos evita que un acorde largo tape al siguiente.
+- **Imágenes reales de acordes:** El visor web ya carga las imágenes de `Assets/chords` según el
+  instrumento, sin inventar diagramas SVG. Los bemoles se resuelven a sus equivalentes sostenidos
+  para reutilizar las imágenes disponibles (por ejemplo, `Bb` usa la imagen de `A#`).
 - **Ocho diseños nuevos de placas de nombre («lower thirds»):** Foto y degradé, Bloques, Tarjeta con
   foto, Evento, Mensaje de hoy, Canción, Redes con QR y Elegante. Se eligen en «Estilo», en la
   pestaña Placas, y salen igual en el proyector y en la transmisión.
@@ -24,6 +54,9 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Corregido
 
+- **Lectura de las diapositivas en el organizador:** Nueva opción «Oscurecer fondos» en
+  las tarjetas de diapositivas. Sólo oscurece el fondo de la grilla para facilitar la lectura;
+  la salida proyectada sigue igual.
 - **Control desde el celular y salida para OBS: una página web ajena ya no puede mandar órdenes.** El
   servidor sólo responde si se lo llama por una dirección IP, por «localhost» o por el nombre de la PC,
   y sólo acepta órdenes de sus propias páginas. Si usabas otra dirección (por ejemplo un nombre puesto

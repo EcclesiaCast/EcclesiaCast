@@ -45,10 +45,21 @@ public sealed class SlideThumbnail : Border
         DependencyProperty.Register(nameof(BackdropBrightness), typeof(double), typeof(SlideThumbnail),
             new PropertyMetadata(0d, (d, _) => ((SlideThumbnail)d).QueueRender()));
 
+    /// <summary>Darkens only the background in the slide grid, leaving the words unchanged.</summary>
+    public static readonly DependencyProperty DarkenBackdropProperty =
+        DependencyProperty.Register(nameof(DarkenBackdrop), typeof(bool), typeof(SlideThumbnail),
+            new PropertyMetadata(false, (d, _) => ((SlideThumbnail)d).QueueRender()));
+
     public double BackdropBrightness
     {
         get => (double)GetValue(BackdropBrightnessProperty);
         set => SetValue(BackdropBrightnessProperty, value);
+    }
+
+    public bool DarkenBackdrop
+    {
+        get => (bool)GetValue(DarkenBackdropProperty);
+        set => SetValue(DarkenBackdropProperty, value);
     }
 
     public SlideContent? Slide
@@ -216,6 +227,8 @@ public sealed class SlideThumbnail : Border
         }
         if (theme.BackgroundDim > 0)
             _canvas.Children.Add(new Rectangle { Fill = Brushes.Black, Opacity = Math.Clamp(theme.BackgroundDim, 0, 1) });
+        if (DarkenBackdrop)
+            _canvas.Children.Add(new Rectangle { Fill = Brushes.Black, Opacity = 0.45 });
 
         if (slide is null)
             return;

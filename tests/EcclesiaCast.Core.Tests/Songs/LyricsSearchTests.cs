@@ -31,6 +31,12 @@ public class LyricsSearchTests
     }
 
     [Fact]
+    public void Chord_markers_do_not_interrupt_words()
+    {
+        Assert.Equal([0], LyricsSearch.Matches(["Escucho tu coraz[Amaj7]ón"], "corazon"));
+    }
+
+    [Fact]
     public void Nothing_typed_finds_nothing()
     {
         Assert.Empty(LyricsSearch.Matches(Slides, "   "));

@@ -146,6 +146,8 @@ public sealed partial class MainViewModel
 
     partial void OnSelectedSongChanged(Song? value)
     {
+        if (!_openingPlaylistItem)
+            _currentSongTranspose = 0;
         if (value is { IsSermon: true })
             _lastOpenSermonId = value.Id;
         else if (value is not null)
@@ -218,7 +220,8 @@ public sealed partial class MainViewModel
                 slideCaption = SermonVerses.CaptionOf(over, slideTheme.ShowVersionName);
             }
 
-            foreach (var piece in SlideSplitter.Split(section.Text, sermon ? 0 : SongMaxLines))
+            var publicText = sermon ? section.Text : ChordParser.ToPublicText(section.Text);
+            foreach (var piece in SlideSplitter.Split(publicText, sermon ? 0 : SongMaxLines))
             {
                 // A verse in two versions: the second goes under it, as in the Bible tab.
                 var (main, second) = sermon ? SermonVerses.Shown(piece, over) : (piece, null);
