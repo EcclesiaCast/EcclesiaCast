@@ -21,6 +21,9 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - **El panel LIVE muestra las transiciones igual que la pantalla de proyección.** Antes cambiaba
   siempre de golpe, y parecía que el fundido del tema no andaba aunque en la pantalla de proyección
   sí se veía. Con el «Modo PC de bajo rendimiento» prendido corta igual que la pantalla de proyección.
+- **La página enlaza sólo a TikTok**, en el pie y en la página de agradecimiento. Se sacó Instagram.
+- **La página ofrece avisar cuando salga la versión para Mac:** un formulario para dejar el correo, con
+  su explicación en la política de privacidad.
 
 ### Corregido
 

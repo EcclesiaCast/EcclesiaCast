@@ -630,3 +630,8 @@ details p { color: var(--suave); padding-right: 2rem; }
 }
 .cartel-cerrar button:hover { background: var(--linea); color: var(--texto); }
 @media (prefers-reduced-motion: reduce) { .cartel-celular[open] { animation: none; } }
+
+/* Aviso de la versión para Mac */
+.aviso-mac { text-align: center; }
+.aviso-mac p { font-size: 1.15rem; color: var(--suave); max-width: 34em; margin: 1rem auto 1.6rem; }
+.aviso-mac .aviso-nota { font-size: .95rem; margin: 1.1rem auto 0; }
