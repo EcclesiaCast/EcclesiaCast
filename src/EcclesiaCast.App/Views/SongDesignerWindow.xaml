@@ -283,6 +283,11 @@
                                 <ComboBox x:Name="FontCombo" IsEditable="True" FontSize="12"
                                           SelectionChanged="Style_Changed" LostFocus="Style_Changed"/>
 
+                                <TextBlock Text="Letra para destacar" Style="{StaticResource FieldLabel}"/>
+                                <ComboBox x:Name="EmphasisFontCombo" IsEditable="True" FontSize="12"
+                                          SelectionChanged="Style_Changed" LostFocus="Style_Changed"
+                                          ToolTip="La segunda letra de esta diapositiva, para las palabras entre asteriscos. Vacío: la del tema"/>
+
                                 <TextBlock Text="Tamaño de letra (puntos)" Style="{StaticResource FieldLabel}"/>
                                 <controls:NumericField x:Name="SizeField" HorizontalAlignment="Left"
                                                        Minimum="8" Maximum="400" Step="1" Decimals="0"

@@ -412,17 +412,37 @@ public static class OutputPage
 
             // Writes the text with the highlighted stretches ([start, length]
             // pairs, in order) wrapped in <mark>.
-            function setText(el, text, marks) {
+            // The text, cut wherever a highlight or a word written between
+            // asterisks (emph: the second letter) starts or stops.
+            function setText(el, text, marks, emph) {
               el.textContent = '';
-              var at = 0;
-              (marks || []).forEach(function (m) {
-                if (m[0] > at) el.appendChild(document.createTextNode(text.substring(at, m[0])));
-                var mark = document.createElement('mark');
-                mark.textContent = text.substring(m[0], m[0] + m[1]);
-                el.appendChild(mark);
-                at = m[0] + m[1];
+              var spans = (emph && emph.marks) || [];
+              var cuts = [0, text.length];
+              (marks || []).concat(spans).forEach(function (m) {
+                cuts.push(Math.min(m[0], text.length), Math.min(m[0] + m[1], text.length));
               });
-              if (at < text.length) el.appendChild(document.createTextNode(text.substring(at)));
+              cuts = cuts.filter(function (v, i, all) { return all.indexOf(v) === i; })
+                .sort(function (a, b) { return a - b; });
+              function covers(list, a, b) {
+                return (list || []).some(function (m) { return m[0] <= a && m[0] + m[1] >= b; });
+              }
+              for (var i = 0; i + 1 < cuts.length; i++) {
+                var a = cuts[i], b = cuts[i + 1];
+                if (b <= a) continue;
+                var piece = text.substring(a, b);
+                var lit = covers(marks, a, b), strong = covers(spans, a, b);
+                if (!lit && !strong) { el.appendChild(document.createTextNode(piece)); continue; }
+                var node = document.createElement(lit ? 'mark' : 'span');
+                node.textContent = piece;
+                if (strong) {
+                  node.className = 'emph';
+                  if (emph.font) node.style.fontFamily = "'" + emph.font.replace(/["']/g, '') + "', 'Segoe UI', sans-serif";
+                  // With no second letter: the same one, heavier than the text around it.
+                  if (emph.heavier) node.style.fontWeight = (parseInt(getComputedStyle(el).fontWeight, 10) || 400) >= 600 ? '900' : '700';
+                  if (emph.color && !lit) node.style.color = emph.color;
+                }
+                el.appendChild(node);
+              }
             }
 
             // Draws the picture or video that is alone on the screen, and takes it
@@ -883,7 +903,7 @@ public static class OutputPage
               // Nothing changed: leave it alone, or the fade would replay at every poll.
               // A new text fades; a change of design alone (the style editor
               // is open) is applied on the spot, with no fade at all.
-              var cKey = JSON.stringify([text, s.secondaryText, tag, s.mainMarks, s.secondaryMarks]);
+              var cKey = JSON.stringify([text, s.secondaryText, tag, s.mainMarks, s.secondaryMarks, s.emphasis]);
               var sKey = JSON.stringify([st, !!s.overlay]);
               if (cKey === contentKey && sKey === styleKey) return;
               var textChanged = cKey !== contentKey;
@@ -957,7 +977,7 @@ public static class OutputPage
               stage.style.textTransform = st.uppercase ? 'uppercase' : 'none';
               swrap.style.maxWidth = 'min(' + st.widthPercent + 'vw, 100%)';
 
-              setText(smain, text, s.mainMarks);
+              setText(smain, text, s.mainMarks, s.emphasis);
               show(ssecondary, !!s.secondaryText);
               setText(ssecondary, s.secondaryText || '', s.secondaryMarks);
               show(label, !!tag);
@@ -1043,7 +1063,7 @@ public static class OutputPage
                     }).join(',')
                 : '0 0 1.4vh rgba(0,0,0,.85)';
 
-              setText(main, s.showText ? (s.mainText || '') : '', s.showText ? s.mainMarks : []);
+              setText(main, s.showText ? (s.mainText || '') : '', s.showText ? s.mainMarks : [], s.showText ? s.emphasis : null);
               show(secondary, s.showText && !!s.secondaryText);
               setText(secondary, s.secondaryText || '', s.secondaryMarks);
               show(caption, s.showText && !!s.caption);

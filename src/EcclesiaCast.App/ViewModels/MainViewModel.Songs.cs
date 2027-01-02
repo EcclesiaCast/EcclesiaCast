@@ -225,7 +225,7 @@ public sealed partial class MainViewModel
                 Slides.Add(new SlideItemViewModel(
                     Slides.Count,
                     section.Label,
-                    new SlideContent(main, slideCaption, second, slideTheme, over),
+                    SlideContent.FromMarked(main, slideCaption, second, slideTheme, over),
                     sectionId: section.Id)
                 {
                     CardText = sermon ? SermonSlides.CardText(piece, section.GetOverride()) : null,

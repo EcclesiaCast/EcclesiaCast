@@ -489,6 +489,12 @@ namespace EcclesiaCast.Data.Migrations
                     b.Property<string>("DesignJson")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("EmphasisColor")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("EmphasisFontFamily")
+                        .HasColumnType("TEXT");
+
                     b.Property<int>("EnterTransition")
                         .HasColumnType("INTEGER");
 

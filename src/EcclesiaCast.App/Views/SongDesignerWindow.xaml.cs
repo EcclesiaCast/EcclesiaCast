@@ -100,6 +100,7 @@ public partial class SongDesignerWindow : Window
             SetUpLook();
 
         FontCombo.ItemsSource = Fonts.SystemFontFamilies.Select(f => f.Source).OrderBy(n => n).ToList();
+        EmphasisFontCombo.ItemsSource = FontCombo.ItemsSource;
 
         for (var i = 0; i < song.Sections.Count; i++)
             _thumbs.Add(new Thumb(song.Sections[i].Label, BuildSlide(i)));
@@ -121,7 +122,7 @@ public partial class SongDesignerWindow : Window
         // Caption omitted in the editor so the box uses the full canvas; a
         // verse in the Bible's look keeps its reference, which is its caption.
         var (main, second) = SermonVerses.Shown(_texts[index], _overrides[index]);
-        return new SlideContent(main, CaptionAt(index), second, ThemeAt(index), _overrides[index]);
+        return SlideContent.FromMarked(main, CaptionAt(index), second, ThemeAt(index), _overrides[index]);
     }
 
     /// <summary>
@@ -209,6 +210,7 @@ public partial class SongDesignerWindow : Window
         EnableSongOnlyControls(true);
 
         FontCombo.Text = over.FontFamily ?? ThemeHere.FontFamily;
+        EmphasisFontCombo.Text = over.EmphasisFontFamily ?? ThemeHere.EmphasisFontFamily ?? string.Empty;
         SizeField.SetSilently(over.FontSize ?? ThemeHere.MaxFontSize);
         BoldToggle.IsChecked = over.Bold ?? ThemeHere.Bold;
         ItalicToggle.IsChecked = over.Italic ?? ThemeHere.Italic;
@@ -254,6 +256,7 @@ public partial class SongDesignerWindow : Window
         OutlineField.IsEnabled = enabled;
         OutlineColorBox.IsEnabled = enabled;
         FitWidthCheck.IsEnabled = enabled;
+        EmphasisFontCombo.IsEnabled = enabled;
     }
 
     // ── Escritura de cambios de formato ──────────────────────────
@@ -288,9 +291,19 @@ public partial class SongDesignerWindow : Window
             return;
         }
 
+        // The second letter is kept only when it is not the theme's: empty
+        // goes back to the theme. A pick from the list is read from the list,
+        // which the box's text does not follow yet when the choice arrives.
+        var emphasis = (ReferenceEquals(sender, EmphasisFontCombo) && EmphasisFontCombo.SelectedItem is string picked
+            ? picked
+            : EmphasisFontCombo.Text ?? string.Empty).Trim();
         var box = _overrides[Selected]!;
         _overrides[Selected] = box with
         {
+            EmphasisFontFamily = emphasis.Length == 0
+                                 || string.Equals(emphasis, ThemeHere.EmphasisFontFamily, StringComparison.OrdinalIgnoreCase)
+                ? null
+                : emphasis,
             FontFamily = string.IsNullOrWhiteSpace(FontCombo.Text) ? ThemeHere.FontFamily : FontCombo.Text.Trim(),
             FontSize = Math.Round(SizeField.Value),
             Bold = BoldToggle.IsChecked == true,
@@ -462,7 +475,7 @@ public partial class SongDesignerWindow : Window
             // The box being edited is blanked on the preview behind, so the
             // editable copy is the only one showing.
             var (main, second) = SermonVerses.Shown(_texts[Selected], over);
-            Preview.Slide = new SlideContent(main, CaptionAt(Selected), second, ThemeHere,
+            Preview.Slide = SlideContent.FromMarked(main, CaptionAt(Selected), second, ThemeHere,
                 ReplaceBox(over, _selectedBox, b => b with { Text = string.Empty }));
             InlineEditor.Visibility = Visibility.Visible;
             InlineEditor.Focus();
