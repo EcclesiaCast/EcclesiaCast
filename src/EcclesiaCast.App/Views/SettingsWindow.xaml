@@ -32,6 +32,18 @@
             <Setter Property="Foreground" Value="White"/>
             <Setter Property="Margin" Value="0,8,0,4"/>
         </Style>
+        <!-- Los números del área de la pantalla LED -->
+        <Style x:Key="AreaField" TargetType="TextBox">
+            <Setter Property="Background" Value="{StaticResource SurfaceAltBrush}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="{StaticResource LineBrush}"/>
+            <Setter Property="CaretBrush" Value="White"/>
+            <Setter Property="Padding" Value="6,4"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="MaxLength" Value="5"/>
+            <EventSetter Event="PreviewKeyDown" Handler="AreaField_PreviewKeyDown"/>
+            <EventSetter Event="KeyDown" Handler="AreaField_KeyDown"/>
+        </Style>
     </Window.Resources>
 
     <DockPanel Margin="18">
@@ -74,6 +86,52 @@
                     <Button Content="Actualizar la lista de pantallas" Command="{Binding RefreshDisplaysCommand}"
                             Style="{StaticResource DarkButton}" Padding="14,7" Margin="0,14,0,0" HorizontalAlignment="Left"
                             ToolTip="Si conectaste un proyector con el programa abierto y no aparece"/>
+
+                    <!-- Pantalla LED: el rectángulo de la salida que muestra la controladora -->
+                    <TextBlock Text="Pantalla LED" Style="{StaticResource FieldTitle}" FontSize="14" Margin="0,24,0,4"/>
+                    <TextBlock Style="{StaticResource SectionText}"
+                               Text="Las controladoras de pantallas LED reciben 1920×1080 y muestran sólo un rectángulo del tamaño de la pantalla (por ejemplo 1152×768), casi siempre desde la esquina de arriba a la izquierda. Escribí ese tamaño y la imagen va ahí, con su forma; el resto de la salida queda negro."/>
+                    <CheckBox Content="La imagen ocupa sólo una parte de esta salida" Foreground="White"
+                              IsChecked="{Binding IsOutputAreaOn, Mode=TwoWay}"
+                              IsEnabled="{Binding IsOutputAreaAvailable}"/>
+                    <Grid Margin="22,10,0,0" HorizontalAlignment="Left"
+                          IsEnabled="{Binding IsOutputAreaOn}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="90"/>
+                            <ColumnDefinition Width="24"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="90"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Text="Ancho" Foreground="White" FontSize="12" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                        <TextBox Grid.Column="1" Style="{StaticResource AreaField}"
+                                 Text="{Binding OutputAreaWidth, Mode=TwoWay}"
+                                 AutomationProperties.Name="Ancho de la pantalla LED, en píxeles"/>
+                        <TextBlock Grid.Column="3" Text="Alto" Foreground="White" FontSize="12" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                        <TextBox Grid.Column="4" Style="{StaticResource AreaField}"
+                                 Text="{Binding OutputAreaHeight, Mode=TwoWay}"
+                                 AutomationProperties.Name="Alto de la pantalla LED, en píxeles"/>
+                        <TextBlock Grid.Row="1" Text="Desde la izquierda" Foreground="White" FontSize="12" VerticalAlignment="Center" Margin="0,8,8,0"/>
+                        <TextBox Grid.Row="1" Grid.Column="1" Style="{StaticResource AreaField}" Margin="0,8,0,0"
+                                 Text="{Binding OutputAreaX, Mode=TwoWay}"
+                                 AutomationProperties.Name="Píxeles desde la izquierda de la salida"/>
+                        <TextBlock Grid.Row="1" Grid.Column="3" Text="Desde arriba" Foreground="White" FontSize="12" VerticalAlignment="Center" Margin="0,8,8,0"/>
+                        <TextBox Grid.Row="1" Grid.Column="4" Style="{StaticResource AreaField}" Margin="0,8,0,0"
+                                 Text="{Binding OutputAreaY, Mode=TwoWay}"
+                                 AutomationProperties.Name="Píxeles desde arriba de la salida"/>
+                    </Grid>
+                    <TextBlock Style="{StaticResource SectionText}" Margin="22,8,0,0"
+                               Text="{Binding OutputAreaSummary}"/>
+                    <Button Content="{Binding TestPatternButtonText}" Margin="0,4,0,0" Click="TestPattern_Click"
+                            Style="{StaticResource DarkButton}" Padding="14,7" HorizontalAlignment="Left"
+                            IsEnabled="{Binding IsOutputAreaAvailable}"
+                            ToolTip="Un borde rojo, las esquinas y un círculo: si falta un lado, la imagen está cortada o corrida para ese lado; si el círculo se ve ovalado, la controladora estira la imagen"/>
+                    <TextBlock Style="{StaticResource SectionText}" Margin="0,8,0,0"
+                               Text="Con el patrón en la pantalla, ajustá los números hasta ver el borde rojo entero y el círculo redondo. En los números, las flechas ↑ y ↓ suman o restan 1 (con Shift, 10). El patrón se va al cerrar esta ventana."/>
                 </StackPanel>
 
                 <!-- Sonido -->

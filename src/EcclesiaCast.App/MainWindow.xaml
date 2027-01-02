@@ -2277,7 +2277,7 @@
                                                             <Grid>
                                                                 <!-- La diapositiva como sale en la pantalla (tanda C de la
                                                                      1.6.1): los mismos cortes de renglón y el fondo -->
-                                                                <controls:SlideThumbnail x:Name="cardSlide"
+                                                                <controls:SlideThumbnail x:Name="cardSlide" FollowsOutput="True"
                                                                                          Slide="{Binding Slide}"
                                                                                          Backdrop="{Binding DataContext.SlideCardBackdrop, ElementName=SlideGrid}"
                                                                                          BackdropBrightness="{Binding DataContext.SlideCardBrightness, ElementName=SlideGrid}"/>
