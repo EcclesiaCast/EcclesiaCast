@@ -195,9 +195,9 @@ public partial class SlideView
         NamePlateLayer.LayoutTransform = style.Scale == 100
             ? System.Windows.Media.Transform.Identity
             : new ScaleTransform(style.Scale / 100d, style.Scale / 100d);
-        NamePlateLayer.MaxWidth = art ? 1920 : 1800;
+        NamePlateLayer.MaxWidth = art ? CanvasWidth : CanvasWidth - 120;
         NamePlateArtHost.Visibility = art ? Visibility.Visible : Visibility.Collapsed;
-        NamePlateArtHost.Child = art ? NamePlateArt.Build(plate, style) : null;
+        NamePlateArtHost.Child = art ? NamePlateArt.Build(plate, style, CanvasWidth) : null;
         NamePlateCard.Visibility = art ? Visibility.Collapsed : Visibility.Visible;
         if (!art)
             return;

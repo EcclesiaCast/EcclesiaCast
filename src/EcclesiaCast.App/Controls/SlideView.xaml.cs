@@ -123,17 +123,93 @@ public partial class SlideView : UserControl
 
     private (int Start, int End)? _selection;
 
-    private const double CanvasWidth = SlideTextFit.CanvasWidth;
-    private const double CanvasHeight = SlideTextFit.CanvasHeight;
     private const double SecondarySpacing = SlideTextFit.SecondarySpacing;
 
     private string? _lastBackgroundImagePath;
     private DispatcherTimer? _countdownTicker;
 
+    /// <summary>The canvas the slide is laid out on: 1920×1080, or the shape of the output.</summary>
+    private SlideCanvas _canvas = SlideCanvas.Design;
+
+    private double CanvasWidth => _canvas.Width;
+    private double CanvasHeight => _canvas.Height;
+
+    /// <summary>The output whose shape the slide follows; null keeps the 1920×1080 of the designs.</summary>
+    private OutputCanvas? _canvasSource;
+
     public SlideView()
     {
         InitializeComponent();
         OnStateChanged(State);
+        Loaded += (_, _) =>
+        {
+            if (_canvasSource is not { } source)
+                return;
+            source.Changed -= OnOutputCanvasChanged;
+            source.Changed += OnOutputCanvasChanged;
+            UseCanvas(source.Current);
+        };
+        Unloaded += (_, _) =>
+        {
+            if (_canvasSource is { } source)
+                source.Changed -= OnOutputCanvasChanged;
+        };
+    }
+
+    /// <summary>
+    /// Lays the slide out on the shape of the projector's output (an LED
+    /// area, the floating window, the monitor) instead of 1920×1080: what the
+    /// screen, LIVE and PREVIEW do. The designers leave it off, so their boxes
+    /// are drawn over the 1920×1080 of the designs.
+    /// </summary>
+    public bool FollowsOutput
+    {
+        get => _canvasSource is not null;
+        set => CanvasSource = value ? OutputCanvas.Main : null;
+    }
+
+    /// <summary>
+    /// The output whose shape the slide takes: the projector's
+    /// (<see cref="OutputCanvas.Main"/>), or another one, like a box of the
+    /// stage screen with its own shape. Null: the 1920×1080 of the designs.
+    /// </summary>
+    public OutputCanvas? CanvasSource
+    {
+        get => _canvasSource;
+        set
+        {
+            if (ReferenceEquals(_canvasSource, value))
+                return;
+            if (_canvasSource is { } old)
+                old.Changed -= OnOutputCanvasChanged;
+            _canvasSource = value;
+            if (value is not null && IsLoaded)
+                value.Changed += OnOutputCanvasChanged;
+            UseCanvas(value?.Current ?? SlideCanvas.Design);
+        }
+    }
+
+    private void OnOutputCanvasChanged(object? sender, EventArgs e) =>
+        UseCanvas(_canvasSource?.Current ?? SlideCanvas.Design);
+
+    /// <summary>Takes another canvas and draws everything on it again.</summary>
+    private void UseCanvas(SlideCanvas canvas)
+    {
+        if (canvas == _canvas)
+            return;
+
+        _canvas = canvas;
+        RootCanvas.Width = canvas.Width;
+        RootCanvas.Height = canvas.Height;
+
+        ApplyTheme();
+        RenderText();
+        RenderExtraBoxes();
+        RenderLogo();
+        if (Countdown is { OnScreen: true })
+            RenderCountdown();
+        if (NamePlate is { IsEmpty: false } plate && NamePlateLayer.Visibility == Visibility.Visible)
+            ShowPlateArt(plate, _plateStyle, _plateStyle.Design != NamePlateDesign.Classic);
     }
 
     public SlideContent? Slide
@@ -259,9 +335,11 @@ public partial class SlideView : UserControl
             // The box is a frame the text sits inside, exactly like the main
             // one: the vertical alignment decides where within it. Its card
             // and accent stroke are drawn as the cards draw them (SlideDecor).
-            var holder = SlideDecor.Box(box, mainFont, EffectiveCase);
-            Canvas.SetLeft(holder, box.X);
-            Canvas.SetTop(holder, box.Y);
+            // Drawn over 1920×1080: stretched to the canvas, its letters as they are.
+            var placed = _canvas.Place(box);
+            var holder = SlideDecor.Box(placed, mainFont, EffectiveCase);
+            Canvas.SetLeft(holder, placed.X);
+            Canvas.SetTop(holder, placed.Y);
             ExtraBoxLayer.Children.Add(holder);
         }
     }
@@ -510,7 +588,7 @@ public partial class SlideView : UserControl
         MainText.TextWrapping = wrapping;
         SecondaryText.TextWrapping = wrapping;
 
-        var fit = SlideTextFit.Fit(Slide, main, secondary, VisualTreeHelper.GetDpi(this).PixelsPerDip);
+        var fit = SlideTextFit.Fit(Slide, main, secondary, VisualTreeHelper.GetDpi(this).PixelsPerDip, _canvas);
         TextLayer.Margin = fit.Margin;
         MainText.FontSize = fit.FontSize;
         var secondaryScale = theme.SecondaryMatchesPrimary ? 1.0 : theme.SecondaryScale;

@@ -290,6 +290,11 @@ public sealed partial class MainViewModel
             else
                 _presentation.SetBackground(null);
             Log.Debug("Fondo de primer plano «{Name}» retirado al proyectar texto", foreground.Name);
+
+            // The song's own (or drawn) background was put when it first went
+            // up, and the foreground has just taken it away with it: the song
+            // puts it back now, or the screen stays black behind the words.
+            _songBackgroundRunId = 0;
         }
 
         // Chapter jump cards never project themselves. Reached by the arrows

@@ -30,10 +30,11 @@
         <Image x:Name="LiveVideo" Stretch="UniformToFill" Visibility="Collapsed"
                RenderTransformOrigin="0.5,0.5"/>
 
-        <!-- Brillo de la pestaña del medio (tanda O de la 1.6.1): un velo negro
-             (más oscuro) o blanco (más claro) sobre el medio y bajo la letra.
-             En la salida también tapa el video, que está detrás de esta vista. -->
+        <!-- Brillo de la pestaña y del medio: un velo negro (más oscuro) o blanco
+             (más claro) sobre el medio y bajo la letra, y el tinte propio del medio.
+             En la salida también tapan el video, que está detrás de esta vista. -->
         <Rectangle x:Name="MediaVeil" Visibility="Collapsed" IsHitTestVisible="False"/>
+        <Rectangle x:Name="MediaTint" Visibility="Collapsed" IsHitTestVisible="False"/>
 
         <!-- Una página web proyectada: la flecha del mouse del operador sobre
              ella. Va sobre la imagen y bajo el texto. -->

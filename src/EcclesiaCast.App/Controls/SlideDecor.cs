@@ -105,6 +105,15 @@ public static class SlideDecor
     /// </summary>
     public static FrameworkElement Box(SlideTextBox box, FontFamily mainFont, TextCase textCase, Effect? effect = null)
     {
+        if (box.Qr)
+        {
+            // As big as fits the box, in its middle.
+            var holder = new Grid { Width = Math.Max(20, box.Width), Height = Math.Max(20, box.Height) };
+            if (QrArt.Draw(box.Text, Math.Max(20, Math.Min(box.Width, box.Height))) is { } code)
+                holder.Children.Add(code);
+            return holder;
+        }
+
         var size = Math.Max(8, box.FontSize);
         var align = box.AlignH;
         var shown = SlideTextFit.ApplyCase(box.Text, box.Case ?? textCase) ?? string.Empty;

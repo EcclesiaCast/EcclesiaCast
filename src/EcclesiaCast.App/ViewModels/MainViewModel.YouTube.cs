@@ -264,10 +264,12 @@ public sealed partial class MainViewModel
         // The menu of a card of a presentation holds the object the card was
         // built with, which a reload may have replaced: edit the current one.
         item = CurrentMedia(item);
-        if (_mediaInspector.Edit(item, MediaTabs.ToList(), _media.GetAll()))
+        if (_mediaInspector.Edit(item, MediaTabs.ToList(), _media.GetAll(), tab => TabRule(tab).Brightness))
         {
             _media.Update(item);
             LoadMedia();
+            // The cards of a song or the Bible may show this very media.
+            RefreshSlideCardBrightness();
             // The edited item goes to the screen as a fresh copy: the one on
             // screen is this same object, edited in place, so nothing would
             // notice the change.

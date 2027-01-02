@@ -385,6 +385,7 @@
                 <MenuItem Header="Nueva canción" Command="{Binding NewSongCommand}"/>
                 <MenuItem Header="Editar la canción elegida" Command="{Binding EditSongCommand}"/>
                 <MenuItem Header="Nueva presentación o sermón…" Command="{Binding NewSermonCommand}"/>
+                <MenuItem Header="Nuevo anuncio con QR…" Command="{Binding NewQrAnnouncementCommand}"/>
                 <Separator/>
                 <MenuItem Header="Nueva playlist" Command="{Binding NewPlaylistCommand}"/>
                 <Separator/>
@@ -850,6 +851,12 @@
                                                 Visibility="{Binding IsSermonTab, Converter={StaticResource BoolToVis}}"
                                                 Command="{Binding NewSermonCommand}"
                                                 ToolTip="Nueva presentación o sermón: le ponés un nombre y se abre el editor"/>
+                                        <Button Content="➕ QR" FontSize="11" Padding="7,4" Margin="4,0,0,0"
+                                                Style="{StaticResource DarkButton}"
+                                                AutomationProperties.Name="Nuevo anuncio con QR"
+                                                Visibility="{Binding IsSermonTab, Converter={StaticResource BoolToVis}}"
+                                                Command="{Binding NewQrAnnouncementCommand}"
+                                                ToolTip="Nuevo anuncio con QR: un título, un texto corto y un código QR grande"/>
                                         <Button Content="✏️" FontSize="11" Padding="7,4" Margin="4,0,0,0"
                                                 Style="{StaticResource DarkButton}"
                                                 Command="{Binding EditSongCommand}"
@@ -1026,6 +1033,9 @@
                                                Margin="0,0,0,8"/>
                                     <Button Content="Nueva presentación o sermón" Padding="10,6" Style="{StaticResource DarkButton}"
                                             Command="{Binding NewSermonCommand}"/>
+                                    <Button Content="Anuncio con QR" Padding="10,6" Margin="0,6,0,0"
+                                            Style="{StaticResource DarkButton}"
+                                            Command="{Binding NewQrAnnouncementCommand}"/>
                                 </StackPanel>
                                 <!-- El buscador no encontró nada -->
                                 <TextBlock Text="Nada con eso." IsHitTestVisible="False"
@@ -2277,10 +2287,11 @@
                                                             <Grid>
                                                                 <!-- La diapositiva como sale en la pantalla (tanda C de la
                                                                      1.6.1): los mismos cortes de renglón y el fondo -->
-                                                                <controls:SlideThumbnail x:Name="cardSlide"
+                                                                <controls:SlideThumbnail x:Name="cardSlide" FollowsOutput="True"
                                                                                          Slide="{Binding Slide}"
                                                                                          Backdrop="{Binding DataContext.SlideCardBackdrop, ElementName=SlideGrid}"
-                                                                                         BackdropBrightness="{Binding DataContext.SlideCardBrightness, ElementName=SlideGrid}"/>
+                                                                                         BackdropBrightness="{Binding DataContext.SlideCardBrightness, ElementName=SlideGrid}"
+                                                                                         BackdropTint="{Binding DataContext.SlideCardTint, ElementName=SlideGrid}"/>
                                                                 <!-- Las tarjetas de capítulo anterior/siguiente: sólo el texto -->
                                                                 <TextBlock x:Name="cardText" Text="{Binding PreviewText}" Margin="9"
                                                                            Visibility="Collapsed"
@@ -2530,7 +2541,7 @@
                                 </Border>
                                 <Viewbox Stretch="Uniform"
                                          Visibility="{Binding PreviewIsStage, Converter={StaticResource BoolToVis}}">
-                                    <controls:StageView Width="1920" Height="1080"
+                                    <controls:StageView
                                                         DataContext="{Binding Projection}"
                                                         Layout="{Binding DataContext.ActiveStageLayout, RelativeSource={RelativeSource AncestorType=Window}}"/>
                                 </Viewbox>
@@ -2774,16 +2785,18 @@
                             </DockPanel>
 
                             <!-- ── Placas de nombre («lower third», GitHub #37) ── -->
-                            <DockPanel Visibility="{Binding IsChecked, ElementName=TabPlates, Converter={StaticResource BoolToVis}}">
-                                <TextBlock DockPanel.Dock="Top"
-                                           Style="{StaticResource LearningHint}"
+                            <!-- Un solo scroll para todo: lo que se escribe y las guardadas (15/12). -->
+                            <ScrollViewer x:Name="PlatesScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                                          Visibility="{Binding IsChecked, ElementName=TabPlates, Converter={StaticResource BoolToVis}}">
+                            <StackPanel>
+                                <TextBlock Style="{StaticResource LearningHint}"
                                            Text="Una tarjeta con el nombre de quien habla o canta. Su estilo dice cómo se ve y dónde sale; queda guardada en la lista para la próxima."
                                            FontSize="11" Foreground="{StaticResource FaintBrush}"
                                            TextWrapping="Wrap" Margin="12,0,12,8"/>
                                 <!-- 19/11: «queda todo muy apretado». Cada dato en un renglón, con su nombre a
                                      la izquierda en vez de arriba, y el lado de la imagen en un botón chico:
                                      cuatro renglones menos y más lugar para las guardadas. -->
-                                <Grid DockPanel.Dock="Top" Margin="12,0,12,0">
+                                <Grid Margin="12,0,12,0">
                                     <Grid.Resources>
                                         <Style x:Key="PlateLabel" TargetType="TextBlock">
                                             <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
@@ -2807,28 +2820,6 @@
                                         <RowDefinition Height="Auto"/>
                                         <RowDefinition Height="Auto"/>
                                     </Grid.RowDefinitions>
-
-                                    <!-- Sólo con los diseños que los dibujan -->
-                                    <TextBlock Grid.Row="7" Text="Etiqueta" Style="{StaticResource PlateLabel}" Margin="0,8,8,0"
-                                               Visibility="{Binding NamePlateUsesTag, Converter={StaticResource BoolToVis}}"/>
-                                    <TextBox Grid.Row="7" Grid.Column="1" Margin="0,8,0,0"
-                                             Visibility="{Binding NamePlateUsesTag, Converter={StaticResource BoolToVis}}"
-                                             Text="{Binding NamePlateTag, UpdateSourceTrigger=PropertyChanged}"
-                                             Background="{StaticResource SurfaceAltBrush}" Foreground="White"
-                                             BorderBrush="{StaticResource LineBrush}" CaretBrush="White"
-                                             Padding="8,5" FontSize="12"
-                                             AutomationProperties.Name="Etiqueta de la placa"
-                                             ToolTip="La línea chica («Ministerio de alabanza», «El mensaje de hoy»). Vacía, va la del estilo"/>
-                                    <TextBlock Grid.Row="8" Text="Enlace QR" Style="{StaticResource PlateLabel}" Margin="0,8,8,0"
-                                               Visibility="{Binding NamePlateUsesLink, Converter={StaticResource BoolToVis}}"/>
-                                    <TextBox Grid.Row="8" Grid.Column="1" Margin="0,8,0,0"
-                                             Visibility="{Binding NamePlateUsesLink, Converter={StaticResource BoolToVis}}"
-                                             Text="{Binding NamePlateLink, UpdateSourceTrigger=PropertyChanged}"
-                                             Background="{StaticResource SurfaceAltBrush}" Foreground="White"
-                                             BorderBrush="{StaticResource LineBrush}" CaretBrush="White"
-                                             Padding="8,5" FontSize="12"
-                                             AutomationProperties.Name="Enlace del código QR"
-                                             ToolTip="La dirección que abre el código QR (tu Instagram, tu página). Vacío, sin código"/>
 
                                     <TextBlock Text="Nombre" Style="{StaticResource PlateLabel}"/>
                                     <TextBox Grid.Column="1" Text="{Binding NamePlateName, UpdateSourceTrigger=PropertyChanged}"
@@ -2867,8 +2858,9 @@
                                         <Button DockPanel.Dock="Right" Content="Elegir…" FontSize="11" Padding="9,3" Margin="4,0,0,0"
                                                 Style="{StaticResource DarkButton}"
                                                 Click="ChooseNamePlateImage_Click"
+                                                IsEnabled="{Binding CanUseNamePlateImage}" ToolTipService.ShowOnDisabled="True"
                                                 AutomationProperties.Name="Elegir la imagen de la placa"
-                                                ToolTip="Opcional: uno de tus logos, o una imagen, un GIF o un video corto de la computadora (el video va en bucle y sin sonido)"/>
+                                                ToolTip="Opcional: uno de tus logos, o una imagen, un GIF o un video corto de la computadora (el video va en bucle y sin sonido). Con QR no va imagen: borrá el enlace"/>
                                         <Button DockPanel.Dock="Right" Content="{Binding NamePlateImageSideLabel}" FontSize="13" Padding="6,0" Margin="6,0,0,0"
                                                 Style="{StaticResource DarkButton}"
                                                 Command="{Binding ToggleNamePlateImageSideCommand}"
@@ -2894,8 +2886,31 @@
                                                   ToolTip="Cómo se ve la placa y cómo se mueve. Se diseñan con «✏ Diseñar…»"/>
                                     </DockPanel>
 
-                                    <TextBlock Grid.Row="4" Text="Dura" Style="{StaticResource PlateLabel}" Margin="0,8,8,0"/>
-                                    <ComboBox Grid.Row="4" Grid.Column="1" Margin="0,8,0,0" FontSize="12"
+                                    <!-- Sólo con los diseños que los dibujan: debajo del estilo y arriba de los botones -->
+                                    <TextBlock Grid.Row="4" Text="Etiqueta" Style="{StaticResource PlateLabel}" Margin="0,8,8,0"
+                                               Visibility="{Binding NamePlateUsesTag, Converter={StaticResource BoolToVis}}"/>
+                                    <TextBox Grid.Row="4" Grid.Column="1" Margin="0,8,0,0"
+                                             Visibility="{Binding NamePlateUsesTag, Converter={StaticResource BoolToVis}}"
+                                             Text="{Binding NamePlateTag, UpdateSourceTrigger=PropertyChanged}"
+                                             Background="{StaticResource SurfaceAltBrush}" Foreground="White"
+                                             BorderBrush="{StaticResource LineBrush}" CaretBrush="White"
+                                             Padding="8,5" FontSize="12"
+                                             AutomationProperties.Name="Etiqueta de la placa"
+                                             ToolTip="La línea chica («Ministerio de alabanza», «El mensaje de hoy»). Vacía, va la del estilo"/>
+                                    <TextBlock Grid.Row="5" Text="Enlace QR" Style="{StaticResource PlateLabel}" Margin="0,8,8,0"
+                                               Visibility="{Binding NamePlateUsesLink, Converter={StaticResource BoolToVis}}"/>
+                                    <TextBox Grid.Row="5" Grid.Column="1" Margin="0,8,0,0"
+                                             Visibility="{Binding NamePlateUsesLink, Converter={StaticResource BoolToVis}}"
+                                             Text="{Binding NamePlateLink, UpdateSourceTrigger=PropertyChanged}"
+                                             IsEnabled="{Binding CanUseNamePlateLink}" ToolTipService.ShowOnDisabled="True"
+                                             Background="{StaticResource SurfaceAltBrush}" Foreground="White"
+                                             BorderBrush="{StaticResource LineBrush}" CaretBrush="White"
+                                             Padding="8,5" FontSize="12"
+                                             AutomationProperties.Name="Enlace del código QR"
+                                             ToolTip="La dirección que abre el código QR (tu Instagram, tu página). Vacío, sin código. Con imagen no va QR: sacala con ✕"/>
+
+                                    <TextBlock Grid.Row="6" Text="Dura" Style="{StaticResource PlateLabel}" Margin="0,8,8,0"/>
+                                    <ComboBox Grid.Row="6" Grid.Column="1" Margin="0,8,0,0" FontSize="12"
                                               SelectedIndex="{Binding NamePlateAutoHide}"
                                               AutomationProperties.Name="Cuánto dura la placa"
                                               ToolTip="Cuánto queda la placa en pantalla">
@@ -2906,7 +2921,7 @@
                                     </ComboBox>
 
                                     <!-- Dónde sale esta placa, y «Limpiar» lo escrito -->
-                                    <DockPanel Grid.Row="5" Grid.ColumnSpan="2" Margin="0,10,0,0">
+                                    <DockPanel Grid.Row="7" Grid.ColumnSpan="2" Margin="0,10,0,0">
                                         <Button DockPanel.Dock="Right" Content="Limpiar" FontSize="11" Padding="9,3" Margin="6,0,0,0"
                                                 Style="{StaticResource DarkButton}"
                                                 Command="{Binding ClearNamePlateFieldsCommand}"
@@ -2920,7 +2935,7 @@
                                     </DockPanel>
 
                                     <!-- Mostrar, Guardar y Quitar, anchos y a la par -->
-                                    <UniformGrid Grid.Row="6" Grid.ColumnSpan="2" Rows="1" Margin="0,10,0,0">
+                                    <UniformGrid Grid.Row="8" Grid.ColumnSpan="2" Rows="1" Margin="0,10,0,0">
                                         <Button Content="Mostrar" Command="{Binding ShowNamePlateCommand}" Padding="14,8" Margin="0,0,4,0"
                                                 ToolTip="Pone la placa en pantalla (Enter en el nombre hace lo mismo)">
                                             <Button.Style>
@@ -2942,13 +2957,41 @@
                                                 ToolTip="Saca la placa de la pantalla"/>
                                     </UniformGrid>
                                 </Grid>
-                                <TextBlock DockPanel.Dock="Top" Text="{Binding EditingNamePlateLabel}"
+                                <TextBlock Text="{Binding EditingNamePlateLabel}"
                                            Visibility="{Binding IsEditingNamePlate, Converter={StaticResource BoolToVis}}"
                                            FontSize="11" Foreground="#E8C34A" TextWrapping="Wrap" Margin="12,6,12,0"/>
-                                <TextBlock DockPanel.Dock="Top" Text="Guardadas · doble clic para mostrar" Foreground="{StaticResource MutedBrush}"
+                                <!-- La placa en la forma de la salida, y el tamaño de ésta sola -->
+                                <TextBlock Text="Vista previa" Foreground="{StaticResource MutedBrush}" FontSize="11" Margin="12,12,12,4"/>
+                                <Border Background="#0B0D12" CornerRadius="4" Margin="12,0,12,0"
+                                        BorderBrush="{StaticResource LineBrush}" BorderThickness="1">
+                                    <controls:AspectFitBox AspectRatio="{Binding OutputAspectRatio}" MaxBoxHeight="220" Margin="4">
+                                        <controls:SlideView FollowsOutput="True" AnimateTransitions="False">
+                                            <controls:SlideView.Style>
+                                                <Style TargetType="controls:SlideView">
+                                                    <Style.Triggers>
+                                                        <!-- Sólo con la pestaña a la vista: un video no se decodifica escondido -->
+                                                        <DataTrigger Binding="{Binding IsChecked, ElementName=TabPlates}" Value="True">
+                                                            <Setter Property="NamePlate" Value="{Binding PreviewNamePlate}"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </controls:SlideView.Style>
+                                        </controls:SlideView>
+                                    </controls:AspectFitBox>
+                                </Border>
+                                <DockPanel Margin="12,6,12,0">
+                                    <TextBlock Text="Tamaño" Foreground="{StaticResource MutedBrush}" FontSize="11"
+                                               VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                    <TextBlock DockPanel.Dock="Right" Text="{Binding NamePlateSize, StringFormat={}{0} %}"
+                                               Foreground="White" FontSize="11" Width="40" TextAlignment="Right" VerticalAlignment="Center"/>
+                                    <Slider Minimum="50" Maximum="160" TickFrequency="5" IsSnapToTickEnabled="True" IsMoveToPointEnabled="True"
+                                            Value="{Binding NamePlateSize}" AutomationProperties.Name="Tamaño de la placa"
+                                            ToolTip="El tamaño de esta placa sola, sin cambiar su estilo. Se guarda con ella"/>
+                                </DockPanel>
+                                <TextBlock Text="Guardadas · doble clic para mostrar" Foreground="{StaticResource MutedBrush}"
                                            FontSize="11" Margin="12,14,12,4"
                                            ToolTip="Arrastralas para ordenarlas. Las nuevas entran arriba"/>
-                                <CheckBox DockPanel.Dock="Top" Content="Todas sólo en la transmisión" Foreground="White" FontSize="12"
+                                <CheckBox Content="Todas sólo en la transmisión" Foreground="White" FontSize="12"
                                           Margin="12,0,12,6" HorizontalAlignment="Left"
                                           IsChecked="{Binding AllNamePlatesStreamOnly}"
                                           ToolTip="Ninguna placa sale en el proyector: sólo en OBS o vMix, diga lo que diga cada una"/>
@@ -2960,8 +3003,13 @@
                                              PreviewMouseMove="SavedPlatesList_PreviewMouseMove"
                                              AllowDrop="True" DragOver="SavedPlatesList_DragOver" Drop="SavedPlatesList_Drop"
                                              Background="Transparent" BorderThickness="0"
-                                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                                              AutomationProperties.Name="Placas guardadas">
+                                        <!-- Sin scroll propio: la rueda mueve todo el panel -->
+                                        <ListBox.Template>
+                                            <ControlTemplate TargetType="ListBox">
+                                                <ItemsPresenter/>
+                                            </ControlTemplate>
+                                        </ListBox.Template>
                                         <ListBox.ItemTemplate>
                                             <DataTemplate>
                                                 <DockPanel Background="Transparent"
@@ -2971,7 +3019,7 @@
                                                             <MenuItem Header="Mostrar"
                                                                       Command="{Binding PlacementTarget.Tag.ShowSavedNamePlateCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
                                                                       CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
-                                                            <MenuItem Header="Editar"
+                                                            <MenuItem Header="Editar" Click="EditSavedPlate_Click"
                                                                       Command="{Binding PlacementTarget.Tag.EditSavedNamePlateCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
                                                                       CommandParameter="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource AncestorType=ContextMenu}}"/>
                                                             <Separator/>
@@ -2992,7 +3040,7 @@
                                                     <Button DockPanel.Dock="Right" Content="✏" FontSize="10" Padding="5,1" Margin="0,0,4,0"
                                                             Style="{StaticResource DarkButton}"
                                                             Command="{Binding DataContext.EditSavedNamePlateCommand, ElementName=SavedPlatesList}"
-                                                            CommandParameter="{Binding}"
+                                                            CommandParameter="{Binding}" Click="EditSavedPlate_Click"
                                                             AutomationProperties.Name="Editar la placa"
                                                             ToolTip="Cargar esta placa arriba para cambiarla"/>
                                                     <TextBlock DockPanel.Dock="Right" Text="sólo OBS" FontSize="10"
@@ -3022,7 +3070,8 @@
                                         </TextBlock.Style>
                                     </TextBlock>
                                 </Grid>
-                            </DockPanel>
+                            </StackPanel>
+                            </ScrollViewer>
 
                             <!-- ── Resaltar en vivo ── -->
                             <DockPanel Visibility="{Binding IsChecked, ElementName=TabHighlight, Converter={StaticResource BoolToVis}}">

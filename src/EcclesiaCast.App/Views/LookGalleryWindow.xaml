@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="clr-namespace:EcclesiaCast.App.Controls"
         Title="Diseño"
+        x:Name="Gallery"
         Width="1220" Height="780"
         MinWidth="1000" MinHeight="620"
         WindowStartupLocation="CenterOwner"
@@ -96,6 +97,8 @@
                     <TextBlock Text="VISTA PREVIA" Style="{StaticResource PanelTitle}"/>
                 </DockPanel>
 
+                <controls:DesignShapeBar x:Name="ShapeBar" DockPanel.Dock="Top" Margin="14,0,14,8"/>
+
                 <StackPanel DockPanel.Dock="Bottom" Margin="14,10,14,12">
                     <!-- El nombre y qué hace el que se está mirando -->
                     <StackPanel Orientation="Horizontal">
@@ -134,9 +137,10 @@
                                         ToolTip="Verla grande, y en todas las tarjetas"
                                         AutomationProperties.Name="{Binding Label}">
                                     <StackPanel>
-                                        <controls:AspectFitBox AspectRatio="1.7777777" MaxBoxHeight="160">
+                                        <controls:AspectFitBox AspectRatio="{Binding ShapeRatio, ElementName=Gallery}" MaxBoxHeight="160">
                                             <Border CornerRadius="3" ClipToBounds="True">
                                                 <controls:SlideThumbnail Slide="{Binding Preview}" Backdrop="{Binding Backdrop}"
+                                                                         CanvasShape="{Binding Shape, ElementName=Gallery}"
                                                                          IsHitTestVisible="False"/>
                                             </Border>
                                         </controls:AspectFitBox>
@@ -149,7 +153,7 @@
                     </ItemsControl>
                 </StackPanel>
 
-                <controls:AspectFitBox FitsHeight="True" AspectRatio="1.7777777" Margin="14,0,14,0">
+                <controls:AspectFitBox x:Name="BigBox" FitsHeight="True" AspectRatio="1.7777777" Margin="14,0,14,0">
                     <Grid ClipToBounds="True">
                         <!-- Sin fondo propio, lo que no tiene fondo se ve a cuadros, como en Temas -->
                         <Border Background="{StaticResource CheckerBrush}"/>
@@ -191,9 +195,10 @@
                     <ListBox.ItemTemplate>
                         <DataTemplate>
                             <StackPanel Width="186">
-                                <Grid Height="104.6">
+                                <Grid Width="{Binding CardWidth, ElementName=Gallery}" Height="{Binding CardHeight, ElementName=Gallery}">
                                     <Border CornerRadius="3" ClipToBounds="True">
                                         <controls:SlideThumbnail Slide="{Binding Preview}" Backdrop="{Binding Backdrop}"
+                                                                 CanvasShape="{Binding Shape, ElementName=Gallery}"
                                                                  IsHitTestVisible="False"/>
                                     </Border>
                                     <Border Background="{StaticResource OnBrush}" CornerRadius="3" Padding="6,1"

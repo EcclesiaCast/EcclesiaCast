@@ -312,6 +312,28 @@ y abre el editor, ya con la diapositiva del título.
   **Sermones** de Transmisión → Estilos de la transmisión…. Tienen su propia
   dirección, `/salida/sermones` (ver el capítulo 10).
 
+### Anuncios con QR
+
+Para «Tiempo de ofrendas», «Sumate al grupo de jóvenes» y parecidos: un título
+grande, un texto corto si querés y un QR grande para escanear con el celular.
+
+- **Crearlo:** en la pestaña Sermones, **➕ QR** (o **Edición → Nuevo anuncio con
+  QR…**). Queda como un sermón con el nombre del título, listo para proyectar.
+  Para sumarlo dentro de un sermón que ya tenés, agregá una diapositiva y elegí
+  **Anuncio con QR…**.
+- **El QR:** pegá el enlace (o escribí un texto). Al costado se ve cómo queda.
+  Probalo con el celular antes del culto.
+- **QR guardados:** tildá **Guardar este QR para usarlo de nuevo** y ponele un
+  nombre («QR de ofrendas»). La próxima vez lo elegís de la lista. **Borrar** lo
+  saca de la lista; las diapositivas que ya lo usan no cambian.
+- **Cambiar el QR de una diapositiva:** en el editor, doble clic sobre el QR. El
+  título y el texto se cambian con doble clic, como siempre.
+- **Diseños:** con **🎨 Diseño** (o clic derecho → **Diseño del sermón…**)
+  aparecen primero los cuatro de anuncios: **QR · Ofrenda**, **QR · Bienvenida**,
+  **QR · Aviso claro** y **QR · Noche**. Los otros diez también sirven. El QR va
+  siempre oscuro sobre blanco, con su margen, para que se pueda leer.
+- En la transmisión salen el título, el texto y, debajo, el QR.
+
 ## 3. Biblia
 
 La Biblia tiene **su propia sección**: con la pestaña **Biblia** abierta, el
@@ -439,9 +461,18 @@ En la barra **MEDIOS**, abajo:
     pantalla** le das una medida exacta (1280×720, cuadrado, vertical…), para
     cuando la pantalla de la iglesia no tiene la forma de lo que tira el
     proyector.
-  - **Color**: **brillo** para oscurecer (negativo) o aclarar (positivo) el
-    fondo, y un **tinte** de color con su intensidad. Oscurecer es, junto con
-    el desenfoque, lo que hace que la letra se lea sobre un fondo cargado.
+  - **Al borde**: **← Izq.**, **Der. →**, **↑ Arriba** y **↓ Abajo** llevan la
+    imagen contra ese borde de la pantalla. Al arrastrarla en la vista previa,
+    un **imán** la sostiene cuando queda centrada o pegada a un borde, y una
+    línea de puntos muestra dónde se pegó (con las flechas del teclado se mueve
+    sin imán).
+  - **Color**: el **brillo** propio de esa imagen o video, de −100 a +100
+    (menos de 0 oscurece, más de 0 aclara), y un **tinte** de color con su
+    intensidad. El brillo **se suma** al de la pestaña (al lado dice cuánto
+    pone la pestaña). **Sin color** vuelve a 0 y saca el tinte. Se ve en la
+    pantalla, en PREVIEW y LIVE, y en las tarjetas; en la transmisión no se
+    aplica. Oscurecer es, junto con el desenfoque, lo que hace que la letra se
+    lea sobre un fondo cargado.
   - **Recorte del video**: desde qué segundo arranca y hasta cuál llega. Sirve
     para saltear la cortina o el logo del principio; el bucle respeta el
     recorte y vuelve al segundo que marcaste, no al cero.
@@ -463,7 +494,8 @@ En la barra **MEDIOS**, abajo:
   oscurece el medio y más de 0 lo aclara, para que resalte la letra; 0 lo deja
   como es y la **✕** vuelve a 0. A diferencia del desenfoque, queda guardado en
   la **pestaña**: todos sus medios salen con ese brillo (por ejemplo, «Fondos»
-  en −30). También se pone en clic derecho en la pestaña → **Configurar…** →
+  en −30). Para uno solo está el brillo de sus **Propiedades**, que se suma a
+  éste. También se pone en clic derecho en la pestaña → **Configurar…** →
   «Brillo de todos sus medios». Se ve igual en imágenes, videos y YouTube, en
   la vista previa y en las tarjetas de la grilla. No aparece cuando el fondo
   es un logo o una página web en vivo, que no son de ninguna pestaña. En la

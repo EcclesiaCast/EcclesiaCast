@@ -21,16 +21,23 @@ public static class OutputPage
             /* Transparent background: the streaming program composites this
                over the camera. ?fondo=negro paints it black for anyone whose
                setup cannot keep the alpha channel. */
+            /* The frame everything is drawn in (tanda T): the whole page for a
+               horizontal stream, as always; a 9:16 frame in the middle of the
+               page for a vertical one (fitFrame sets it). Every size is in
+               --u, one hundredth of the short side of the frame (the old «vh»
+               of a 16:9 page), and in --fw, one hundredth of its width. */
+            :root { --u: 1vh; --fw: 1vw; --fh: 1vh; }
             html, body {
               margin: 0; height: 100%; background: transparent; overflow: hidden;
               font-family: 'Segoe UI', system-ui, sans-serif;
             }
+            body { position: relative; }
             body.opaco { background: #000; }
 
             #canvas {
               position: absolute; inset: 0;
               display: flex; flex-direction: column;
-              padding: 4vh 6vw; box-sizing: border-box;
+              padding: calc(4 * var(--u)) calc(6 * var(--fw)); box-sizing: border-box;
             }
             #canvas.arriba { justify-content: flex-start; }
             #canvas.centro { justify-content: center; }
@@ -58,50 +65,53 @@ public static class OutputPage
             img#mediaBackdrop { filter: blur(40px) brightness(.8); transform: scale(1.1); }
 
             #main, #secondary { margin: 0; white-space: pre-wrap; line-height: 1.15; }
+            /* The QR code of an announcement: its picture brings the white margin. */
+            .qr { display: block; width: calc(36 * var(--u)); height: calc(36 * var(--u)); flex: none; margin: calc(2 * var(--u)) auto 0; }
+            #canvas .qr { align-self: center; }
             /* The marker pen, the same yellow as on the projector. */
             mark { background: #E8C34A; color: #000; text-shadow: none; }
             #secondary { opacity: .92; font-size: .62em; margin-top: .4em; }
             /* Lives outside #canvas, so it gets its own colour: inheriting
                from the body meant black text on a black stream. */
             #caption {
-              position: absolute; right: 6vw; bottom: 4vh;
-              font-size: 2.2vh; opacity: .85; color: #fff;
-              text-shadow: 0 0 1vh rgba(0,0,0,.9);
+              position: absolute; right: calc(6 * var(--fw)); bottom: calc(4 * var(--u));
+              font-size: calc(2.2 * var(--u)); opacity: .85; color: #fff;
+              text-shadow: 0 0 calc(1 * var(--u)) rgba(0,0,0,.9);
             }
 
             /* The lower third rides over everything, exactly as it does on
                the projector. */
             #overlay {
               position: absolute; left: 0; right: 0; bottom: 0;
-              padding: 2.2vh 5vw; background: rgba(0,0,0,.82);
-              border-top: .5vh solid #2F63C9; color: #fff;
-              font-size: 3.4vh; text-align: center;
+              padding: calc(2.2 * var(--u)) calc(5 * var(--fw)); background: rgba(0,0,0,.82);
+              border-top: calc(.5 * var(--u)) solid #2F63C9; color: #fff;
+              font-size: calc(3.4 * var(--u)); text-align: center;
             }
 
             /* The name plate (who is speaking), drawn with its style as on the
                projector: colours, size, band, letters, place, and its own way
-               in and out (paintPlate sets them). 1 px of the 1920×1080 screen = 1/10.8 vh. */
+               in and out (paintPlate sets them). 1 px of the 1920×1080 screen = 1/10.8 of --u. */
             #nplate {
-              position: absolute; left: 8.3vh; bottom: 10.2vh; max-width: 166vh;
+              position: absolute; left: calc(8.3 * var(--u)); bottom: calc(10.2 * var(--u)); max-width: min(calc(166 * var(--u)), calc(100% - 16.6 * var(--u)));
               display: flex; align-items: stretch; color: #fff;
-              --dx: -11vh;
+              --dx: calc(-11 * var(--u));
               transition: opacity .32s ease, transform .42s cubic-bezier(.2,.8,.3,1), clip-path .42s ease;
               clip-path: inset(0 0 0 0);
             }
             #nplate.centro { left: 0; right: 0; margin: 0 auto; width: fit-content; }
             #nplate.derecha #nplateMedia { order: 2; }
             #nplateText {
-              background: rgba(16,20,32,.91); border-left: 1.3vh solid #2F63C9;
-              padding: 2vh 4.8vh 2.2vh 3.5vh; box-sizing: border-box;
+              background: rgba(16,20,32,.91); border-left: calc(1.3 * var(--u)) solid #2F63C9;
+              padding: calc(2 * var(--u)) calc(4.8 * var(--u)) calc(2.2 * var(--u)) calc(3.5 * var(--u)); box-sizing: border-box;
               display: flex; flex-direction: column; justify-content: center;
             }
             #nplateMedia {
-              min-height: 16.3vh; box-sizing: border-box; padding: 1.3vh;
+              min-height: calc(16.3 * var(--u)); box-sizing: border-box; padding: calc(1.3 * var(--u));
               background: rgba(16,20,32,.91);
               display: flex; align-items: center; justify-content: center;
             }
             /* The card's height, and the width its shape asks for (a wide logo stays wide). */
-            #nplateMedia img, #nplateMedia video { height: 13.7vh; width: auto; max-width: 48vh; object-fit: contain; }
+            #nplateMedia img, #nplateMedia video { height: calc(13.7 * var(--u)); width: auto; max-width: calc(48 * var(--u)); object-fit: contain; }
             #nplate.fuera { opacity: 0; }
             /* A ready design comes as one picture: no box, text or padding of the page's own. */
             #nplate.arte { max-width: none; }
@@ -116,10 +126,10 @@ public static class OutputPage
             body.tapado #caption, body.cubierto #stage, body.cubierto #sgrad,
             body.cubierto #canvas, body.cubierto #caption { opacity: 0 !important; }
             #nplate.mov-lado.fuera { transform: translateX(var(--dx)); }
-            #nplate.mov-abajo.fuera { transform: translateY(8.3vh); }
+            #nplate.mov-abajo.fuera { transform: translateY(calc(8.3 * var(--u))); }
             #nplate.mov-persiana.fuera { clip-path: inset(0 100% 0 0); }
-            #nplateName { font-size: 6.1vh; font-weight: 600; line-height: 1.15; }
-            #nplateRole { font-size: 3.7vh; color: #C9D3E6; margin-top: .4vh; line-height: 1.2; }
+            #nplateName { font-size: calc(6.1 * var(--u)); font-weight: 600; line-height: 1.15; }
+            #nplateRole { font-size: calc(3.7 * var(--u)); color: #C9D3E6; margin-top: calc(.4 * var(--u)); line-height: 1.2; }
 
             #countdown {
               position: absolute; inset: 0;
@@ -127,13 +137,13 @@ public static class OutputPage
               align-items: center; justify-content: center;
               color: #fff; text-align: center;
             }
-            #countdownHeading { font-size: 5vh; font-weight: 300; opacity: .9; }
-            #countdownClock { font-size: 18vh; font-weight: 600; line-height: 1; }
+            #countdownHeading { font-size: calc(5 * var(--u)); font-weight: 300; opacity: .9; }
+            #countdownClock { font-size: calc(18 * var(--u)); font-weight: 600; line-height: 1; }
             /* Its background, when the operator gave it one (otherwise the camera shows through). */
             #countdownBack { position: absolute; inset: 0; z-index: 0; }
             #countdownBack img, #countdownBack video { width: 100%; height: 100%; object-fit: cover; display: block; }
             #countdownWords { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; }
-            #countdownWords.panel { background: rgba(12,16,24,.72); border-radius: 3.3vh; padding: 4.6vh 8.3vh 5.5vh; }
+            #countdownWords.panel { background: rgba(12,16,24,.72); border-radius: calc(3.3 * var(--u)); padding: calc(4.6 * var(--u)) calc(8.3 * var(--u)) calc(5.5 * var(--u)); }
 
             .oculto { display: none !important; }
 
@@ -146,7 +156,7 @@ public static class OutputPage
                (#raw, #rlabel, #rmain, #rsecondary). */
             #raw { display: none; }
             body.crudo > *:not(#raw):not(script) { display: none !important; }
-            body.crudo #raw { display: block; position: absolute; inset: 0; padding: 4vh 6vw; box-sizing: border-box; color: #fff; font-size: 5vh; }
+            body.crudo #raw { display: block; position: absolute; inset: 0; padding: calc(4 * var(--u)) calc(6 * var(--fw)); box-sizing: border-box; color: #fff; font-size: calc(5 * var(--u)); }
             #raw p { margin: 0 0 .3em; white-space: pre-wrap; }
             #rlabel { font-size: .5em; opacity: .85; }
             #rsecondary { font-size: .8em; opacity: .92; }
@@ -208,7 +218,7 @@ public static class OutputPage
             /* Vidrio: translucent plate that blurs the camera behind it. */
             #stage.k-glass #plate {
               background: linear-gradient(rgba(255,255,255,.1), rgba(255,255,255,.03)), var(--plateglass);
-              -webkit-backdrop-filter: blur(1.8vh) saturate(1.35); backdrop-filter: blur(1.8vh) saturate(1.35);
+              -webkit-backdrop-filter: blur(calc(1.8 * var(--u))) saturate(1.35); backdrop-filter: blur(calc(1.8 * var(--u))) saturate(1.35);
               border: 1px solid rgba(255,255,255,.3); border-radius: .34em;
               box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 .3em 1em rgba(0,0,0,.25);
               padding: .5em 1em; text-shadow: 0 .04em .12em rgba(0,0,0,.45);
@@ -216,7 +226,7 @@ public static class OutputPage
             #stage.k-glass #label {
               margin-bottom: .45em; padding: .45em 1.2em; border-radius: 2em; color: #fff;
               background: var(--plateglass); border: 1px solid rgba(255,255,255,.3);
-              -webkit-backdrop-filter: blur(1.8vh); backdrop-filter: blur(1.8vh); text-shadow: none;
+              -webkit-backdrop-filter: blur(calc(1.8 * var(--u))); backdrop-filter: blur(calc(1.8 * var(--u))); text-shadow: none;
             }
 
             /* Sólida: no plate, one strong even shadow to read over any camera.
@@ -288,12 +298,14 @@ public static class OutputPage
               <div id="plate">
                 <div id="smain"></div>
                 <div id="ssecondary" class="oculto"></div>
+                <img id="sqr" class="qr oculto" alt="">
               </div>
             </div>
           </div>
           <div id="canvas" class="centro">
             <div id="main"></div>
             <div id="secondary" class="oculto"></div>
+            <img id="qr" class="qr oculto" alt="">
           </div>
           <div id="caption" class="oculto"></div>
           <div id="countdown" class="oculto">
@@ -346,6 +358,51 @@ public static class OutputPage
 
             function show(el, on) { el.classList.toggle('oculto', !on); }
 
+            // Sizes in the frame (tanda T): «u(n)» is n hundredths of its short
+            // side (the «vh» of a 16:9 page), «fw» and «fh» hundredths of its
+            // width and height. As calc() of the variables, so a resize of the
+            // source in OBS needs no repaint.
+            function u(n) { return 'calc(' + n + ' * var(--u))'; }
+            function fw(n) { return 'calc(' + n + ' * var(--fw))'; }
+            function fh(n) { return 'calc(' + n + ' * var(--fh))'; }
+
+            // The shape of the stream, chosen in «Salida para OBS o vMix…»:
+            // horizontal fills the page, as always; vertical draws a 9:16 frame
+            // in the middle of the page (all of it, when OBS gives it 1080×1920).
+            var vertical = false;
+            function fitFrame() {
+              var b = document.body.style, r = document.documentElement.style;
+              if (!vertical) {
+                b.position = b.left = b.top = b.width = b.height = '';
+                r.removeProperty('--u'); r.removeProperty('--fw'); r.removeProperty('--fh');
+                return;
+              }
+              var vw = window.innerWidth, vh = window.innerHeight;
+              var w = Math.min(vw, vh * 9 / 16), h = w * 16 / 9;
+              b.position = 'absolute';
+              b.left = ((vw - w) / 2) + 'px'; b.top = ((vh - h) / 2) + 'px';
+              b.width = w + 'px'; b.height = h + 'px';
+              r.setProperty('--u', (w / 100) + 'px');
+              r.setProperty('--fw', (w / 100) + 'px');
+              r.setProperty('--fh', (h / 100) + 'px');
+            }
+            // A picture framed with «Rellenar» is sized in pixels of its box: again after a change of frame.
+            function refreshFrames() {
+              var layers = mediaBox.querySelectorAll('.mlayer');
+              for (var i = 0; i < layers.length; i++) {
+                if (layers[i].media) frameMedia(layers[i], layers[i].media);
+              }
+            }
+            window.addEventListener('resize', function () { fitFrame(); refreshFrames(); });
+            function setVertical(on) {
+              on = !!on;
+              if (on === vertical) return false;
+              vertical = on;
+              document.body.classList.toggle('vertical', on);
+              fitFrame();
+              return true;
+            }
+
             // «Transmisión → Estilos de la transmisión… → Transiciones». Each
             // layer (bible, songs, announcements) has the entrance, the change and
             // the exit of its words. The computer says nothing while they are as
@@ -367,8 +424,8 @@ public static class OutputPage
             // left and on to the right, from a little bigger, or nowhere.
             function offsetOf(m, leaving) {
               var effect = m ? m.effect : 'fade';
-              if (effect === 'rise') return leaving ? 'translateY(-4vh)' : 'translateY(4vh)';
-              if (effect === 'slide') return leaving ? 'translateX(6vw)' : 'translateX(-6vw)';
+              if (effect === 'rise') return leaving ? 'translateY(' + u(-4) + ')' : 'translateY(' + u(4) + ')';
+              if (effect === 'slide') return leaving ? 'translateX(' + fw(6) + ')' : 'translateX(' + fw(-6) + ')';
               if (effect === 'zoom') return leaving ? 'scale(1.06)' : 'scale(1.08)';
               return 'none';
             }
@@ -493,14 +550,15 @@ public static class OutputPage
               var el = box && box.firstElementChild;
               if (!el) return;
               var framed = media.frameWidth > 0 && media.frameHeight > 0;
-              box.style.width = framed ? 'min(100vw, ' + (media.frameWidth / 19.2).toFixed(3) + 'vw)' : '100%';
-              box.style.height = framed ? 'min(100vh, ' + (media.frameHeight / 10.8).toFixed(3) + 'vh)' : '100%';
+              box.style.width = framed ? 'min(' + fw(100) + ', ' + fw((media.frameWidth / 19.2).toFixed(3)) + ')' : '100%';
+              box.style.height = framed ? 'min(' + fh(100) + ', ' + fh((media.frameHeight / 10.8).toFixed(3)) + ')' : '100%';
               var fit = media.fit || 'cover';
               // Only the fixed window of «Rellenar» cuts the picture; the other modes
               // keep growing past their box when zoomed, as on the projector.
               box.style.overflow = framed && fit === 'cover' ? 'hidden' : 'visible';
               var zoom = media.zoom > 0 ? media.zoom : 1;
-              var move = 'translate(' + ((media.offsetX || 0) * 100).toFixed(3) + 'vw, ' + ((media.offsetY || 0) * 100).toFixed(3) + 'vh) scale(' + zoom + ')';
+              var still = !media.offsetX && !media.offsetY && zoom === 1;
+              var move = 'translate(' + fw(((media.offsetX || 0) * 100).toFixed(3)) + ', ' + fh(((media.offsetY || 0) * 100).toFixed(3)) + ') scale(' + zoom + ')';
 
               var sw = el.naturalWidth || el.videoWidth || 0;
               var sh = el.naturalHeight || el.videoHeight || 0;
@@ -519,7 +577,7 @@ public static class OutputPage
                 el.style.width = el.style.height = '100%';
                 el.style.left = el.style.top = '0';
               }
-              el.style.transform = move === 'translate(0.000vw, 0.000vh) scale(1)' ? 'none' : move;
+              el.style.transform = still ? 'none' : move;
             }
 
             // The bars of a fitted picture or video, filled with itself, blurred.
@@ -560,6 +618,7 @@ public static class OutputPage
             // preview). With a style the layer has its own design; without one
             // it is drawn as the projector draws it.
             function paint(s) {
+              if (setVertical(s.vertical)) refreshFrames();
               if (raw) { paintRaw(s); return; }
               transitions = s.transitions || null;
               textLayer = s.layer || 'announcements';
@@ -568,6 +627,7 @@ public static class OutputPage
               document.body.classList.toggle('estilo', !!s.style);
               paintBackground(s);
               if (s.style) paintStyled(s); else paintLegacy(s);
+              paintQr(s);
 
               var ms = msOf('overlaySeconds');
               fadeShow(countdown, !!s.countdown, ms, function () {
@@ -588,6 +648,13 @@ public static class OutputPage
               paintPlate(s);
             }
 
+            function paintQr(s) {
+              [document.getElementById('qr'), document.getElementById('sqr')].forEach(function (img) {
+                if (s.qr && img.getAttribute('src') !== s.qr) img.setAttribute('src', s.qr);
+                show(img, !!s.qr);
+              });
+            }
+
             // The countdown's style («Cuenta regresiva…» on the computer): the
             // typeface and colour of each line, the glow and the dark box.
             function paintCountdownStyle(st) {
@@ -599,8 +666,8 @@ public static class OutputPage
               countdownClock.style.fontFamily = st.clockFont ? "'" + st.clockFont + "', 'Segoe UI', sans-serif" : '';
               countdownClock.style.color = st.clockColor || '';
               countdownClock.style.fontWeight = st.clockBold === false ? '300' : '';
-              countdownClock.style.fontSize = (18 * (st.clockScale || 1)) + 'vh';
-              var shadow = '0 0 1.2vh ' + glow + ', 0 0 2.4vh ' + glow;
+              countdownClock.style.fontSize = u(18 * (st.clockScale || 1));
+              var shadow = '0 0 ' + u(1.2) + ' ' + glow + ', 0 0 ' + u(2.4) + ' ' + glow;
               countdownHeading.style.textShadow = shadow;
               countdownClock.style.textShadow = shadow;
               countdownWords.classList.toggle('panel', !!st.panel);
@@ -655,7 +722,7 @@ public static class OutputPage
             var nplateTimer = 0;
             var nplateStyle = null;
             var nplateMoves = ['mov-lado', 'mov-abajo', 'mov-persiana'];
-            function platePx(n) { return (n / 10.8) + 'vh'; }
+            function platePx(n) { return u(n / 10.8); }
             function plateRgba(hex, opacity) {
               var m = /^#?([0-9a-f]{6})$/i.exec(hex || '');
               var v = m ? parseInt(m[1], 16) : 0x101420;
@@ -696,7 +763,7 @@ public static class OutputPage
               nplateName.style.color = plateRgba(st.nameColor, 100);
               nplateRole.style.color = plateRgba(st.roleColor, 100);
               nplateText.style.textTransform = st.uppercase ? 'uppercase' : 'none';
-              nplateText.style.textShadow = st.textShadow ? '0 .2vh 1.6vh rgba(0,0,0,.85)' : 'none';
+              nplateText.style.textShadow = st.textShadow ? '0 ' + u(.2) + ' ' + u(1.6) + ' rgba(0,0,0,.85)' : 'none';
               nplateText.style.alignItems = st.align === 'center' ? 'center' : 'flex-start';
               if (st.nameOnAccent) {
                 // «Noticias»: the name on a block of the band's colour, the role on the box below.
@@ -710,22 +777,22 @@ public static class OutputPage
                 nplateName.style.background = 'none';
                 nplateName.style.padding = '0';
                 nplateName.style.alignSelf = '';
-                nplateRole.style.margin = '.4vh 0 0 .2vh';
+                nplateRole.style.margin = u(.4) + ' 0 0 ' + u(.2);
               }
               // Where: bottom left, centre or right, at its distance from the side.
               nplate.classList.toggle('centro', st.align === 'center');
               nplate.style.left = st.align === 'left' ? platePx(st.marginSide) : '';
               nplate.style.right = st.align === 'right' ? platePx(st.marginSide) : '';
-              nplate.style.setProperty('--dx', (st.align === 'right' ? '' : '-') + '11vh');
+              nplate.style.setProperty('--dx', u(st.align === 'right' ? 11 : -11));
               // Without a box, the picture keeps a little room from the words.
-              nplateMedia.style.margin = st.backgroundOpacity > 0 ? '0' : '0 1.7vh';
+              nplateMedia.style.margin = st.backgroundOpacity > 0 ? '0' : '0 ' + u(1.7);
               nplateText.style.zoom = nplateMedia.style.zoom = (st.scale || 100) / 100;
             }
             function paintPlate(s) {
               var on = !!(s.plateName || s.plateRole);
               var st = s.plateStyle || nplateStyle;
               var bottom = st ? st.marginBottom / 10.8 : 10.2;
-              nplate.style.bottom = (s.overlay ? Math.max(bottom, overlay.offsetHeight / innerHeight * 100 + 3.7) : bottom) + 'vh';
+              nplate.style.bottom = s.overlay ? 'max(' + u(bottom) + ', calc(' + overlay.offsetHeight + 'px + ' + u(3.7) + '))' : u(bottom);
               if (on) {
                 clearTimeout(nplateTimer);
                 nplateTimer = 0;
@@ -929,7 +996,7 @@ public static class OutputPage
               var m = st.marginPercent || 0;
               stage.className = 'p-' + pos + ' k-' + kind + ' l-' + (st.labelAlign || 'center') + (st.labelBelow ? ' v-below' : '') + (own ? ' box-own' : '');
               label.style.fontSize = (0.36 * (st.labelSize || 100) / 100).toFixed(3) + 'em';
-              stage.style.padding = m + 'vh ' + m + 'vw ' + (s.overlay && pos === 'bottom' ? Math.max(m, 14) : m) + 'vh';
+              stage.style.padding = u(m) + ' ' + fw(m) + ' ' + u(s.overlay && pos === 'bottom' ? Math.max(m, 14) : m);
               stage.style.setProperty('--accent', st.accentColor);
               stage.style.setProperty('--onaccent', onColor(st.accentColor));
               stage.style.setProperty('--plate', rgba(st.plateColor, op));
@@ -947,7 +1014,7 @@ public static class OutputPage
                 stage.style.setProperty('--boxbg', fill);
                 stage.style.setProperty('--boxborder', bwid > 0 ? bwid + 'em solid ' + st.boxBorderColor : 'none');
                 stage.style.setProperty('--boxradius', ((st.boxRadius == null ? 30 : st.boxRadius) / 100) + 'em');
-                stage.style.setProperty('--boxblur', st.boxBlur > 0 ? 'blur(' + (st.boxBlur / 10) + 'vh)' : 'none');
+                stage.style.setProperty('--boxblur', st.boxBlur > 0 ? 'blur(' + u(st.boxBlur / 10) + ')' : 'none');
                 stage.style.setProperty('--boxpady', (0.45 * pad) + 'em');
                 stage.style.setProperty('--boxpadx', (0.9 * pad) + 'em');
               }
@@ -955,7 +1022,7 @@ public static class OutputPage
               stage.style.fontFamily = "'" + (st.fontFamily || 'Segoe UI') + "', 'Segoe UI', sans-serif";
               stage.style.fontWeight = st.bold ? '700' : '400';
               stage.style.textTransform = st.uppercase ? 'uppercase' : 'none';
-              swrap.style.maxWidth = 'min(' + st.widthPercent + 'vw, 100%)';
+              swrap.style.maxWidth = 'min(' + fw(st.widthPercent) + ', 100%)';
 
               setText(smain, text, s.mainMarks);
               show(ssecondary, !!s.secondaryText);
@@ -966,10 +1033,11 @@ public static class OutputPage
               // The words shrink in steps of 5 % until the plate fits in the
               // top half of the screen, as the projector does.
               var scale = 1;
-              stage.style.fontSize = base.toFixed(2) + 'vh';
-              for (var i = 0; i < 20 && swrap.offsetHeight > window.innerHeight * 0.5 && scale > 0.3; i++) {
+              stage.style.fontSize = u(base.toFixed(2));
+              var sqr = document.getElementById('sqr');
+              for (var i = 0; i < 20 && swrap.offsetHeight - sqr.offsetHeight > document.body.clientHeight * 0.5 && scale > 0.3; i++) {
                 scale -= 0.05;
-                stage.style.fontSize = (base * scale).toFixed(2) + 'vh';
+                stage.style.fontSize = u((base * scale).toFixed(2));
               }
 
               // The gradient: the third of the screen on the side of the position.
@@ -1025,7 +1093,7 @@ public static class OutputPage
               // Sizes come over as points on the 1080-high canvas the
               // projector renders to, so they are turned into viewport
               // units and the stream can be any resolution.
-              var size = (s.fontSize / 1080 * 100).toFixed(2) + 'vh';
+              var size = u((s.fontSize / 1080 * 100).toFixed(2));
               canvas.style.fontSize = size;
               canvas.style.color = s.color || '#FFFFFF';
               canvas.style.fontFamily = "'" + (s.fontFamily || 'Segoe UI') + "', 'Segoe UI', sans-serif";
@@ -1039,9 +1107,9 @@ public static class OutputPage
               canvas.style.textShadow = w > 0
                 ? [[-1,-1],[1,-1],[-1,1],[1,1],[0,-1.4],[0,1.4],[-1.4,0],[1.4,0]]
                     .map(function (d) {
-                      return (d[0]*w).toFixed(2) + 'vh ' + (d[1]*w).toFixed(2) + 'vh 0 ' + (s.outlineColor || '#000');
+                      return u((d[0]*w).toFixed(2)) + ' ' + u((d[1]*w).toFixed(2)) + ' 0 ' + (s.outlineColor || '#000');
                     }).join(',')
-                : '0 0 1.4vh rgba(0,0,0,.85)';
+                : '0 0 ' + u(1.4) + ' rgba(0,0,0,.85)';
 
               setText(main, s.showText ? (s.mainText || '') : '', s.showText ? s.mainMarks : []);
               show(secondary, s.showText && !!s.secondaryText);
@@ -1052,7 +1120,7 @@ public static class OutputPage
 
               // The lower third owns the bottom of the screen while it is up,
               // so the caption steps out of its way instead of under it.
-              caption.style.bottom = s.overlay ? '13vh' : '4vh';
+              caption.style.bottom = u(s.overlay ? 13 : 4);
 
               var ams = moveMs(arrive);
               if (key && ams > 0) {

@@ -229,8 +229,11 @@ public partial class App : Application
         BroadcastTransitionSettings.Load(settings);
         GeneralOutputSettings.Load(settings);
         FloatingOutputSettings.Load(settings);
+        OutputAreaSettings.Load(settings);
+        BroadcastShapeSettings.Load(settings);
         NamePlateStyleSettings.Load(settings);
         OwnSermonDesignSettings.Load(settings);
+        SavedQrSettings.Load(settings);
         mainWindow.AttachLayoutPersistence(settings);
 
         // How much the program is used, and whether the last run ended badly:

@@ -13,6 +13,9 @@ public enum SermonFormat
     TitlePointsAndText,
     Verse,
     Blank,
+
+    /// <summary>A big title, a short text if wanted and a QR code (tanda X).</summary>
+    QrAnnouncement,
 }
 
 /// <summary>
@@ -32,8 +35,70 @@ public static class SermonSlides
         (SermonFormat.TitleAndPoints, "Título y puntos"),
         (SermonFormat.TitlePointsAndText, "Título, puntos y texto"),
         (SermonFormat.Verse, "Versículos de la Biblia…"),
+        (SermonFormat.QrAnnouncement, "Anuncio con QR…"),
         (SermonFormat.Blank, "En blanco"),
     ];
+
+    /// <summary>The label of the slides made as an announcement with a QR code.</summary>
+    public const string QrLabel = "Anuncio con QR";
+
+    /// <summary>
+    /// An announcement with a QR code: the title as the main words, the short
+    /// text in a box of its own (left empty when there is none) and the code of
+    /// <paramref name="content"/>.
+    /// </summary>
+    public static SongSection QrAnnouncement(
+        string title, string? text, string content, string color, SermonDesign? design = null)
+    {
+        var over = Main(0, 0, 0, 0, 120, HAlign.Left, VAlign.Bottom) with
+        {
+            Boxes =
+            [
+                new SlideTextBox(text?.Trim() ?? string.Empty, 0, 0, 0, 0, FontSize: 52, Color: color,
+                    AlignH: HAlign.Left),
+                new SlideTextBox(content.Trim(), 0, 0, 0, 0, Color: color, Qr: true),
+            ],
+        };
+
+        var section = new SongSection { Label = QrLabel, Text = title.Trim() };
+        section.SetOverride(design is null ? PlaceQr(over, QrPlace.Right) : RestyleQr(over, design));
+        return section;
+    }
+
+    /// <summary>The boxes of an announcement in their places, without a design's lettering.</summary>
+    private static SlideOverride PlaceQr(SlideOverride over, QrPlace place)
+    {
+        var hasText = HasQrText(over);
+        var at = QrLayout.For(place, hasText);
+        var align = place == QrPlace.Below ? HAlign.Center : HAlign.Left;
+        var textSeen = false;
+        var boxes = over.TextBoxes.Select(box =>
+        {
+            if (box.Qr)
+                return Put(box, at.Code);
+            if (textSeen)
+                return box;
+            textSeen = true;
+            return Put(box, at.Text) with { AlignH = align, AlignV = VAlign.Top };
+        }).ToList();
+
+        return over with
+        {
+            BoxX = at.Title.X,
+            BoxY = at.Title.Y,
+            BoxWidth = at.Title.Width,
+            BoxHeight = at.Title.Height,
+            AlignH = align,
+            AlignV = hasText ? VAlign.Bottom : VAlign.Center,
+            Boxes = boxes,
+        };
+    }
+
+    private static bool HasQrText(SlideOverride over) =>
+        over.TextBoxes.Any(b => !b.Qr && !string.IsNullOrWhiteSpace(b.Text));
+
+    private static SlideTextBox Put(SlideTextBox box, QrRect at) =>
+        box with { X = at.X, Y = at.Y, Width = at.Width, Height = at.Height };
 
     /// <summary>The words a slide of the format «Versículo» has until its verses are chosen.</summary>
     public const string VerseSample = "Escribí o pegá el versículo";
@@ -47,6 +112,9 @@ public static class SermonSlides
     /// </summary>
     public static SongSection Create(SermonFormat format, string color, string? title = null, SermonDesign? design = null)
     {
+        if (format == SermonFormat.QrAnnouncement)
+            return QrAnnouncement(title ?? "Título", null, string.Empty, color, design);
+
         var align = design?.Layout switch
         {
             SermonLayout.Centered => HAlign.Center,
@@ -199,6 +267,7 @@ public static class SermonSlides
         "Puntos" => SermonFormat.TitleAndPoints,
         "Puntos y texto" => SermonFormat.TitlePointsAndText,
         "Versículo" => SermonFormat.Verse,
+        QrLabel => SermonFormat.QrAnnouncement,
         _ => null,
     };
 
@@ -227,6 +296,10 @@ public static class SermonSlides
             .Concat(old.Skip(fresh.TextBoxes.Count))
             .ToList();
         var restored = fresh with { Boxes = boxes.Count == 0 ? null : boxes, Verses = current?.Verses };
+
+        // The places of an announcement depend on whether it has a text: again with its words.
+        if (format == SermonFormat.QrAnnouncement)
+            return design is null ? PlaceQr(restored, QrPlace.Right) : RestyleQr(restored, design);
         return restored.Verses is null ? restored : SermonVerses.WithSecond(restored, color, second);
     }
 
@@ -236,7 +309,8 @@ public static class SermonSlides
     /// </summary>
     public static string CardText(string main, SlideOverride? over)
     {
-        var parts = (over?.TextBoxes ?? []).Select(b => (b.Y, b.Text)).ToList();
+        // The link of a QR code is not words of the slide.
+        var parts = (over?.TextBoxes ?? []).Where(b => !b.Qr).Select(b => (b.Y, b.Text)).ToList();
         var (shown, second) = SermonVerses.Shown(main, over);
         parts.Add((over?.BoxY ?? 0, shown));
 
@@ -300,6 +374,8 @@ public static class SermonSlides
 
         if (FormatOf(label) is not { } format)
             return Recolor(over, design);
+        if (format == SermonFormat.QrAnnouncement)
+            return RestyleQr(over, design);
 
         var boxes = over.TextBoxes.ToList();
         SermonPart main;
@@ -340,6 +416,61 @@ public static class SermonSlides
 
         for (var i = 0; i < boxes.Count; i++)
             boxes[i] = i < styles.Count ? Dress(boxes[i], styles[i], design) : Recolor(boxes[i], design);
+
+        return Dress(over, main) with { Boxes = over.Boxes is null ? null : boxes };
+    }
+
+    /// <summary>
+    /// An announcement wearing a design: the title as the design's titles, the
+    /// text as its points, and the code where the design puts it. The code
+    /// keeps its own colours whatever the design.
+    /// </summary>
+    private static SlideOverride RestyleQr(SlideOverride over, SermonDesign design)
+    {
+        var place = design.QrSide;
+        var hasText = HasQrText(over);
+        var at = QrLayout.For(place, hasText);
+        var align = place == QrPlace.Below ? HAlign.Center
+            : design.Align == HAlign.Center ? HAlign.Left : design.Align;
+
+        var title = design.Part(SermonPartKind.Title);
+        var main = title with
+        {
+            X = at.Title.X,
+            Y = at.Title.Y,
+            Width = at.Title.Width,
+            Height = at.Title.Height,
+            Size = Math.Min(title.Size, place == QrPlace.Below ? 100 : 130),
+            Font = title.Font ?? design.Font,
+            Align = align,
+            AlignV = hasText ? VAlign.Bottom : VAlign.Center,
+        };
+        var body = design.Part(SermonPartKind.Body);
+        var note = body with
+        {
+            X = at.Text.X,
+            Y = at.Text.Y,
+            Width = at.Text.Width,
+            Height = at.Text.Height,
+            Size = Math.Min(body.Size, 60),
+            Color = design.TextColor,
+            Align = align,
+            AlignV = VAlign.Top,
+            Fill = null,
+            Bar = null,
+            BarPlace = BarPlace.None,
+        };
+
+        var textSeen = false;
+        var boxes = over.TextBoxes.Select(box =>
+        {
+            if (box.Qr)
+                return Put(box, at.Code);
+            if (textSeen)
+                return Recolor(box, design);
+            textSeen = true;
+            return Dress(box, note, design);
+        }).ToList();
 
         return Dress(over, main) with { Boxes = over.Boxes is null ? null : boxes };
     }

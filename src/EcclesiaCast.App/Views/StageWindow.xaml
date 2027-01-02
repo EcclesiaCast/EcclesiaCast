@@ -14,7 +14,12 @@
         FontFamily="Segoe UI"
         MouseDoubleClick="Stage_MouseDoubleClick">
     <Grid>
+        <!-- Con un área propia (Ajustes → Pantallas → «Pantalla LED», eligiendo
+             «La pantalla del escenario») la vista va sólo en ese rectángulo y
+             el resto queda negro. -->
         <controls:StageView x:Name="View"/>
+
+        <controls:OutputTestPattern x:Name="TestPattern" Visibility="Collapsed" IsHitTestVisible="False"/>
 
         <!-- Cómo salir. Se muestra al abrir y se desvanece sola: con una sola
              pantalla libre, el escenario tapa el panel del operador y sin esto

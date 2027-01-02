@@ -534,6 +534,7 @@ public sealed partial class MainViewModel
             // Its own background travels with the copy (tanda R).
             BackgroundMediaId = source.BackgroundMediaId,
             BackgroundFill = source.BackgroundFill,
+            DesignOnScreenShape = source.DesignOnScreenShape,
             Sections = source.Sections
                 .Select(s => new SongSection { Order = s.Order, Label = s.Label, Text = s.Text, StyleJson = s.StyleJson })
                 .ToList(),

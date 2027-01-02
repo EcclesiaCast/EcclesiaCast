@@ -26,6 +26,7 @@ public partial class BroadcastWindow : Window
         _obsPinChanged = obsPinChanged;
         ShowAddresses();
         ShowGeneral();
+        ShowShape();
 
         // 1.6.1: the first time after the update, what changed here.
         Loaded += (_, _) =>
@@ -41,6 +42,25 @@ public partial class BroadcastWindow : Window
                     "Novedades de la salida para OBS o vMix");
             }
         };
+    }
+
+    /// <summary>Marks the shape of the stream and says what size OBS has to give the page.</summary>
+    private void ShowShape()
+    {
+        var vertical = BroadcastShapeSettings.IsVertical;
+        HorizontalShape.IsChecked = !vertical;
+        VerticalShape.IsChecked = vertical;
+        ObsSizeText.Text = vertical
+            ? "En OBS: Fuentes → ➕ → Navegador, pegá la dirección, ancho 1080 y alto 1920, y poné esa fuente arriba de la cámara. "
+              + "La escena (Ajustes → Video) también va en 1080×1920. Si la fuente queda en 1920×1080, la letra sale en una franja vertical en el medio."
+            : "En OBS: Fuentes → ➕ → Navegador, pegá la dirección, ancho 1920 y alto 1080, y poné esa fuente arriba de la cámara.";
+    }
+
+    /// <summary>Horizontal or vertical: saved at once; OBS and the TRANSMISIÓN view take it on their next poll.</summary>
+    private void Shape_Click(object sender, RoutedEventArgs e)
+    {
+        BroadcastShapeSettings.Set(VerticalShape.IsChecked == true, _settings);
+        ShowShape();
     }
 
     /// <summary>Ticks the boxes of what goes out at the general address.</summary>

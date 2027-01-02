@@ -6,7 +6,6 @@ using System.Windows.Media.Effects;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using EcclesiaCast.Core.Presentation;
-using QRCoder;
 using Serilog;
 using Path = System.Windows.Shapes.Path;
 
@@ -15,13 +14,16 @@ namespace EcclesiaCast.App.Controls;
 /// <summary>
 /// The ready designs of the name plates (<see cref="NamePlateDesign"/>), drawn
 /// in units of the 1920×1080 canvas. The same drawing goes to the screens and,
-/// as a picture, to the stream page, so they cannot look different.
+/// as a picture, to the stream page, so they cannot look different. The ones
+/// that go from side to side take the width of the screen's canvas (an LED
+/// screen may be wider or narrower than 16:9).
 /// </summary>
 public static class NamePlateArt
 {
-    public static FrameworkElement Build(NamePlate plate, NamePlateStyle style)
+    /// <param name="canvasWidth">The width of the canvas the plate goes on: 1920 on a 16:9 screen and on the stream.</param>
+    public static FrameworkElement Build(NamePlate plate, NamePlateStyle style, double canvasWidth = 1920)
     {
-        var p = new Painter(plate, style);
+        var p = new Painter(plate, style, canvasWidth);
         var art = style.Design switch
         {
             NamePlateDesign.Blocks => p.Blocks(),
@@ -39,9 +41,10 @@ public static class NamePlateArt
     }
 
     /// <summary>The design as a transparent picture, for the stream page.</summary>
-    public static void SavePng(NamePlate plate, NamePlateStyle style, string path)
+    /// <param name="canvasWidth">The width of the stream's canvas: 1920 horizontal, 1080 vertical (tanda T).</param>
+    public static void SavePng(NamePlate plate, NamePlateStyle style, string path, double canvasWidth = 1920)
     {
-        var art = Build(plate, style);
+        var art = Build(plate, style, canvasWidth);
         art.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
         var size = new Size(Math.Ceiling(Math.Max(1, art.DesiredSize.Width)), Math.Ceiling(Math.Max(1, art.DesiredSize.Height)));
         art.Arrange(new Rect(size));
@@ -55,7 +58,7 @@ public static class NamePlateArt
         encoder.Save(file);
     }
 
-    private sealed class Painter(NamePlate plate, NamePlateStyle style)
+    private sealed class Painter(NamePlate plate, NamePlateStyle style, double canvasWidth)
     {
         private readonly string _name = Case(plate.Name, style.Uppercase);
         private readonly string _role = Case(plate.Role, style.Uppercase);
@@ -265,7 +268,7 @@ public static class NamePlateArt
 
             var row = Row();
             row.Children.Add(words);
-            if (Qr(plate.Link) is { } qr)
+            if (Qr(plate.QrLink) is { } qr)
             {
                 qr.Margin = new Thickness(46, 0, 0, 0);
                 row.Children.Add(qr);
@@ -295,7 +298,7 @@ public static class NamePlateArt
                 if (element is TextBlock text)
                 {
                     text.TextAlignment = TextAlignment.Center;
-                    text.MaxWidth = 1700;
+                    text.MaxWidth = canvasWidth - 220;
                     text.Effect = style.TextShadow ? Shadow(18, 0.9) : null;
                 }
 
@@ -323,7 +326,7 @@ public static class NamePlateArt
             shade.A = (byte)Math.Round(style.BackgroundOpacity * 2.55);
             return new Grid
             {
-                Width = 1920,
+                Width = canvasWidth,
                 MinHeight = 420,
                 Background = new LinearGradientBrush(
                     System.Windows.Media.Color.FromArgb(0, shade.R, shade.G, shade.B), shade, 90),
@@ -534,32 +537,10 @@ public static class NamePlateArt
 
         private static FrameworkElement? Qr(string link)
         {
-            if (string.IsNullOrWhiteSpace(link))
-                return null;
-
-            try
-            {
-                using var generator = new QRCodeGenerator();
-                using var data = generator.CreateQrCode(link.Trim(), QRCodeGenerator.ECCLevel.M);
-                var modules = data.ModuleMatrix;
-                var shape = new GeometryGroup();
-                for (var y = 0; y < modules.Count; y++)
-                for (var x = 0; x < modules.Count; x++)
-                    if (modules[y][x])
-                        shape.Children.Add(new RectangleGeometry(new Rect(x, y, 1.02, 1.02)));
-
-                // Always dark on white, whatever the card's colours: it has to scan.
-                var side = modules.Count;
-                var canvas = new Canvas { Width = side, Height = side, Background = Brushes.White };
-                shape.FillRule = FillRule.Nonzero;
-                canvas.Children.Add(new Path { Fill = Fill("#141821"), Data = shape });
-                return new Viewbox { Width = 220, Height = 220, Child = canvas, VerticalAlignment = VerticalAlignment.Center };
-            }
-            catch (Exception ex)
-            {
-                Log.Warning(ex, "No se pudo armar el código QR de la placa");
-                return null;
-            }
+            var code = QrArt.Draw(link, 220);
+            if (code is not null)
+                code.VerticalAlignment = VerticalAlignment.Center;
+            return code;
         }
     }
 }

@@ -256,11 +256,11 @@
                         <DataTemplate>
                             <DockPanel>
                                 <!-- Cómo se ve el tema, sobre una «foto» para los de fondo transparente -->
-                                <Border DockPanel.Dock="Left" Width="76" Height="42.75" Margin="0,0,10,0"
+                                <Border DockPanel.Dock="Left" Width="{DynamicResource RowThumbWidth}" Height="{DynamicResource RowThumbHeight}" Margin="0,0,10,0"
                                         Background="{StaticResource PhotoDarkBrush}"
                                         BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
                                         ClipToBounds="True">
-                                    <controls:SlideView Slide="{Binding Preview}" IsHitTestVisible="False"/>
+                                    <controls:SlideView Slide="{Binding Preview}" IsHitTestVisible="False" Loaded="Thumbnail_Loaded"/>
                                 </Border>
                                 <StackPanel VerticalAlignment="Center">
                                     <TextBlock Text="{Binding Name}" FontSize="13" Foreground="White"
@@ -320,10 +320,12 @@
             </Grid.RowDefinitions>
 
             <!-- Vista previa con caja arrastrable -->
-            <Border Grid.Row="0" Background="#0B0D12" CornerRadius="6"
+            <DockPanel Grid.Row="0">
+            <controls:DesignShapeBar x:Name="ShapeBar" DockPanel.Dock="Top"/>
+            <Border Background="#0B0D12" CornerRadius="6"
                     BorderBrush="{StaticResource LineBrush}" BorderThickness="1">
                 <Viewbox Stretch="Uniform" Margin="6">
-                    <Grid Width="960" Height="540" ClipToBounds="True">
+                    <Grid x:Name="CanvasRoot" Width="960" Height="540" ClipToBounds="True">
                         <Rectangle>
                             <Rectangle.Style>
                                 <Style TargetType="Rectangle">
@@ -339,7 +341,7 @@
                                 </Style>
                             </Rectangle.Style>
                         </Rectangle>
-                        <controls:SlideView Slide="{Binding PreviewSlide}" AnimateTransitions="{Binding AnimatePreview}"/>
+                        <controls:SlideView x:Name="MainPreview" Slide="{Binding PreviewSlide}" AnimateTransitions="{Binding AnimatePreview}"/>
                         <Canvas x:Name="Overlay" Background="Transparent">
                             <Border x:Name="BoxBorder"
                                     BorderBrush="{StaticResource AccentBrush}" BorderThickness="1.5"
@@ -374,6 +376,7 @@
                     </Grid>
                 </Viewbox>
             </Border>
+            </DockPanel>
 
             <!-- Con qué se mira la vista previa, y la caja -->
             <WrapPanel Grid.Row="1" Margin="0,8,0,0">
@@ -430,9 +433,9 @@
                                             Command="{Binding DataContext.ApplyPresetCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                             CommandParameter="{Binding}">
                                         <StackPanel Width="118">
-                                            <Border Width="118" Height="66.4" ClipToBounds="True"
+                                            <Border Width="{DynamicResource PresetWidth}" Height="{DynamicResource PresetHeight}" ClipToBounds="True"
                                                     Background="{StaticResource PhotoDarkBrush}">
-                                                <controls:SlideView Slide="{Binding Preview}" IsHitTestVisible="False"/>
+                                                <controls:SlideView Slide="{Binding Preview}" IsHitTestVisible="False" Loaded="Thumbnail_Loaded"/>
                                             </Border>
                                             <TextBlock Text="{Binding Preset.Name}" FontSize="11" Foreground="White"
                                                        TextTrimming="CharacterEllipsis" Margin="1,4,0,0"/>

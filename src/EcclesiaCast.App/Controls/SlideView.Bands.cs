@@ -55,7 +55,7 @@ public partial class SlideView
         }
 
         // The edges of the screen, in the canvas's coordinates: the text layer
-        // starts at its own margin from the left of the 1920 px canvas.
+        // starts at its own margin from the left of the canvas.
         var layerLeft = TextLayer.Margin.Left;
         var origin = canvas.TranslatePoint(new Point(0, 0), TextLayer);
         var screenLeft = -(origin.X + layerLeft);

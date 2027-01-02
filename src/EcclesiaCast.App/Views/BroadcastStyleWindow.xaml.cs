@@ -651,6 +651,8 @@ public partial class BroadcastStyleWindow : Window
                 ["outlineWidth"] = 2,
                 ["alignH"] = "center",
                 ["alignV"] = "bottom",
+                // The shape of the stream (tanda T): a vertical one is drawn 9:16 in the middle.
+                ["vertical"] = BroadcastShapeSettings.IsVertical,
             };
 
             if (!style.FollowProjector)

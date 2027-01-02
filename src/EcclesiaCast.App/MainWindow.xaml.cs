@@ -2098,6 +2098,9 @@ public partial class MainWindow : Window
     /// The saved plate under the mouse; null off the list's rows and on their
     /// buttons (two quick clicks on ✏ must not put the plate on the screen).
     /// </summary>
+    /// <summary>The fields are at the top of the «Placas» scroll: ✏ brings them into sight.</summary>
+    private void EditSavedPlate_Click(object sender, RoutedEventArgs e) => PlatesScroll.ScrollToTop();
+
     private EcclesiaCast.Core.Presentation.NamePlate? SavedPlateUnder(object source)
     {
         for (var node = source as DependencyObject; node is not null && node != SavedPlatesList; node = ParentOf(node))
