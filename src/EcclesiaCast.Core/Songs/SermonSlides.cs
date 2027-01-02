@@ -404,6 +404,7 @@ public static class SermonSlides
         {
             Boxes = boxes.Count == 0 ? null : boxes,
             Verses = now.Verses,
+            BackgroundMediaId = now.BackgroundMediaId,
         };
     }
 

@@ -212,9 +212,10 @@ public sealed partial class MainViewModel
     /// Called as a slide of a song goes live. The first slide of the song's
     /// turn puts its own background (a background changed by hand meanwhile is
     /// respected until the next song). True when the song has one, so no random
-    /// background is drawn for it.
+    /// background is drawn for it. With <paramref name="put"/> false (the
+    /// slide brings a background of its own) it only keeps count.
     /// </summary>
-    private bool ApplySongOwnBackground()
+    private bool ApplySongOwnBackground(bool put = true)
     {
         if (SelectedSong is not { } song)
             return false;
@@ -228,7 +229,7 @@ public sealed partial class MainViewModel
             // it shows once the background of Medios is taken off.
             if (FillOf(song) is null)
                 return false;
-            if (firstSlide)
+            if (firstSlide && put)
             {
                 Log.Information("Fondo propio de color de «{Song}»: {Fill}", song.Title, song.BackgroundFill);
                 TakeMediaOffForOwnFill();
@@ -237,7 +238,7 @@ public sealed partial class MainViewModel
             return true;
         }
 
-        if (!firstSlide)
+        if (!firstSlide || !put)
             return true;
 
         if (_presentation.Background?.Id != media.Id)

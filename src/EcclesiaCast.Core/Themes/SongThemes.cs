@@ -1,5 +1,6 @@
 using System.Reflection;
 using EcclesiaCast.Core.Abstractions;
+using EcclesiaCast.Core.Presentation;
 using EcclesiaCast.Core.Songs;
 
 namespace EcclesiaCast.Core.Themes;
@@ -168,8 +169,9 @@ public sealed class SongThemes(IThemeRepository themes, ISongRepository songs)
 
             if (designed)
             {
+                // A slide's own background is not a design: it stays.
                 foreach (var section in song.Sections)
-                    section.StyleJson = null;
+                    section.SetOverride(SlideOverride.WithBackground(null, section.GetOverride()?.BackgroundMediaId));
                 song.ThemeId = null;
                 songs.Save(song);
             }
@@ -185,7 +187,7 @@ public sealed class SongThemes(IThemeRepository themes, ISongRepository songs)
     }
 
     private static bool HasDesign(Song song) =>
-        song.Sections.Any(s => !string.IsNullOrEmpty(s.StyleJson));
+        song.Sections.Any(s => s.GetOverride()?.HasDesign == true);
 
     private static readonly PropertyInfo[] LookProperties = typeof(SlideTheme)
         .GetProperties(BindingFlags.Public | BindingFlags.Instance)

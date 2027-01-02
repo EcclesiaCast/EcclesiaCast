@@ -155,6 +155,15 @@ Lo mismo vale para las diapositivas de un sermón.
   (o «color», o «imagen»), y una canción con tema propio con fondo, **🎨 Fondo de
   su tema: …**. Ese fondo se ve mientras no haya un fondo de Medios en pantalla,
   que lo tapa. Sólo si no tiene ninguno de los dos dice **🖼 Sin fondo propio**.
+- **Fondo de cada diapositiva**: clic derecho en una diapositiva → **Fondo de esta diapositiva**.
+  Ahí elegís **Usar el fondo que está en pantalla** o uno de **Elegir un fondo de la biblioteca**
+  (una imagen, un video o un YouTube). Por ejemplo, un fondo para las estrofas y otro para el coro.
+  Al proyectar esa diapositiva el fondo cambia solo, y la siguiente que no tiene fondo propio
+  vuelve al de la canción (o, si la canción no tiene, al que estaba antes). Si en medio cambiás el
+  fondo a mano, se respeta. **Poner este fondo en todas las «Coro»** se lo pone a las demás
+  diapositivas con el mismo nombre, y **Quitar el fondo de esta diapositiva** lo saca. La tarjeta
+  de la grilla lo muestra detrás de la letra. Pegar un formato o volver todo al tema no lo borra.
+  Sirve también en los sermones.
 
 ## Presentaciones y sermones
 
