@@ -76,6 +76,9 @@ public sealed class WebVideoPreview
     {
         private const int Alignment = 64;
 
+        /// <summary>The widest or tallest video it takes (4K): Pixabay's previews are far smaller.</summary>
+        private const int MaxSide = 4096;
+
         private readonly object _sync = new();
         private readonly Action<ImageSource?> _show;
         private readonly Dispatcher _dispatcher;
@@ -160,6 +163,11 @@ public sealed class WebVideoPreview
         private uint OnFormat(ref IntPtr opaque, IntPtr chroma, ref uint width, ref uint height,
             ref uint pitches, ref uint lines)
         {
+            // The sizes come from a file of the internet: an absurd one would
+            // overflow the arithmetic of the buffer. Refusing keeps the thumbnail.
+            if (width is 0 or > MaxSide || height is 0 or > MaxSide)
+                return 0;
+
             var w = (int)width;
             var h = (int)height;
             var stride = (w * 4 + Alignment - 1) & ~(Alignment - 1);
