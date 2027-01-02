@@ -100,44 +100,44 @@
         <TextBlock Grid.Row="5"
                    FontSize="11" Foreground="{StaticResource FaintBrush}"
                    TextWrapping="Wrap" Margin="0,0,0,6"
-                   Text="Cada párrafo es una diapositiva: separá las diapositivas con una línea en blanco. Para marcar el coro y las estrofas, poné el cursor en el párrafo y tocá un botón: agrega arriba una línea como [Coro] o [Estrofa 1], que no se proyecta y le pone nombre a los párrafos que siguen."/>
+                   Text="Cada párrafo es una diapositiva: separá las diapositivas con una línea en blanco. Para marcar las secciones, poné el cursor en el párrafo y tocá un botón: agrega arriba una línea como [Coro 1] o [Estrofa 1], que no se proyecta y le pone nombre a los párrafos que siguen."/>
 
         <WrapPanel Grid.Row="6" Margin="0,0,0,8">
             <TextBlock Text="Marcar como:" FontSize="12" Foreground="{StaticResource MutedBrush}"
                        VerticalAlignment="Center" Margin="0,0,8,0"/>
             <Button Content="Coro" Tag="Coro" Click="Tag_Click" Focusable="False"
                     Style="{StaticResource DarkButton}" Padding="12,5" FontSize="12"
-                    ToolTip="Pone [Coro] arriba del párrafo donde está el cursor"/>
+                    ToolTip="Pone [Coro 1], [Coro 2]… arriba del párrafo donde está el cursor: se numera solo"/>
             <Button Content="Estrofa" Tag="Estrofa" Click="Tag_Click" Focusable="False"
                     Style="{StaticResource DarkButton}" Padding="12,5" FontSize="12" Margin="6,0,0,0"
                     ToolTip="Pone [Estrofa 1], [Estrofa 2]… arriba del párrafo donde está el cursor: se numera sola"/>
             <Button Content="Puente" Tag="Puente" Click="Tag_Click" Focusable="False"
                     Style="{StaticResource DarkButton}" Padding="12,5" FontSize="12" Margin="6,0,0,0"
-                    ToolTip="Pone [Puente] arriba del párrafo donde está el cursor"/>
+                    ToolTip="Pone [Puente 1], [Puente 2]… arriba del párrafo donde está el cursor: se numera solo"/>
             <Button Content="Final" Tag="Final" Click="Tag_Click" Focusable="False"
                     Style="{StaticResource DarkButton}" Padding="12,5" FontSize="12" Margin="6,0,0,0"
-                    ToolTip="Pone [Final] arriba del párrafo donde está el cursor"/>
+                    ToolTip="Pone [Final 1], [Final 2]… arriba del párrafo donde está el cursor: se numera solo"/>
             <Button Content="Intro" Tag="Intro" Click="Tag_Click" Focusable="False"
                     Style="{StaticResource DarkButton}" Padding="12,5" FontSize="12" Margin="6,0,0,0"
                     ToolTip="Pone [Intro] arriba del párrafo donde está el cursor"/>
             <Button Content="Pre-Coro" Tag="Pre-Coro" Click="Tag_Click" Focusable="False"
                     Style="{StaticResource DarkButton}" Padding="12,5" FontSize="12" Margin="6,0,0,0"
-                    ToolTip="Pone [Pre-Coro] arriba del párrafo donde está el cursor"/>
+                    ToolTip="Pone [Pre-Coro 1], [Pre-Coro 2]… arriba del párrafo donde está el cursor: se numera solo"/>
             <Button Content="Estribillo" Tag="Estribillo" Click="Tag_Click" Focusable="False"
                     Style="{StaticResource DarkButton}" Padding="12,5" FontSize="12" Margin="6,0,0,0"
-                    ToolTip="Pone [Estribillo] arriba del párrafo donde está el cursor"/>
+                    ToolTip="Pone [Estribillo 1], [Estribillo 2]… arriba del párrafo donde está el cursor: se numera solo"/>
             <Button Content="Interludio" Tag="Interludio" Click="Tag_Click" Focusable="False"
                     Style="{StaticResource DarkButton}" Padding="12,5" FontSize="12" Margin="6,0,0,0"
-                    ToolTip="Pone [Interludio] arriba del párrafo donde está el cursor"/>
+                    ToolTip="Pone [Interludio 1], [Interludio 2]… arriba del párrafo donde está el cursor: se numera solo"/>
             <Button Content="Solo" Tag="Solo" Click="Tag_Click" Focusable="False"
                     Style="{StaticResource DarkButton}" Padding="12,5" FontSize="12" Margin="6,0,0,0"
-                    ToolTip="Pone [Solo] arriba del párrafo donde está el cursor"/>
+                    ToolTip="Pone [Solo 1], [Solo 2]… arriba del párrafo donde está el cursor: se numera solo"/>
             <Button Content="Vamp" Tag="Vamp" Click="Tag_Click" Focusable="False"
                     Style="{StaticResource DarkButton}" Padding="12,5" FontSize="12" Margin="6,0,0,0"
-                    ToolTip="Pone [Vamp] arriba del párrafo donde está el cursor"/>
+                    ToolTip="Pone [Vamp 1], [Vamp 2]… arriba del párrafo donde está el cursor: se numera solo"/>
             <Button Content="Coda" Tag="Coda" Click="Tag_Click" Focusable="False"
                     Style="{StaticResource DarkButton}" Padding="12,5" FontSize="12" Margin="6,0,0,0"
-                    ToolTip="Pone [Coda] arriba del párrafo donde está el cursor"/>
+                    ToolTip="Pone [Coda 1], [Coda 2]… arriba del párrafo donde está el cursor: se numera solo"/>
             <Button Content="Outro" Tag="Outro" Click="Tag_Click" Focusable="False"
                     Style="{StaticResource DarkButton}" Padding="12,5" FontSize="12" Margin="6,0,0,0"
                     ToolTip="Pone [Outro] arriba del párrafo donde está el cursor"/>

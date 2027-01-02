@@ -24,6 +24,9 @@ Este proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ### Corregido
 
+- **Numeración automática de etiquetas de canciones:** Los botones de estructura generan
+  etiquetas numeradas por separado, como `[Coro 1]`, `[Puente 1]` o `[Estribillo 1]`. Intro y Outro
+  conservan su etiqueta sin número.
 - **Espaciado de acordes y diagramas internos:** La vista de músicos vuelve a respetar las posiciones
   originales de los acordes sin agregar espacios por la longitud visible de notas anteriores. Los
   diagramas de acordes se generan internamente en SVG y ya no requieren cargar imágenes desde Assets.

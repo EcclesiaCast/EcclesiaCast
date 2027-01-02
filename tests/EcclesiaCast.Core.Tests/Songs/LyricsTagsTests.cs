@@ -34,7 +34,7 @@ public class LyricsTagsTests
         var edit = LyricsTags.Insert(lyrics, caret, LyricsTags.Chorus);
         var result = edit.ApplyTo(lyrics);
 
-        Assert.Equal("Santo, santo\nes el Señor\n\n[Coro]\nGloria a Dios\nen las alturas", result);
+        Assert.Equal("Santo, santo\nes el Señor\n\n[Coro 1]\nGloria a Dios\nen las alturas", result);
         Assert.Equal(result.IndexOf("alturas", StringComparison.Ordinal), edit.Caret);
     }
 
@@ -45,9 +45,9 @@ public class LyricsTagsTests
         var first = LyricsTags.Insert(lyrics, 2, LyricsTags.Verse).ApplyTo(lyrics);
         var both = LyricsTags.Insert(first, first.Length, LyricsTags.Chorus).ApplyTo(first);
 
-        Assert.Equal("[Estrofa 1]\r\nSanto, santo\r\n\r\n[Coro]\r\nGloria a Dios", both);
+        Assert.Equal("[Estrofa 1]\r\nSanto, santo\r\n\r\n[Coro 1]\r\nGloria a Dios", both);
         var sections = LyricsParser.Parse(both);
-        Assert.Equal(["Estrofa 1", "Coro"], sections.Select(s => s.Label));
+        Assert.Equal(["Estrofa 1", "Coro 1"], sections.Select(s => s.Label));
         Assert.Equal(["Santo, santo", "Gloria a Dios"], sections.Select(s => s.Text));
     }
 
@@ -62,12 +62,33 @@ public class LyricsTagsTests
     }
 
     [Fact]
+    public void Every_numbered_structure_tag_has_an_independent_counter()
+    {
+        var lyrics = "uno\n\ndos\n\ntres";
+        lyrics = LyricsTags.Insert(lyrics, 0, LyricsTags.Chorus).ApplyTo(lyrics);
+        lyrics = LyricsTags.Insert(lyrics, lyrics.Length, LyricsTags.Chorus).ApplyTo(lyrics);
+        lyrics = LyricsTags.Insert(lyrics, lyrics.Length, LyricsTags.Bridge).ApplyTo(lyrics);
+
+        Assert.Equal("[Coro 1]\nuno\n\ndos\n\n[Coro 2]\ntres\n\n[Puente 1]\n", lyrics);
+    }
+
+    [Fact]
+    public void Intro_and_outro_do_not_get_a_number()
+    {
+        var intro = LyricsTags.Insert("Dios", 0, LyricsTags.Intro).ApplyTo("Dios");
+        var outro = LyricsTags.Insert("Dios", 0, LyricsTags.Outro).ApplyTo("Dios");
+
+        Assert.StartsWith("[Intro]" + Environment.NewLine, intro);
+        Assert.StartsWith("[Outro]" + Environment.NewLine, outro);
+    }
+
+    [Fact]
     public void A_paragraph_that_already_has_a_tag_gets_it_replaced()
     {
         var lyrics = "[Estrofa 1]\nuno\n\n[Estrofa 2]\ndos";
 
         var asChorus = LyricsTags.Insert(lyrics, lyrics.Length, LyricsTags.Chorus);
-        Assert.Equal("[Estrofa 1]\nuno\n\n[Coro]\ndos", asChorus.ApplyTo(lyrics));
+        Assert.Equal("[Estrofa 1]\nuno\n\n[Coro 1]\ndos", asChorus.ApplyTo(lyrics));
         Assert.Equal(asChorus.ApplyTo(lyrics).Length, asChorus.Caret);
 
         // Asking for «Estrofa» again on a verse leaves its number alone.
@@ -82,7 +103,7 @@ public class LyricsTagsTests
 
         var edit = LyricsTags.Insert(lyrics, lyrics.Length, LyricsTags.Bridge);
 
-        Assert.Equal("uno\n\n[Puente]\n", edit.ApplyTo(lyrics));
+        Assert.Equal("uno\n\n[Puente 1]\n", edit.ApplyTo(lyrics));
         Assert.Equal(edit.ApplyTo(lyrics).Length, edit.Caret);
     }
 
@@ -93,7 +114,7 @@ public class LyricsTagsTests
 
         var edit = LyricsTags.Insert(lyrics, lyrics.Length, LyricsTags.Ending);
 
-        Assert.Equal("uno\n\n[Final]\n", edit.ApplyTo(lyrics));
+        Assert.Equal("uno\n\n[Final 1]\n", edit.ApplyTo(lyrics));
     }
 
     [Fact]
@@ -106,12 +127,12 @@ public class LyricsTagsTests
     }
 
     [Fact]
-    public void Extended_structure_tags_keep_their_label()
+    public void Extended_structure_tags_keep_their_label_and_get_a_number()
     {
         var preChorus = LyricsTags.Insert("Dios", 0, LyricsTags.PreChorus).ApplyTo("Dios");
         var refrain = LyricsTags.Insert("Dios", 0, LyricsTags.Refrain).ApplyTo("Dios");
 
-        Assert.StartsWith("[Pre-Coro]" + Environment.NewLine, preChorus);
-        Assert.StartsWith("[Estribillo]" + Environment.NewLine, refrain);
+        Assert.StartsWith("[Pre-Coro 1]" + Environment.NewLine, preChorus);
+        Assert.StartsWith("[Estribillo 1]" + Environment.NewLine, refrain);
     }
 }
