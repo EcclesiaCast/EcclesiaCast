@@ -21,6 +21,16 @@ public sealed partial class SlideItemViewModel(
     public int SectionId { get; } = sectionId;
 
     /// <summary>
+    /// The title slide or the empty end slide of a song (Settings → Canciones):
+    /// projected as the song, but with no section behind it, so it cannot be
+    /// edited, copied, moved or deleted.
+    /// </summary>
+    public bool IsSongExtra { get; init; }
+
+    /// <summary>A slide of the open song: one of its sections or its title or end slide.</summary>
+    public bool IsSongSlide => SectionId != 0 || IsSongExtra;
+
+    /// <summary>
     /// Verses behind a Bible slide; null for everything else. Several slides
     /// share it when a long verse is split over them.
     /// </summary>
@@ -119,6 +129,10 @@ public sealed partial class SlideItemViewModel(
         get
         {
             const string Wait = "Clic: verla en PREVIEW · Doble clic o Enter: proyectar";
+            if (IsSongExtra)
+                return (PreviewFirst ? Wait : "Clic: proyectar")
+                    + " · La agrega el programa a cada canción (Ajustes → Canciones): no se edita ni se mueve";
+
             if (PreviewFirst && JumpTarget == null)
             {
                 if (Page != null)
