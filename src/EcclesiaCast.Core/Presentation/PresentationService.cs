@@ -27,6 +27,17 @@ public sealed class PresentationService : IPresentationService
         OnChanged();
     }
 
+    public void Redraw(SlideContent slide)
+    {
+        // The same words drawn another way (the size of the live verse): the
+        // marks stay, and Black, Clear or Logo stay too.
+        if (CurrentSlide is null || Equals(slide, CurrentSlide))
+            return;
+
+        CurrentSlide = slide;
+        OnChanged();
+    }
+
     public void ClearText()
     {
         if (CurrentSlide is null && State == OutputState.Clear && Highlight.Equals(HighlightSet.None))

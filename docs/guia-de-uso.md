@@ -346,6 +346,13 @@ En la pestaña **Biblia**:
   diapositiva) parten los versículos largos en varias diapositivas, sin abrir el editor de temas. Es
   la misma opción del tema de la Biblia (ver **Temas**): queda guardada ahí, y el pasaje abierto se
   rearma sin salir del versículo que está en pantalla. También está en el celular.
+- **A− / A+**: al lado de **Dividir**, agrandan o achican la letra del versículo que está en
+  pantalla, sin tocar el tema de la Biblia (sirve para que un versículo corto no se vea chico). El
+  número del medio dice el tamaño, con 100 % para el del tema, y un clic en él vuelve al tema. El
+  tamaño dura mientras sigas en el mismo capítulo: el primer versículo de otro capítulo sale al
+  tamaño del tema. Si un versículo no entra, se achica solo como siempre. Se ve igual en la
+  pantalla, en las vistas previas, en el escenario (en la copia de la pantalla) y en OBS / vMix. Para
+  cambiarlo para siempre, está **Tamaño de la letra** en el tema de la Biblia (ver **Temas**).
 - **🕘 Historial**, a la derecha de la caja de la cita, tiene los versículos que proyectaste (con
   las flechas, los que quedaron en pantalla unos segundos): un
   clic lo carga y lo marca, doble clic lo proyecta (también se abre con la flecha ↓ en la caja
@@ -855,10 +862,12 @@ todos vacíos y andan con la ventana principal adelante.
   **cargo** («Pastor Juan Pérez» / «Predicación») y tocá **Mostrar** (o Enter).
   Aparece una tarjeta en el proyector y en la transmisión. En **Dura** elegís cuánto
   queda: hasta que toques **Quitar**, o 5, 10 o 15 segundos.
-  La placa **nunca tapa la letra ni el versículo**: mientras está, lo escrito (la
-  canción, la Biblia o el texto rápido) se esconde, y vuelve cuando la placa se va. Si
-  mientras tanto proyectás otra diapositiva o un texto rápido, la placa se va sola y se
-  ve lo que elegiste. **Clear**, **Black** y **Logo** también la sacan de todas las
+  La placa **nunca tapa la letra ni el versículo**: mientras está, la canción o la
+  Biblia se esconden, y vuelven cuando la placa se va. Si mientras tanto proyectás otra
+  diapositiva, la placa se va sola y se ve lo que elegiste. El **texto rápido** es la
+  excepción: queda junto con la placa, arriba de ella (y se achica si no entra), así
+  podés tener el nombre de quien predica en la placa y el tema del mensaje en el texto
+  rápido. Da igual qué ponés primero: proyectar el texto rápido no saca la placa. **Clear**, **Black** y **Logo** también la sacan de todas las
   pantallas; después podés mostrar otra encima, y cuando se va queda lo que diga el
   botón.
   Con la casilla **Esta placa sólo en la transmisión** sale sólo en OBS o vMix, y el

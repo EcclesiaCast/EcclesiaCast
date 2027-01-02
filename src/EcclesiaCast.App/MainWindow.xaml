@@ -1988,6 +1988,33 @@
                                                        AutomationProperties.Name="Máximo de caracteres por diapositiva"
                                                        ToolTip="Máximo de caracteres por diapositiva, de 50 a 500"/>
                             </StackPanel>
+                            <!-- A− / A+: el versículo en vivo más grande o más chico, sin tocar el tema;
+                                 dura mientras sigas en el mismo capítulo -->
+                            <StackPanel Orientation="Horizontal" Margin="10,0,0,0" VerticalAlignment="Center">
+                                <Button Content="A−" FontSize="11" Padding="7,3" Style="{StaticResource DarkButton}"
+                                        Command="{Binding SmallerVerseCommand}"
+                                        AutomationProperties.Name="Achicar la letra del versículo en vivo"
+                                        ToolTip="Achica la letra del versículo en vivo, sin tocar el tema. Dura mientras sigas en el mismo capítulo."/>
+                                <Button FontSize="11" Padding="6,3" Margin="2,0" MinWidth="50"
+                                        Command="{Binding ResetVerseSizeCommand}"
+                                        Content="{Binding VerseSizeLabel}"
+                                        AutomationProperties.Name="Tamaño de la letra del versículo"
+                                        ToolTip="El tamaño de la letra del versículo, comparado con el del tema de la Biblia. Clic: vuelve al tamaño del tema.">
+                                    <Button.Style>
+                                        <Style TargetType="Button" BasedOn="{StaticResource DarkButton}">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsVerseSizeChanged}" Value="True">
+                                                    <Setter Property="Foreground" Value="#F0B842"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Button.Style>
+                                </Button>
+                                <Button Content="A+" FontSize="11" Padding="7,3" Style="{StaticResource DarkButton}"
+                                        Command="{Binding BiggerVerseCommand}"
+                                        AutomationProperties.Name="Agrandar la letra del versículo en vivo"
+                                        ToolTip="Agranda la letra del versículo en vivo, sin tocar el tema. Dura mientras sigas en el mismo capítulo; si el versículo no entra, se achica solo."/>
+                            </StackPanel>
                             <!-- El fondo propio de la Biblia, en el mismo lugar que el de las canciones
                                  (también: clic derecho en un medio) -->
                             <Button FontSize="11" Padding="8,3" Margin="10,0,0,0"
